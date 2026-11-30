@@ -1,6 +1,8 @@
 name: Regenerate references
 
 on:
+  schedule:
+    - cron: '17 */6 * * *'
   workflow_dispatch:
 
 permissions:
@@ -13,6 +15,10 @@ jobs:
   regenerate:
     name: regenerate
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -63,10 +69,10 @@ jobs:
           if [ "$PARTNER_CHANGED" = true ]; then node scripts/bump-plugin.mjs . "Monta API"; fi
           if [ "$PUBLIC_CHANGED" = true ]; then node scripts/bump-plugin.mjs plugins/monta-public-api "Monta Public API"; fi
       - name: Open or update the references PR
+        id: cpr
         if: steps.changes.outputs.changed == 'true'
         uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
         with:
-          token: ${{ secrets.MONTA_BOT_TOKEN }}
           branch: bot/regenerate-references
           delete-branch: true
           add-paths: |
@@ -82,3 +88,11 @@ jobs:
             The endpoint, deprecation and schema references were regenerated after a spec change: the `monta` plugin's from the Monta API OpenAPI specs (v1 and v2), and the `monta-public-api` plugin's from the Monta Public API OpenAPI spec. Each plugin whose references changed got a patch version bump and a changelog entry.
 
             A human needs to review this before merging: check that new or changed operations have the right safety class (`scripts/safety.mjs` lists the destructive operations that are not DELETE requests) and that the deprecation notes still name the right replacements.
+
+            Make any fix in a separate pull request to main: the next scheduled run rebuilds this branch from main and drops commits pushed to it.
+      - name: Run the required checks on the references PR
+        if: steps.cpr.outputs.pull-request-operation == 'created' || steps.cpr.outputs.pull-request-operation == 'updated'
+        # A pull request opened with the job's own token starts no pull_request workflows, so dispatch the checks the main branch requires
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run validate.yml --repo "$GITHUB_REPOSITORY" --ref bot/regenerate-references
