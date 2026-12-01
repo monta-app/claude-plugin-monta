@@ -116,7 +116,7 @@ The `monta-public-api` skill's references come from the Monta Public API spec (`
 
 Each docs link is the page the docs site lists for that method and path in its endpoint index (`/openapi/monta-partner-api-v1-endpoints.txt`, `-v2-endpoints.txt` and `/openapi/monta-public-api-endpoints.txt`); an operation the index does not list yet (the docs site lists it after its next deploy) gets an empty docs cell. The indexes are read from `developer.monta.com` and `docs.public-api.monta.com`. To read them from another docs site, such as staging, set `PARTNER_DOCS_INDEX_ORIGIN` or `PUBLIC_DOCS_INDEX_ORIGIN` to its origin; the links still point at the production sites. Until the production sites serve the indexes (after the docs portal cutover), local runs need both variables set to the staging sites, as the regenerate workflow does.
 
-Do not edit them by hand. Run `npm ci` once, then `npm run generate` to regenerate both and `npm test` to test the generator. After each Monta API or Monta Public API production deploy they are regenerated automatically and land as one pull request that a human reviews before merging; each plugin whose references changed gets a patch version bump and a changelog entry. `skills/monta-api/references/conventions.md` stays hand-written.
+Do not edit them by hand. Run `npm ci` once, then `npm run generate` to regenerate both and `npm test` to test the generator. Every 6 hours they are regenerated automatically and land as one pull request from github-actions[bot] that a human reviews before merging; each plugin whose references changed gets a patch version bump and a changelog entry. `skills/monta-api/references/conventions.md` stays hand-written.
 
 ## Example prompts
 
