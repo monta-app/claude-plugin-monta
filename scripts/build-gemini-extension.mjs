@@ -1,6 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { parse } from "yaml";
 
 // Builds the Gemini CLI extension in plugins/monta-gemini from the Claude plugin's own files,
 // so the skill and the command are written once. CI runs this and fails on a diff.
@@ -16,14 +17,7 @@ export const splitFrontmatter = (markdown, file) => {
   if (match === null) {
     throw new Error(`${file} does not start with YAML frontmatter`);
   }
-  const fields = {};
-  for (const line of match[1].split("\n")) {
-    const field = /^([\w-]+):\s*(.*)$/.exec(line);
-    if (field !== null) {
-      fields[field[1]] = field[2].replace(/^"(.*)"$/, "$1");
-    }
-  }
-  return { fields, body: markdown.slice(match[0].length) };
+  return { fields: parse(match[1]), body: markdown.slice(match[0].length) };
 };
 
 // A TOML multi-line basic string: backslashes and quotes escaped, so no text ends it early.
