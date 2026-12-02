@@ -37,6 +37,12 @@ export const appPackageFiles = (rootDir, registrationId) => {
 // input always gives the same bytes.
 const DOS_DATE = ((2026 - 1980) << 9) | (1 << 5) | 1;
 
+const header = (signature, size) => {
+  const b = Buffer.alloc(size);
+  b.writeUInt32LE(signature, 0);
+  return b;
+};
+
 export const zip = (files) => {
   const locals = [];
   const centrals = [];
@@ -45,11 +51,6 @@ export const zip = (files) => {
     const nameBytes = Buffer.from(name, "utf8");
     const compressed = deflateRawSync(data);
     const checksum = crc32(data);
-    const header = (signature, size) => {
-      const b = Buffer.alloc(size);
-      b.writeUInt32LE(signature, 0);
-      return b;
-    };
     const local = header(0x04034b50, 30);
     local.writeUInt16LE(20, 4);
     local.writeUInt16LE(0x0800, 6);

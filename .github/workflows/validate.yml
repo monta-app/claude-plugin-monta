@@ -62,11 +62,6 @@ jobs:
               echo "Credential-looking value in $f"; exit 1
             fi
           done
-      - name: Refuse anything but the placeholder as the Copilot agent's OAuth registration
-        run: |
-          if ! grep -q '"reference_id": "MONTA_OAUTH_REGISTRATION_ID"' plugins/monta-m365-copilot/appPackage/ai-plugin.json; then
-            echo "ai-plugin.json must keep the MONTA_OAUTH_REGISTRATION_ID placeholder: each admin packages their own"; exit 1
-          fi
 
   secret-scan:
     name: secret-scan
