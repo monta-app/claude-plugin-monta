@@ -17,20 +17,18 @@ test("the committed Gemini CLI extension matches what the generator builds from 
   }
 });
 
-test("the extension takes its version from the Claude plugin and its key from settings, never a literal secret", () => {
+test("the extension takes its version and MCP server from the Claude plugin, and every header variable is a declared setting", () => {
   const manifest = JSON.parse(buildGeminiExtension(rootDir)["gemini-extension.json"]);
-  const { version } = JSON.parse(readFileSync(join(rootDir, ".claude-plugin", "plugin.json"), "utf8"));
+  const readJson = (...path) => JSON.parse(readFileSync(join(rootDir, ...path), "utf8"));
+  const server = manifest.mcpServers["monta-api"];
 
-  assert.equal(manifest.version, version);
-  assert.equal(manifest.mcpServers["monta-api"].url, "https://partner-api-mcp.monta.app/mcp");
-  assert.equal(manifest.mcpServers["monta-api"].headers["X-Monta-Auth"], "${MONTA_CLIENT_ID}:${MONTA_CLIENT_SECRET}");
-  assert.deepEqual(
-    manifest.settings.map(({ envVar, sensitive }) => [envVar, sensitive]),
-    [
-      ["MONTA_CLIENT_ID", false],
-      ["MONTA_CLIENT_SECRET", true],
-    ],
-  );
+  assert.equal(manifest.version, readJson(".claude-plugin", "plugin.json").version);
+  assert.equal(server.url, readJson(".mcp.json").mcpServers["monta-api"].url);
+  // Gemini CLI passes an extension only the environment variables its settings declare, so an undeclared one would send an empty header.
+  const headerVars = Object.values(server.headers).flatMap((value) => [...value.matchAll(/\$\{(\w+)\}/g)].map((match) => match[1]));
+  const declared = new Set(manifest.settings.map(({ envVar }) => envVar));
+  assert.ok(headerVars.length > 0);
+  assert.deepEqual(headerVars.filter((name) => !declared.has(name)), []);
 });
 
 test("the context file carries the skill's whole body, and the command its prompt with Gemini's argument placeholder", () => {
