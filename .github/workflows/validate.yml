@@ -21,8 +21,16 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci
-      - name: Test the reference generator
+      - name: Test the reference and Gemini CLI extension generators
         run: npm test
+      - name: Refuse a Gemini CLI extension out of step with the skill and command it is built from
+        run: |
+          node scripts/build-gemini-extension.mjs
+          if [ -n "$(git status --porcelain plugins/monta-gemini)" ]; then
+            git status --porcelain plugins/monta-gemini
+            git diff plugins/monta-gemini
+            echo "plugins/monta-gemini is out of date: run node scripts/build-gemini-extension.mjs and commit the result"; exit 1
+          fi
       - name: Install Claude Code CLI
         run: npm install -g @anthropic-ai/claude-code
       - name: Validate plugin manifest, skills, and commands (strict)
@@ -36,14 +44,16 @@ jobs:
         run: claude plugin validate . --strict
       - name: Check JSON files parse
         run: |
-          for f in .mcp.json .claude-plugin/plugin.json .claude-plugin/marketplace.json plugins/monta-public-api/.claude-plugin/plugin.json; do
+          for f in .mcp.json .claude-plugin/plugin.json .claude-plugin/marketplace.json plugins/monta-public-api/.claude-plugin/plugin.json plugins/monta-gemini/gemini-extension.json; do
             node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))" && echo "ok $f"
           done
-      - name: Refuse credentials in the MCP config
+      - name: Refuse credentials in the MCP configs
         run: |
-          if grep -Ei 'client[_-]?secret"?\s*:|bearer [a-z0-9]|x-monta-auth"?\s*:\s*"[^$]' .mcp.json; then
-            echo "Credential-looking value in .mcp.json"; exit 1
-          fi
+          for f in .mcp.json plugins/monta-gemini/gemini-extension.json; do
+            if grep -Ei 'client[_-]?secret"?\s*:|bearer [a-z0-9]|x-monta-auth"?\s*:\s*"[^$]|"authorization"\s*:\s*"[^$]' "$f"; then
+              echo "Credential-looking value in $f"; exit 1
+            fi
+          done
 
   secret-scan:
     name: secret-scan
