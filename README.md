@@ -68,6 +68,7 @@ claude mcp add --transport http --scope user monta-api https://partner-api-mcp.m
 | `/monta:charge-point <id or serial> [period]` | Deep dive on one charger: status, recent charges, statistics, and logs |
 | `/monta:charges [period] [filter]` | Recent charging sessions with kWh, revenue, and failure summary |
 | `/monta:charger-report [team or charge points] [period]` | Sessions and kWh per charge point for a period |
+| `/monta:diagnose <charge point or question>` | Asks Monta AI why a charge point is failing, from its recent failed and zero-energy charges |
 | `/monta:teams [operator or name]` | Teams with type, currency, frozen state, and site counts |
 | `/monta:wallet [team] [period]` | Wallet balances and recent wallet transactions for a team |
 | `/monta:webhooks [status]` | Webhook configuration and recent deliveries, including failures |
@@ -81,6 +82,54 @@ Everything else the Monta API offers (members, price groups, tariffs, tokens, ve
 | `setup` | Guided connection, credential, and troubleshooting flow |
 | `monta-api` | Domain model, auth and scopes, pagination, dates, rate limits, and the read-only / mutating / destructive classification of every tool group |
 | `monta-charging-operations` | Operator workflows: failed or stuck charges, offline chargers, site utilisation, charge-to-wallet reconciliation, onboarding a site or charge point |
+| `monta-charger-troubleshooting` | Asks Monta AI once about a failing charge point, with its recent failed and zero-energy charges, and sums up the findings |
+
+## Monta AI
+
+`/monta:diagnose` and the `monta-charger-troubleshooting` skill ask Monta AI about a charge point through the MCP server's `ask_monta_ai` tool (and `get_monta_ai_answer` when the answer takes longer than about 2 minutes). Three things must be in place:
+
+- The credential has the `ai-diagnostics` scope, **granted by name**. `all` and `all:read` do not include it, so a credential with only those does not see the tool.
+- The credential is for the whole operator, not restricted to teams.
+- AI diagnostics is enabled for your operator. Monta enables it on request: ask your Monta contact. Until then every question returns 403.
+
+Each credential may ask 10 questions per 10 minutes; checking for an answer does not count. The skill asks once per charge point, never once per charge.
+
+## Use it outside Claude
+
+The skill is written once, in `skills/monta-charger-troubleshooting/SKILL.md`, and is portable: it follows the [Agent Skills](https://agentskills.io) format and names the MCP tools without any client's prefix.
+
+### Gemini CLI
+
+`plugins/monta-gemini` is a [Gemini CLI extension](https://github.com/google-gemini/gemini-cli/blob/main/docs/extensions/reference.md) built from that skill and from `commands/diagnose.md`: the same Monta MCP server, the skill as its `GEMINI.md` context, and a `/diagnose` command. Install it with:
+
+```bash
+git clone https://github.com/monta-app/claude-plugin-monta
+gemini extensions install ./claude-plugin-monta/plugins/monta-gemini
+```
+
+Gemini CLI asks for your Monta Client ID and Client Secret during install and keeps the secret in the system keychain (`gemini extensions config monta-gemini` changes them later). They are sent to the MCP server in the `X-Monta-Auth` header. Then ask "why is charge point 4821 failing?" or run `/diagnose 4821`.
+
+Do not edit `plugins/monta-gemini` by hand: run `node scripts/build-gemini-extension.mjs` after changing the skill or the command. CI fails when the extension is out of step with them.
+
+### VS Code with GitHub Copilot
+
+Add the server to your Copilot MCP configuration, `~/.copilot/mcp-config.json` for yourself or `.mcp.json` at a workspace root ([VS Code's MCP configuration reference](https://code.visualstudio.com/docs/agents/reference/mcp-configuration)), with the credential read from your environment:
+
+```json
+{
+  "mcpServers": {
+    "monta-api": {
+      "type": "http",
+      "url": "https://partner-api-mcp.monta.app/mcp",
+      "headers": {
+        "X-Monta-Auth": "${MONTA_CLIENT_ID}:${MONTA_CLIENT_SECRET}"
+      }
+    }
+  }
+}
+```
+
+Set `MONTA_CLIENT_ID` and `MONTA_CLIENT_SECRET` in the environment VS Code starts from, and never write the values into the file. To use the skill too, copy `skills/monta-charger-troubleshooting` into `~/.copilot/skills/` (or `.github/skills/` in a repository); VS Code loads [Agent Skills](https://code.visualstudio.com/docs/agent-customization/agent-skills) from there.
 
 ## Monta Public API plugin
 

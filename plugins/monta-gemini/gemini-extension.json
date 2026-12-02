@@ -1,0 +1,29 @@
+{
+  "name": "monta-gemini",
+  "version": "0.2.2",
+  "description": "Ask Monta AI why an EV charge point is failing, through Monta's hosted MCP server. Needs a Monta API credential with the ai-diagnostics scope.",
+  "contextFileName": "GEMINI.md",
+  "settings": [
+    {
+      "name": "Monta Client ID",
+      "description": "The Client ID of a Monta API credential created in Monta Hub.",
+      "envVar": "MONTA_CLIENT_ID",
+      "sensitive": false
+    },
+    {
+      "name": "Monta Client Secret",
+      "description": "The Client Secret of that credential. Stored in the system keychain.",
+      "envVar": "MONTA_CLIENT_SECRET",
+      "sensitive": true
+    }
+  ],
+  "mcpServers": {
+    "monta-api": {
+      "type": "http",
+      "url": "https://partner-api-mcp.monta.app/mcp",
+      "headers": {
+        "X-Monta-Auth": "${MONTA_CLIENT_ID}:${MONTA_CLIENT_SECRET}"
+      }
+    }
+  }
+}
