@@ -54,8 +54,7 @@ export const buildGeminiExtension = (rootDir) => {
     ],
     mcpServers: {
       "monta-api": {
-        type: "http",
-        url: "https://partner-api-mcp.monta.app/mcp",
+        ...JSON.parse(read(".mcp.json")).mcpServers["monta-api"],
         headers: {
           "X-Monta-Auth": "${MONTA_CLIENT_ID}:${MONTA_CLIENT_SECRET}",
         },
