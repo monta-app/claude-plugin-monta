@@ -1,0 +1,33 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.25/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.25",
+  "version": "0.2.3",
+  "id": "c9f3c1f7-87be-4664-977e-334e91918e88",
+  "developer": {
+    "name": "Monta",
+    "websiteUrl": "https://developer.monta.com",
+    "privacyUrl": "https://monta.com/en/legal-risk-compliance/privacy-policy/",
+    "termsOfUseUrl": "https://monta.com/en/legal-risk-compliance/terms-of-use/"
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "name": {
+    "short": "Monta",
+    "full": "Monta charger troubleshooting"
+  },
+  "description": {
+    "short": "Ask Monta AI why a charge point in your Monta network is failing.",
+    "full": "Ask Monta AI why a charge point in your Monta charging network fails, won't charge, keeps stopping or delivers no energy. The agent finds the charge point's recent failed charges, asks Monta AI once and sums up its findings. Read-only. Needs a Monta API credential with the ai-diagnostics scope."
+  },
+  "accentColor": "#302EE0",
+  "copilotAgents": {
+    "declarativeAgents": [
+      {
+        "id": "monta",
+        "file": "declarativeAgent.json"
+      }
+    ]
+  }
+}

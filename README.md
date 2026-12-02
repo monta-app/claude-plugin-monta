@@ -131,6 +131,12 @@ Add the server to your Copilot MCP configuration, `~/.copilot/mcp-config.json` f
 
 Set `MONTA_CLIENT_ID` and `MONTA_CLIENT_SECRET` in the environment VS Code starts from, and never write the values into the file. To use the skill too, copy `skills/monta-charger-troubleshooting` into `~/.copilot/skills/` (or `.github/skills/` in a repository); VS Code loads [Agent Skills](https://code.visualstudio.com/docs/agent-customization/agent-skills) from there.
 
+### Microsoft 365 Copilot
+
+`plugins/monta-m365-copilot` is a Microsoft 365 Copilot [declarative agent](https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/overview-declarative-agent) an IT admin deploys to their organisation, so staff ask about their charge points from Copilot in Teams or Outlook. Its action is the Monta MCP server, limited to the read tools the skill uses, and its instructions are the skill, adapted for Copilot. The admin registers Monta's sign-in in the Teams developer portal, packages it with `node scripts/package-m365-agent.mjs <registration ID>` and uploads it: see [the setup guide](docs/microsoft-365-copilot.md). Everyone who signs in with the same Monta credential acts with that credential's rights.
+
+Do not edit `plugins/monta-m365-copilot/appPackage` by hand: run `node scripts/build-m365-agent.mjs` after changing the skill. CI fails when the agent is out of step with it or its manifests fail Microsoft's schemas.
+
 ## Monta Public API plugin
 
 `monta-public-api` teaches Claude the [Monta Public API](https://docs.public-api.monta.com) (`https://public-api.monta.com/api/v1`), so it can write and run code against it: charging stations, starting and stopping charges, charges and their kWh consumption, wallet transactions, and AFIR and open data locations.

@@ -21,7 +21,7 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci
-      - name: Test the reference and Gemini CLI extension generators
+      - name: Test the reference, Gemini CLI extension and Copilot agent generators
         run: npm test
       - name: Refuse a Gemini CLI extension out of step with the skill and command it is built from
         run: |
@@ -30,6 +30,14 @@ jobs:
             git status --porcelain plugins/monta-gemini
             git diff plugins/monta-gemini
             echo "plugins/monta-gemini is out of date: run node scripts/build-gemini-extension.mjs and commit the result"; exit 1
+          fi
+      - name: Refuse a Microsoft 365 Copilot agent out of step with the skill it is built from
+        run: |
+          node scripts/build-m365-agent.mjs
+          if [ -n "$(git status --porcelain plugins/monta-m365-copilot)" ]; then
+            git status --porcelain plugins/monta-m365-copilot
+            git diff plugins/monta-m365-copilot
+            echo "plugins/monta-m365-copilot is out of date: run node scripts/build-m365-agent.mjs and commit the result"; exit 1
           fi
       - name: Install Claude Code CLI
         run: npm install -g @anthropic-ai/claude-code
@@ -44,16 +52,21 @@ jobs:
         run: claude plugin validate . --strict
       - name: Check JSON files parse
         run: |
-          for f in .mcp.json .claude-plugin/plugin.json .claude-plugin/marketplace.json plugins/monta-public-api/.claude-plugin/plugin.json plugins/monta-gemini/gemini-extension.json; do
+          for f in .mcp.json .claude-plugin/plugin.json .claude-plugin/marketplace.json plugins/monta-public-api/.claude-plugin/plugin.json plugins/monta-gemini/gemini-extension.json plugins/monta-m365-copilot/appPackage/*.json; do
             node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))" && echo "ok $f"
           done
       - name: Refuse credentials in the MCP configs
         run: |
-          for f in .mcp.json plugins/monta-gemini/gemini-extension.json; do
+          for f in .mcp.json plugins/monta-gemini/gemini-extension.json plugins/monta-m365-copilot/appPackage/*.json; do
             if grep -Ei 'client[_-]?secret"?\s*:|bearer [a-z0-9]|x-monta-auth"?\s*:\s*"[^$]|"authorization"\s*:\s*"[^$]' "$f"; then
               echo "Credential-looking value in $f"; exit 1
             fi
           done
+      - name: Refuse anything but the placeholder as the Copilot agent's OAuth registration
+        run: |
+          if ! grep -q '"reference_id": "MONTA_OAUTH_REGISTRATION_ID"' plugins/monta-m365-copilot/appPackage/ai-plugin.json; then
+            echo "ai-plugin.json must keep the MONTA_OAUTH_REGISTRATION_ID placeholder: each admin packages their own"; exit 1
+          fi
 
   secret-scan:
     name: secret-scan
