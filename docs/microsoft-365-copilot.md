@@ -75,6 +75,15 @@ A user opens Copilot (Teams, Outlook or https://m365.cloud.microsoft/chat), pick
 
 The first time, Copilot asks them to **Sign in to Monta**. A Monta page opens: they enter the Client ID and Client Secret you gave them, and the page sends them back to Copilot. Copilot keeps them signed in and refreshes the sign-in itself; if it goes unused for 30 days, Copilot asks them to sign in again. Copilot also asks once before it sends data to Monta.
 
+## Copilot Studio instead
+
+This repository packages only the declarative agent. You can build a Monta agent by hand in Copilot Studio instead, but its browser sign-in won't work: Monta's MCP server only accepts sign-in from hosts whose sign-in address the vendor documents, and Copilot Studio's isn't one of them. Connect it with an API key instead ([Microsoft: connect an existing MCP server](https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-existing-server-to-agent)):
+
+- Server URL `https://partner-api-mcp.monta.app/mcp`, authentication **API key**, type **Header**, header name `X-Monta-Auth`.
+- The key is `<Client ID>:<Client Secret>` of the Monta credential.
+- To have every user act with your one credential, set the tool's **Authentication** to **Maker-provided** ([Microsoft: tool authentication](https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-plugin-actions)). Everyone then acts with that credential's rights, as above.
+- Paste the instructions from `plugins/monta-m365-copilot/appPackage/declarativeAgent.json` into the agent's instructions, and add only the six tools that file's `ai-plugin.json` lists.
+
 ## Troubleshooting
 
 - **The sign-in page says "Invalid redirect_uri"**: Monta's MCP server doesn't accept Microsoft's sign-in address yet. Ask your Monta contact.
