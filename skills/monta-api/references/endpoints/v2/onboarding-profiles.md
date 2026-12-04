@@ -6,8 +6,8 @@ HTTP only with the `Monta-Version: v2` header, none of these is an MCP tool, see
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-onboarding-profiles | GET /api/v1/onboarding-profiles | Retrieve a list of onboarding profiles | page, perPage | R | [docs](https://developer.monta.com/api/v2/retrieve-a-list-of-onboarding-profiles) |
-| post-onboarding-profile | POST /api/v1/onboarding-profiles | Create an onboarding profile |  | M | [docs](https://developer.monta.com/api/v2/create-an-onboarding-profile) |
-| get-onboarding-profile | GET /api/v1/onboarding-profiles/{profileId} | Retrieve a single onboarding profile |  | R | [docs](https://developer.monta.com/api/v2/retrieve-a-single-onboarding-profile) |
-| patch-onboarding-profile | PATCH /api/v1/onboarding-profiles/{profileId} | Update an onboarding profile |  | M | [docs](https://developer.monta.com/api/v2/update-an-onboarding-profile) |
-| delete-onboarding-profile | DELETE /api/v1/onboarding-profiles/{profileId} | Delete an onboarding profile |  | D | [docs](https://developer.monta.com/api/v2/delete-an-onboarding-profile) |
+| get-onboarding-profiles | GET /api/v1/onboarding-profiles | Retrieve a list of onboarding profiles | page, perPage | R | [docs](https://developer.monta.com/api/v2/onboarding-profiles/get) |
+| post-onboarding-profile | POST /api/v1/onboarding-profiles | Create an onboarding profile |  | M | [docs](https://developer.monta.com/api/v2/onboarding-profiles/post) |
+| get-onboarding-profile | GET /api/v1/onboarding-profiles/{profileId} | Retrieve a single onboarding profile |  | R | [docs](https://developer.monta.com/api/v2/onboarding-profiles/profileId/get) |
+| patch-onboarding-profile | PATCH /api/v1/onboarding-profiles/{profileId} | Update an onboarding profile |  | M | [docs](https://developer.monta.com/api/v2/onboarding-profiles/profileId/patch) |
+| delete-onboarding-profile | DELETE /api/v1/onboarding-profiles/{profileId} | Delete an onboarding profile |  | D | [docs](https://developer.monta.com/api/v2/onboarding-profiles/profileId/delete) |

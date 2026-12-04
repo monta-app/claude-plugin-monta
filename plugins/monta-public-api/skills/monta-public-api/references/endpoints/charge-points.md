@@ -6,5 +6,5 @@ HTTP only, none of these is an MCP tool, see `../endpoints.md`. Safety: **R** re
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-charge-points | GET /api/v1/charge-points | Retrieve a list of charge points. | page, perPage | R | [docs](https://docs.public-api.monta.com/api/retrieve-a-list-of-charge-points) |
-| get-charge-point | GET /api/v1/charge-points/{chargePointId} | Retrieve a single charge point. |  | R | [docs](https://docs.public-api.monta.com/api/retrieve-a-single-charge-point) |
+| get-charge-points | GET /api/v1/charge-points | Retrieve a list of charge points. | page, perPage | R | [docs](https://docs.public-api.monta.com/api/v1/charge-points) |
+| get-charge-point | GET /api/v1/charge-points/{chargePointId} | Retrieve a single charge point. |  | R | [docs](https://docs.public-api.monta.com/api/v1/charge-points/chargePointId) |

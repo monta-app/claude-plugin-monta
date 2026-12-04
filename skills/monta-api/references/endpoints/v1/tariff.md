@@ -6,12 +6,12 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 
 | Tool | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-all-tariffs | GET /api/v1/tariffs | Retrieve all tariffs. | countryAreaId, operatorId, externalId, teamId, countryId, zip | R | [docs](https://developer.monta.com/api/v1/retrieve-all-tariffs) |
-| create-tariff | POST /api/v1/tariffs | Create a new Tariff. |  | M | [docs](https://developer.monta.com/api/v1/create-a-new-tariff) |
-| get-grid-tariffs | GET /api/v1/tariffs/grid | Retrieve public grid tariffs with period schedules. | countryId, periodGroupsYear, name | R | [docs](https://developer.monta.com/api/v1/retrieve-public-grid-tariffs-with-period-schedules) |
-| get-tariff | GET /api/v1/tariffs/{tariffId} | Retrieve your tariff and prices. | end, start | R | [docs](https://developer.monta.com/api/v1/retrieve-your-tariff-and-prices) |
-| update-tariff | PUT /api/v1/tariffs/{tariffId} | Update an existing Tariff. |  | M | [docs](https://developer.monta.com/api/v1/update-an-existing-tariff) |
-| create-tariff-prices | POST /api/v1/tariffs/{tariffId}/create-prices | Create the prices for a given tariff within a given period of time. |  | M | [docs](https://developer.monta.com/api/v1/create-the-prices-for-a-given-tariff-within-a-given-period-of-time) |
-| get-dynamic-prices | GET /api/v1/tariffs/{tariffId}/dynamic-prices | List dynamic prices for a DYNAMIC tariff. | perPage, page | R | [docs](https://developer.monta.com/api/v1/list-dynamic-prices-for-a-dynamic-tariff) |
-| patch-dynamic-prices | PATCH /api/v1/tariffs/{tariffId}/dynamic-prices | Upsert dynamic prices on a DYNAMIC tariff. |  | M | [docs](https://developer.monta.com/api/v1/upsert-dynamic-prices-on-a-dynamic-tariff) |
-| delete-dynamic-prices | DELETE /api/v1/tariffs/{tariffId}/dynamic-prices | Delete dynamic prices in a time window. | timeStartFrom, timeStartTo | D | [docs](https://developer.monta.com/api/v1/delete-dynamic-prices-in-a-time-window) |
+| get-all-tariffs | GET /api/v1/tariffs | Retrieve all tariffs. | countryId, countryAreaId, externalId, operatorId, teamId, zip | R | [docs](https://developer.monta.com/api/v1/tariffs/get) |
+| create-tariff | POST /api/v1/tariffs | Create a new Tariff. |  | M | [docs](https://developer.monta.com/api/v1/tariffs/post) |
+| get-grid-tariffs | GET /api/v1/tariffs/grid | Retrieve public grid tariffs with period schedules. | countryId, name, periodGroupsYear | R | [docs](https://developer.monta.com/api/v1/tariffs/grid) |
+| get-tariff | GET /api/v1/tariffs/{tariffId} | Retrieve your tariff and prices. | start, end | R | [docs](https://developer.monta.com/api/v1/tariffs/tariffId/get) |
+| update-tariff | PUT /api/v1/tariffs/{tariffId} | Update an existing Tariff. |  | M | [docs](https://developer.monta.com/api/v1/tariffs/tariffId/put) |
+| create-tariff-prices | POST /api/v1/tariffs/{tariffId}/create-prices | Create the prices for a given tariff within a given period of time. |  | M | [docs](https://developer.monta.com/api/v1/tariffs/tariffId/create-prices) |
+| get-dynamic-prices | GET /api/v1/tariffs/{tariffId}/dynamic-prices | List dynamic prices for a DYNAMIC tariff. | page, perPage | R | [docs](https://developer.monta.com/api/v1/tariffs/tariffId/dynamic-prices/get) |
+| patch-dynamic-prices | PATCH /api/v1/tariffs/{tariffId}/dynamic-prices | Upsert dynamic prices on a DYNAMIC tariff. |  | M | [docs](https://developer.monta.com/api/v1/tariffs/tariffId/dynamic-prices/patch) |
+| delete-dynamic-prices | DELETE /api/v1/tariffs/{tariffId}/dynamic-prices | Delete dynamic prices in a time window. | timeStartFrom, timeStartTo | D | [docs](https://developer.monta.com/api/v1/tariffs/tariffId/dynamic-prices/delete) |

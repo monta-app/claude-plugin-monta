@@ -6,8 +6,8 @@ HTTP only with the `Monta-Version: v2` header, none of these is an MCP tool, see
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| getSchedules | GET /api/v1/schedules | Retrieve a list of schedules. | teamId, search, page, perPage | R | [docs](https://developer.monta.com/api/v2/retrieve-a-list-of-schedules) |
-| post-schedule | POST /api/v1/schedules | Create a schedule. |  | M | [docs](https://developer.monta.com/api/v2/create-a-schedule) |
-| getSchedule | GET /api/v1/schedules/{id} | Retrieve a schedule. |  | R | [docs](https://developer.monta.com/api/v2/retrieve-a-schedule) |
-| update-schedule | PUT /api/v1/schedules/{id} | Update a schedule. |  | M | [docs](https://developer.monta.com/api/v2/update-a-schedule) |
-| delete-schedule | DELETE /api/v1/schedules/{id} | Delete a schedule. |  | D | [docs](https://developer.monta.com/api/v2/delete-a-schedule) |
+| getSchedules | GET /api/v1/schedules | Retrieve a list of schedules. | teamId, search, page, perPage | R | [docs](https://developer.monta.com/api/v2/schedules/get) |
+| post-schedule | POST /api/v1/schedules | Create a schedule. |  | M | [docs](https://developer.monta.com/api/v2/schedules/post) |
+| getSchedule | GET /api/v1/schedules/{id} | Retrieve a schedule. |  | R | [docs](https://developer.monta.com/api/v2/schedules/id/get) |
+| update-schedule | PUT /api/v1/schedules/{id} | Update a schedule. |  | M | [docs](https://developer.monta.com/api/v2/schedules/id/put) |
+| delete-schedule | DELETE /api/v1/schedules/{id} | Delete a schedule. |  | D | [docs](https://developer.monta.com/api/v2/schedules/id/delete) |

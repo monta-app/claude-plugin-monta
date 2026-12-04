@@ -6,5 +6,5 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 
 | Tool | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-wallets | GET /api/v1/wallets | Retrieve your wallets. | page, perPage, teamId, operatorId | R | [docs](https://developer.monta.com/api/v1/retrieve-your-wallets) |
-| get-wallet | GET /api/v1/wallets/{walletId} | Retrieve a single wallet. |  | R | [docs](https://developer.monta.com/api/v1/retrieve-a-single-wallet) |
+| get-wallets | GET /api/v1/wallets | Retrieve your wallets. | page, perPage, teamId, operatorId | R | [docs](https://developer.monta.com/api/v1/wallets) |
+| get-wallet | GET /api/v1/wallets/{walletId} | Retrieve a single wallet. |  | R | [docs](https://developer.monta.com/api/v1/wallets/walletId) |

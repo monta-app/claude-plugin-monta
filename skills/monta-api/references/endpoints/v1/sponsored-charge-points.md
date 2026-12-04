@@ -6,12 +6,12 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 
 | Tool | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-sponsored-charge-points | GET /api/v1/sponsored-charge-points | Retrieve a list of sponsored charge points | page, perPage, chargePointId, teamId, includeDeleted | R | [docs](https://developer.monta.com/api/v1/retrieve-a-list-of-sponsored-charge-points) |
-| post-sponsored-charge-point | POST /api/v1/sponsored-charge-points | Create a sponsored charge point |  | M | [docs](https://developer.monta.com/api/v1/create-a-sponsored-charge-point) |
-| approve-sponsored-charge-point | POST /api/v1/sponsored-charge-points/approve | Approve a sponsored charge point |  | M | [docs](https://developer.monta.com/api/v1/approve-a-sponsored-charge-point) |
-| approve-cost-changes | POST /api/v1/sponsored-charge-points/approve-cost-changes | Approve cost changes |  | M | [docs](https://developer.monta.com/api/v1/approve-cost-changes) |
-| reject-sponsored-charge-points | POST /api/v1/sponsored-charge-points/reject | Reject sponsored charge points |  | M | [docs](https://developer.monta.com/api/v1/reject-sponsored-charge-points) |
-| reject-cost-changes | POST /api/v1/sponsored-charge-points/reject-cost-changes | Reject cost changes |  | M | [docs](https://developer.monta.com/api/v1/reject-cost-changes) |
-| get-sponsored-charge-point | GET /api/v1/sponsored-charge-points/{sponsoredChargePointId} | Retrieve a single sponsored charge point |  | R | [docs](https://developer.monta.com/api/v1/retrieve-a-single-sponsored-charge-point) |
-| patch-sponsored-charge-point | PATCH /api/v1/sponsored-charge-points/{sponsoredChargePointId} | Update a sponsored charge point |  | M | [docs](https://developer.monta.com/api/v1/update-a-sponsored-charge-point) |
-| delete-sponsored-charge-point | DELETE /api/v1/sponsored-charge-points/{sponsoredChargePointId} | Delete an existing sponsored charge point |  | D | [docs](https://developer.monta.com/api/v1/delete-an-existing-sponsored-charge-point) |
+| get-sponsored-charge-points | GET /api/v1/sponsored-charge-points | Retrieve a list of sponsored charge points | page, perPage, chargePointId, teamId, includeDeleted, hasPendingCostChange | R | [docs](https://developer.monta.com/api/v1/sponsored-charge-points/get) |
+| post-sponsored-charge-point | POST /api/v1/sponsored-charge-points | Create a sponsored charge point |  | M | [docs](https://developer.monta.com/api/v1/sponsored-charge-points/post) |
+| approve-sponsored-charge-point | POST /api/v1/sponsored-charge-points/approve | Approve a sponsored charge point |  | M | [docs](https://developer.monta.com/api/v1/sponsored-charge-points/approve) |
+| approve-cost-changes | POST /api/v1/sponsored-charge-points/approve-cost-changes | Approve cost changes |  | M | [docs](https://developer.monta.com/api/v1/sponsored-charge-points/approve-cost-changes) |
+| reject-sponsored-charge-points | POST /api/v1/sponsored-charge-points/reject | Reject sponsored charge points |  | M | [docs](https://developer.monta.com/api/v1/sponsored-charge-points/reject) |
+| reject-cost-changes | POST /api/v1/sponsored-charge-points/reject-cost-changes | Reject cost changes |  | M | [docs](https://developer.monta.com/api/v1/sponsored-charge-points/reject-cost-changes) |
+| get-sponsored-charge-point | GET /api/v1/sponsored-charge-points/{sponsoredChargePointId} | Retrieve a single sponsored charge point |  | R | [docs](https://developer.monta.com/api/v1/sponsored-charge-points/sponsoredChargePointId/get) |
+| patch-sponsored-charge-point | PATCH /api/v1/sponsored-charge-points/{sponsoredChargePointId} | Update a sponsored charge point |  | M | [docs](https://developer.monta.com/api/v1/sponsored-charge-points/sponsoredChargePointId/patch) |
+| delete-sponsored-charge-point | DELETE /api/v1/sponsored-charge-points/{sponsoredChargePointId} | Delete an existing sponsored charge point |  | D | [docs](https://developer.monta.com/api/v1/sponsored-charge-points/sponsoredChargePointId/delete) |

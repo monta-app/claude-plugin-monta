@@ -6,7 +6,7 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 
 | Tool | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-charge-point-integrations | GET /api/v1/charge-point-integrations | Retrieve a list of charge points integrations | page, perPage, chargePointId, includeDeleted | R | [docs](https://developer.monta.com/api/v1/retrieve-a-list-of-charge-points-integrations) |
-| post-or-put-charge-point-integration | PUT /api/v1/charge-point-integrations | Create or update a charge point integration |  | M | [docs](https://developer.monta.com/api/v1/create-or-update-a-charge-point-integration) |
-| get-charge-point-integration | GET /api/v1/charge-point-integrations/{chargePointIntegrationId} | Retrieve a single charge point integration |  | R | [docs](https://developer.monta.com/api/v1/retrieve-a-single-charge-point-integration) |
-| delete-charge-point-integration | DELETE /api/v1/charge-point-integrations/{chargePointIntegrationId} | Delete a charge point integration |  | D | [docs](https://developer.monta.com/api/v1/delete-a-charge-point-integration) |
+| get-charge-point-integrations | GET /api/v1/charge-point-integrations | Retrieve a list of charge points integrations | page, perPage, chargePointId, includeDeleted | R | [docs](https://developer.monta.com/api/v1/charge-point-integrations/get) |
+| post-or-put-charge-point-integration | PUT /api/v1/charge-point-integrations | Create or update a charge point integration |  | M | [docs](https://developer.monta.com/api/v1/charge-point-integrations/put) |
+| get-charge-point-integration | GET /api/v1/charge-point-integrations/{chargePointIntegrationId} | Retrieve a single charge point integration |  | R | [docs](https://developer.monta.com/api/v1/charge-point-integrations/chargePointIntegrationId/get) |
+| delete-charge-point-integration | DELETE /api/v1/charge-point-integrations/{chargePointIntegrationId} | Delete a charge point integration |  | D | [docs](https://developer.monta.com/api/v1/charge-point-integrations/chargePointIntegrationId/delete) |

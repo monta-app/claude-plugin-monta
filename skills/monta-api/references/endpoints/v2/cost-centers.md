@@ -6,8 +6,8 @@ HTTP only with the `Monta-Version: v2` header, none of these is an MCP tool, see
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-cost-centers | GET /api/v1/cost-centers | Retrieve a list of cost centers | page, perPage, teamId, includeDeleted | R | [docs](https://developer.monta.com/api/v2/retrieve-a-list-of-cost-centers) |
-| post-cost-center | POST /api/v1/cost-centers | Create a cost center |  | M | [docs](https://developer.monta.com/api/v2/create-a-cost-center) |
-| get-cost-center | GET /api/v1/cost-centers/{costCenterId} | Retrieve a single cost center |  | R | [docs](https://developer.monta.com/api/v2/retrieve-a-single-cost-center) |
-| patch-cost-center | PATCH /api/v1/cost-centers/{costCenterId} | Update a cost center |  | M | [docs](https://developer.monta.com/api/v2/update-a-cost-center) |
-| delete-cost-center | DELETE /api/v1/cost-centers/{costCenterId} | Delete an existing cost center |  | D | [docs](https://developer.monta.com/api/v2/delete-an-existing-cost-center) |
+| get-cost-centers | GET /api/v1/cost-centers | Retrieve a list of cost centers | page, perPage, teamId, includeDeleted | R | [docs](https://developer.monta.com/api/v2/cost-centers/get) |
+| post-cost-center | POST /api/v1/cost-centers | Create a cost center |  | M | [docs](https://developer.monta.com/api/v2/cost-centers/post) |
+| get-cost-center | GET /api/v1/cost-centers/{costCenterId} | Retrieve a single cost center |  | R | [docs](https://developer.monta.com/api/v2/cost-centers/costCenterId/get) |
+| patch-cost-center | PATCH /api/v1/cost-centers/{costCenterId} | Update a cost center |  | M | [docs](https://developer.monta.com/api/v2/cost-centers/costCenterId/patch) |
+| delete-cost-center | DELETE /api/v1/cost-centers/{costCenterId} | Delete an existing cost center |  | D | [docs](https://developer.monta.com/api/v2/cost-centers/costCenterId/delete) |

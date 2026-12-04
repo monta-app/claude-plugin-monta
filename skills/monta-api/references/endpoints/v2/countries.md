@@ -6,5 +6,5 @@ HTTP only with the `Monta-Version: v2` header, none of these is an MCP tool, see
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| getCountries | GET /api/v1/countries | Retrieve a countries. |  | R | [docs](https://developer.monta.com/api/v2/retrieve-a-countries) |
-| getCountry | GET /api/v1/countries/{id} | Retrieve a country. |  | R | [docs](https://developer.monta.com/api/v2/retrieve-a-country) |
+| getCountries | GET /api/v1/countries | Retrieve a countries. |  | R | [docs](https://developer.monta.com/api/v2/countries) |
+| getCountry | GET /api/v1/countries/{id} | Retrieve a country. |  | R | [docs](https://developer.monta.com/api/v2/countries/id) |

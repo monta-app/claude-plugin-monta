@@ -6,8 +6,8 @@ HTTP only with the `Monta-Version: v2` header, none of these is an MCP tool, see
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-price-group-tags | GET /api/v1/price-group-tags | Retrieve price group tags. | page, perPage, name, partnerExternalId | R | [docs](https://developer.monta.com/api/v2/retrieve-price-group-tags) |
-| post-price-group-tag | POST /api/v1/price-group-tags | Create a price group tag |  | M | [docs](https://developer.monta.com/api/v2/create-a-price-group-tag) |
-| get-price-group-tag | GET /api/v1/price-group-tags/{id} | Retrieve a single price group tag |  | R | [docs](https://developer.monta.com/api/v2/retrieve-a-single-price-group-tag) |
-| patch-price-group-tag | PATCH /api/v1/price-group-tags/{id} | Update a price group tag |  | M | [docs](https://developer.monta.com/api/v2/update-a-price-group-tag) |
-| delete-price-group-tag | DELETE /api/v1/price-group-tags/{id} | Delete an existing price group tag |  | D | [docs](https://developer.monta.com/api/v2/delete-an-existing-price-group-tag) |
+| get-price-group-tags | GET /api/v1/price-group-tags | Retrieve price group tags. | page, perPage, name, partnerExternalId | R | [docs](https://developer.monta.com/api/v2/price-group-tags/get) |
+| post-price-group-tag | POST /api/v1/price-group-tags | Create a price group tag |  | M | [docs](https://developer.monta.com/api/v2/price-group-tags/post) |
+| get-price-group-tag | GET /api/v1/price-group-tags/{id} | Retrieve a single price group tag |  | R | [docs](https://developer.monta.com/api/v2/price-group-tags/id/get) |
+| patch-price-group-tag | PATCH /api/v1/price-group-tags/{id} | Update a price group tag |  | M | [docs](https://developer.monta.com/api/v2/price-group-tags/id/patch) |
+| delete-price-group-tag | DELETE /api/v1/price-group-tags/{id} | Delete an existing price group tag |  | D | [docs](https://developer.monta.com/api/v2/price-group-tags/id/delete) |

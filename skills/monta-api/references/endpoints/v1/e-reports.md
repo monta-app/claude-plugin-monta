@@ -6,5 +6,5 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 
 | Tool | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-e-reports | GET /api/v1/e-reports | Retrieves the e-reports filed for a declarant | ownerType, ownerId, periodFrom, periodTo, perPage, before, after | R | [docs](https://developer.monta.com/api/v1/retrieves-the-e-reports-filed-for-a-declarant) |
-| get-e-report-declarants | GET /api/v1/e-reports/declarants | Lists the declarants you may read e-reports for |  | R | [docs](https://developer.monta.com/api/v1/lists-the-declarants-you-may-read-e-reports-for) |
+| get-e-reports | GET /api/v1/e-reports | Retrieves the e-reports filed for a declarant | ownerType, ownerId, periodFrom, periodTo, perPage, before, after | R | [docs](https://developer.monta.com/api/v1/e-reports) |
+| get-e-report-declarants | GET /api/v1/e-reports/declarants | Lists the declarants you may read e-reports for |  | R | [docs](https://developer.monta.com/api/v1/e-reports/declarants) |
