@@ -6,4 +6,4 @@ HTTP only with the `Monta-Version: v2` header, none of these is an MCP tool, see
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-cdrs | GET /api/v1/cdrs | List CDRs (cursor-paginated) | operatorId, from, to, cursor, limit | R | [docs](https://developer.monta.com/api/v2/list-cdrs-cursor-paginated) |
+| get-cdrs | GET /api/v1/cdrs | List CDRs (cursor-paginated) | operatorId, from, to, cursor, limit | R | [docs](https://developer.monta.com/api/v2/cdrs) |

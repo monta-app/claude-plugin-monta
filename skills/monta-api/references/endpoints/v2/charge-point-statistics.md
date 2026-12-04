@@ -6,5 +6,5 @@ HTTP only with the `Monta-Version: v2` header, none of these is an MCP tool, see
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-charge-point-statistics | GET /api/v1/charge-point-statistics/by-charge-point | Retrieve statistics related to a charge point | chargePointId, fromDate, toDate | R | [docs](https://developer.monta.com/api/v2/retrieve-statistics-related-to-a-charge-point) |
-| get-site-statistics | GET /api/v1/charge-point-statistics/by-site | Retrieve statistics related to a site | siteId, fromDate, toDate | R | [docs](https://developer.monta.com/api/v2/retrieve-statistics-related-to-a-site) |
+| get-charge-point-statistics | GET /api/v1/charge-point-statistics/by-charge-point | Retrieve statistics related to a charge point | chargePointId, fromDate, toDate | R | [docs](https://developer.monta.com/api/v2/charge-point-statistics/by-charge-point) |
+| get-site-statistics | GET /api/v1/charge-point-statistics/by-site | Retrieve statistics related to a site | siteId, fromDate, toDate | R | [docs](https://developer.monta.com/api/v2/charge-point-statistics/by-site) |

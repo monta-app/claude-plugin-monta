@@ -6,16 +6,16 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 
 | Tool | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| getPriceGroups | GET /api/v1/price-groups | Retrieve a list of price groups. | teamId, type, pricingType, search, page, perPage | R | [docs](https://developer.monta.com/api/v1/retrieve-a-list-of-price-groups) |
-| create-price-group | POST /api/v1/price-groups | Creates a price group |  | M | [docs](https://developer.monta.com/api/v1/creates-a-price-group) |
-| delete-tariff-from-price-groups | DELETE /api/v1/price-groups/tariffs/{tariffId} | Bulk remove a tariff from all price groups |  | D | [docs](https://developer.monta.com/api/v1/bulk-remove-a-tariff-from-all-price-groups) |
-| getPriceGroup | GET /api/v1/price-groups/{id} | Retrieve a price group. |  | R | [docs](https://developer.monta.com/api/v1/retrieve-a-price-group) |
-| update-price-group | PUT /api/v1/price-groups/{id} | Updates a price group |  | M | [docs](https://developer.monta.com/api/v1/updates-a-price-group) |
-| delete-price-group | DELETE /api/v1/price-groups/{id} | Deletes a price group |  | D | [docs](https://developer.monta.com/api/v1/deletes-a-price-group) |
-| get-applied-teams-for-price-group | GET /api/v1/price-groups/{id}/applied-teams | List teams the price group has been applied to. | teamOperatorIds, search, page, perPage | R | [docs](https://developer.monta.com/api/v1/list-teams-the-price-group-has-been-applied-to) |
-| apply-price-group | PUT /api/v1/price-groups/{id}/apply | Apply price group to charge points, sites or team members |  | M | [docs](https://developer.monta.com/api/v1/apply-price-group-to-charge-points-sites-or-team-members) |
-| get-charge-points-in-price-group | GET /api/v1/price-groups/{id}/charge-points | List charge points in a price group. | page, perPage | R | [docs](https://developer.monta.com/api/v1/list-charge-points-in-a-price-group) |
-| set-default-price-group | PUT /api/v1/price-groups/{id}/default | Sets a price group as default | teamId | M | [docs](https://developer.monta.com/api/v1/sets-a-price-group-as-default) |
-| create-price-group-fee | POST /api/v1/price-groups/{id}/fees | Add a fee to a price group |  | M | [docs](https://developer.monta.com/api/v1/add-a-fee-to-a-price-group) |
-| update-price-group-fee | PUT /api/v1/price-groups/{id}/fees/{feeId} | Update a fee in a price group |  | M | [docs](https://developer.monta.com/api/v1/update-a-fee-in-a-price-group) |
-| delete-price-group-fee | DELETE /api/v1/price-groups/{id}/fees/{feeId} | Delete a fee from a price group |  | D | [docs](https://developer.monta.com/api/v1/delete-a-fee-from-a-price-group) |
+| getPriceGroups | GET /api/v1/price-groups | Retrieve a list of price groups. | teamId, type, pricingType, search, page, perPage | R | [docs](https://developer.monta.com/api/v1/price-groups/get) |
+| create-price-group | POST /api/v1/price-groups | Creates a price group |  | M | [docs](https://developer.monta.com/api/v1/price-groups/post) |
+| delete-tariff-from-price-groups | DELETE /api/v1/price-groups/tariffs/{tariffId} | Bulk remove a tariff from all price groups |  | D | [docs](https://developer.monta.com/api/v1/price-groups/tariffs/tariffId) |
+| getPriceGroup | GET /api/v1/price-groups/{id} | Retrieve a price group. |  | R | [docs](https://developer.monta.com/api/v1/price-groups/id/get) |
+| update-price-group | PUT /api/v1/price-groups/{id} | Updates a price group |  | M | [docs](https://developer.monta.com/api/v1/price-groups/id/put) |
+| delete-price-group | DELETE /api/v1/price-groups/{id} | Deletes a price group |  | D | [docs](https://developer.monta.com/api/v1/price-groups/id/delete) |
+| get-applied-teams-for-price-group | GET /api/v1/price-groups/{id}/applied-teams | List teams the price group has been applied to. | teamOperatorIds, search, page, perPage | R | [docs](https://developer.monta.com/api/v1/price-groups/id/applied-teams) |
+| apply-price-group | PUT /api/v1/price-groups/{id}/apply | Apply price group to charge points, sites or team members |  | M | [docs](https://developer.monta.com/api/v1/price-groups/id/apply) |
+| get-charge-points-in-price-group | GET /api/v1/price-groups/{id}/charge-points | List charge points in a price group. | page, perPage | R | [docs](https://developer.monta.com/api/v1/price-groups/id/charge-points) |
+| set-default-price-group | PUT /api/v1/price-groups/{id}/default | Sets a price group as default | teamId | M | [docs](https://developer.monta.com/api/v1/price-groups/id/default) |
+| create-price-group-fee | POST /api/v1/price-groups/{id}/fees | Add a fee to a price group |  | M | [docs](https://developer.monta.com/api/v1/price-groups/id/fees) |
+| update-price-group-fee | PUT /api/v1/price-groups/{id}/fees/{feeId} | Update a fee in a price group |  | M | [docs](https://developer.monta.com/api/v1/price-groups/id/fees/feeId/put) |
+| delete-price-group-fee | DELETE /api/v1/price-groups/{id}/fees/{feeId} | Delete a fee from a price group |  | D | [docs](https://developer.monta.com/api/v1/price-groups/id/fees/feeId/delete) |

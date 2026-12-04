@@ -6,4 +6,4 @@ HTTP only, none of these is an MCP tool, see `../endpoints.md`. Safety: **R** re
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-personal-wallet | GET /api/v1/wallets/personal | Retrieve the wallet of your personal team. |  | R | [docs](https://docs.public-api.monta.com/api/retrieve-the-wallet-of-your-personal-team) |
+| get-personal-wallet | GET /api/v1/wallets/personal | Retrieve the wallet of your personal team. |  | R | [docs](https://docs.public-api.monta.com/api/v1/wallets/personal) |

@@ -12,7 +12,6 @@ Safety: **R** read-only, **M** mutating (confirm first), **D** destructive (conf
 | Authentication | 3 | [endpoints/authentication.md](endpoints/authentication.md) |
 | Charge Points | 2 | [endpoints/charge-points.md](endpoints/charge-points.md) |
 | Charges | 5 | [endpoints/charges.md](endpoints/charges.md) |
-| Location | 1 | [endpoints/location.md](endpoints/location.md) |
 | Open Data | 1 | [endpoints/open-data.md](endpoints/open-data.md) |
 | Wallet Transactions | 2 | [endpoints/wallet-transactions.md](endpoints/wallet-transactions.md) |
 | Wallets | 1 | [endpoints/wallets.md](endpoints/wallets.md) |

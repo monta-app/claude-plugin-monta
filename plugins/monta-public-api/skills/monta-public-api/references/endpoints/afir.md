@@ -6,6 +6,6 @@ HTTP only, none of these is an MCP tool, see `../endpoints.md`. Safety: **R** re
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-afir-charge-points | GET /api/v1/afir/charge-points | List AFIR-compliant charge points | country, page, perPage | R | [docs](https://docs.public-api.monta.com/api/list-afir-compliant-charge-points) |
-| get-afir-charge-points-status | GET /api/v1/afir/charge-points/status | Get AFIR EVSE statuses changed since a cursor | country, since, cursor, perPage | R | [docs](https://docs.public-api.monta.com/api/get-afir-evse-statuses-changed-since-a-cursor) |
-| get-afir-evse-status | GET /api/v1/afir/charge-points/{evseId}/status | Get EVSE dynamic status |  | R | [docs](https://docs.public-api.monta.com/api/get-evse-dynamic-status) |
+| get-afir-charge-points | GET /api/v1/afir/charge-points | List AFIR-compliant charge points | country, page, perPage | R | [docs](https://docs.public-api.monta.com/api/v1/afir/charge-points) |
+| get-afir-charge-points-status | GET /api/v1/afir/charge-points/status | Get AFIR EVSE statuses changed since a cursor | country, since, cursor, perPage | R | [docs](https://docs.public-api.monta.com/api/v1/afir/charge-points/status) |
+| get-afir-evse-status | GET /api/v1/afir/charge-points/{evseId}/status | Get EVSE dynamic status |  | R | [docs](https://docs.public-api.monta.com/api/v1/afir/charge-points/evseId/status) |

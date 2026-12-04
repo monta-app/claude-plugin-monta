@@ -6,6 +6,6 @@ HTTP only with the `Monta-Version: v2` header, none of these is an MCP tool, see
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| getChangeLog | GET /api/v1/energy/sites/{siteId}/change-log | Get settings change log for a site | entityType, entityId, limit, offset | R | [docs](https://developer.monta.com/api/v2/get-settings-change-log-for-a-site) |
-| getChangeLogCount | GET /api/v1/energy/sites/{siteId}/change-log/count | Count settings change log entries for a site | entityType, entityId | R | [docs](https://developer.monta.com/api/v2/count-settings-change-log-entries-for-a-site) |
-| updateComment | PATCH /api/v1/energy/sites/{siteId}/change-log/{entryId} | Update a change log entry comment |  | M | [docs](https://developer.monta.com/api/v2/update-a-change-log-entry-comment) |
+| getChangeLog | GET /api/v1/energy/sites/{siteId}/change-log | Get settings change log for a site | entityType, entityId, limit, offset | R | [docs](https://developer.monta.com/api/v2/energy/sites/siteId/change-log) |
+| getChangeLogCount | GET /api/v1/energy/sites/{siteId}/change-log/count | Count settings change log entries for a site | entityType, entityId | R | [docs](https://developer.monta.com/api/v2/energy/sites/siteId/change-log/count) |
+| updateComment | PATCH /api/v1/energy/sites/{siteId}/change-log/{entryId} | Update a change log entry comment |  | M | [docs](https://developer.monta.com/api/v2/energy/sites/siteId/change-log/entryId) |

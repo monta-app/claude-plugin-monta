@@ -6,5 +6,5 @@ HTTP only, none of these is an MCP tool, see `../endpoints.md`. Safety: **R** re
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-wallet-transactions | GET /api/v1/wallet-transactions | Retrieve a list of wallet transactions. | state, fromDate, toDate, page, perPage | R | [docs](https://docs.public-api.monta.com/api/retrieve-a-list-of-wallet-transactions) |
-| get-wallet-transaction | GET /api/v1/wallet-transactions/{transactionId} | Retrieve a single wallet transaction. |  | R | [docs](https://docs.public-api.monta.com/api/retrieve-a-single-wallet-transaction) |
+| get-wallet-transactions | GET /api/v1/wallet-transactions | Retrieve a list of wallet transactions. | state, fromDate, toDate, page, perPage | R | [docs](https://docs.public-api.monta.com/api/v1/wallet-transactions) |
+| get-wallet-transaction | GET /api/v1/wallet-transactions/{transactionId} | Retrieve a single wallet transaction. |  | R | [docs](https://docs.public-api.monta.com/api/v1/wallet-transactions/transactionId) |

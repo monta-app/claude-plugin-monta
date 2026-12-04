@@ -6,14 +6,14 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 
 | Tool | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-subscriptions | GET /api/v1/subscriptions | Retrieve a list of subscriptions | page, perPage, planId, chargePointId, customerId, customerType, subscriptionPurchaseId | R | [docs](https://developer.monta.com/api/v1/retrieve-a-list-of-subscriptions) |
-| create-subscription | POST /api/v1/subscriptions | Create subscription |  | M | [docs](https://developer.monta.com/api/v1/create-subscription) |
-| bulk-create-subscriptions | POST /api/v1/subscriptions/bulk | Bulk create subscriptions |  | M | [docs](https://developer.monta.com/api/v1/bulk-create-subscriptions) |
-| get-subscription-stats | GET /api/v1/subscriptions/stats | Retrieve subscription statistics |  | R | [docs](https://developer.monta.com/api/v1/retrieve-subscription-statistics) |
-| get-subscription | GET /api/v1/subscriptions/{subscriptionId} | Retrieve a subscription |  | R | [docs](https://developer.monta.com/api/v1/retrieve-a-subscription) |
-| update-subscription | PUT /api/v1/subscriptions/{subscriptionId} | Update subscription |  | M | [docs](https://developer.monta.com/api/v1/update-subscription) |
-| delete-subscription | DELETE /api/v1/subscriptions/{subscriptionId} | Cancel subscription | cancellationOption | D | [docs](https://developer.monta.com/api/v1/cancel-subscription) |
-| approve-subscription | POST /api/v1/subscriptions/{subscriptionId}/approve | Approve subscription |  | M | [docs](https://developer.monta.com/api/v1/approve-subscription) |
-| get-subscription-cancel-preview | GET /api/v1/subscriptions/{subscriptionId}/cancel/preview | Preview a subscription cancellation | cancellationOption | R | [docs](https://developer.monta.com/api/v1/preview-a-subscription-cancellation) |
-| renew-subscription | POST /api/v1/subscriptions/{subscriptionId}/renew | Renew a subscription |  | M | [docs](https://developer.monta.com/api/v1/renew-a-subscription) |
-| subscribe-team-to-plan | POST /api/v1/teams/{teamId}/plans/{planId}/subscribe | Subscribe a team to a plan |  | M | [docs](https://developer.monta.com/api/v1/subscribe-a-team-to-a-plan) |
+| get-subscriptions | GET /api/v1/subscriptions | Retrieve a list of subscriptions | page, perPage, planId, chargePointId, customerId, customerType, subscriptionPurchaseId | R | [docs](https://developer.monta.com/api/v1/subscriptions/get) |
+| create-subscription | POST /api/v1/subscriptions | Create subscription |  | M | [docs](https://developer.monta.com/api/v1/subscriptions/post) |
+| bulk-create-subscriptions | POST /api/v1/subscriptions/bulk | Bulk create subscriptions |  | M | [docs](https://developer.monta.com/api/v1/subscriptions/bulk) |
+| get-subscription-stats | GET /api/v1/subscriptions/stats | Retrieve subscription statistics |  | R | [docs](https://developer.monta.com/api/v1/subscriptions/stats) |
+| get-subscription | GET /api/v1/subscriptions/{subscriptionId} | Retrieve a subscription |  | R | [docs](https://developer.monta.com/api/v1/subscriptions/subscriptionId/get) |
+| update-subscription | PUT /api/v1/subscriptions/{subscriptionId} | Update subscription |  | M | [docs](https://developer.monta.com/api/v1/subscriptions/subscriptionId/put) |
+| delete-subscription | DELETE /api/v1/subscriptions/{subscriptionId} | Cancel subscription | cancellationOption | D | [docs](https://developer.monta.com/api/v1/subscriptions/subscriptionId/delete) |
+| approve-subscription | POST /api/v1/subscriptions/{subscriptionId}/approve | Approve subscription |  | M | [docs](https://developer.monta.com/api/v1/subscriptions/subscriptionId/approve) |
+| get-subscription-cancel-preview | GET /api/v1/subscriptions/{subscriptionId}/cancel/preview | Preview a subscription cancellation | cancellationOption | R | [docs](https://developer.monta.com/api/v1/subscriptions/subscriptionId/cancel/preview) |
+| renew-subscription | POST /api/v1/subscriptions/{subscriptionId}/renew | Renew a subscription |  | M | [docs](https://developer.monta.com/api/v1/subscriptions/subscriptionId/renew) |
+| subscribe-team-to-plan | POST /api/v1/teams/{teamId}/plans/{planId}/subscribe | Subscribe a team to a plan |  | M | [docs](https://developer.monta.com/api/v1/teams/teamId/plans/planId/subscribe) |

@@ -6,5 +6,5 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 
 | Tool | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-charge-point-brands | GET /api/v1/charge-point-brands | Retrieve list of charge point brands. | search, page, perPage | R | [docs](https://developer.monta.com/api/v1/retrieve-list-of-charge-point-brands) |
-| get-charge-point-brand | GET /api/v1/charge-point-brands/{chargePointBrandId} | Retrieve a charge point brand. |  | R | [docs](https://developer.monta.com/api/v1/retrieve-a-charge-point-brand) |
+| get-charge-point-brands | GET /api/v1/charge-point-brands | Retrieve list of charge point brands. | search, page, perPage | R | [docs](https://developer.monta.com/api/v1/charge-point-brands) |
+| get-charge-point-brand | GET /api/v1/charge-point-brands/{chargePointBrandId} | Retrieve a charge point brand. |  | R | [docs](https://developer.monta.com/api/v1/charge-point-brands/chargePointBrandId) |

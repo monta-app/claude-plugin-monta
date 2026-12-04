@@ -6,11 +6,12 @@ HTTP only with the `Monta-Version: v2` header, none of these is an MCP tool, see
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-promotion-codes | GET /api/v1/promotion-codes | Retrieve a list of promotion codes | page, perPage, operatorId, type, codePrefix, includeDeleted | R | [docs](https://developer.monta.com/api/v2/retrieve-a-list-of-promotion-codes) |
-| create-promotion-code | POST /api/v1/promotion-codes | Create a promotion code |  | M | [docs](https://developer.monta.com/api/v2/create-a-promotion-code) |
-| bulk-create-promotion-codes | POST /api/v1/promotion-codes/bulk | Issue many single-use credit promotion codes |  | M | [docs](https://developer.monta.com/api/v2/issue-many-single-use-credit-promotion-codes) |
-| redeem-promotion-code | POST /api/v1/promotion-codes/redeem | Redeem a promotion code |  | M | [docs](https://developer.monta.com/api/v2/redeem-a-promotion-code) |
-| validate-promotion-code | POST /api/v1/promotion-codes/validate-code | Validate a promotion code |  | M | [docs](https://developer.monta.com/api/v2/validate-a-promotion-code) |
-| get-promotion-code-by-id | GET /api/v1/promotion-codes/{id} | Retrieve a single promotion code |  | R | [docs](https://developer.monta.com/api/v2/retrieve-a-single-promotion-code) |
-| update-promotion-code | PATCH /api/v1/promotion-codes/{id} | Update a promotion code |  | M | [docs](https://developer.monta.com/api/v2/update-a-promotion-code) |
-| delete-promotion-code | DELETE /api/v1/promotion-codes/{id} | Delete a promotion code |  | D | [docs](https://developer.monta.com/api/v2/delete-a-promotion-code) |
+| get-promotion-codes | GET /api/v1/promotion-codes | Retrieve a list of promotion codes | page, perPage, operatorId, type, codePrefix, includeDeleted | R | [docs](https://developer.monta.com/api/v2/promotion-codes/get) |
+| create-promotion-code | POST /api/v1/promotion-codes | Create a promotion code |  | M | [docs](https://developer.monta.com/api/v2/promotion-codes/post) |
+| bulk-create-promotion-codes | POST /api/v1/promotion-codes/bulk | Issue many single-use credit promotion codes |  | M | [docs](https://developer.monta.com/api/v2/promotion-codes/bulk) |
+| redeem-promotion-code | POST /api/v1/promotion-codes/redeem | Redeem a promotion code |  | M | [docs](https://developer.monta.com/api/v2/promotion-codes/redeem) |
+| validate-promotion-code | POST /api/v1/promotion-codes/validate-code | Validate a promotion code |  | M | [docs](https://developer.monta.com/api/v2/promotion-codes/validate-code) |
+| get-promotion-code-by-id | GET /api/v1/promotion-codes/{id} | Retrieve a single promotion code |  | R | [docs](https://developer.monta.com/api/v2/promotion-codes/id/get) |
+| update-promotion-code | PATCH /api/v1/promotion-codes/{id} | Update a promotion code |  | M | [docs](https://developer.monta.com/api/v2/promotion-codes/id/patch) |
+| delete-promotion-code | DELETE /api/v1/promotion-codes/{id} | Delete a promotion code |  | D | [docs](https://developer.monta.com/api/v2/promotion-codes/id/delete) |
+| get-promotion-code-redemptions | GET /api/v1/promotion-codes/{id}/redemptions | Retrieve a list of a promotion code's redemptions | page, perPage | R | [docs](https://developer.monta.com/api/v2/promotion-codes/id/redemptions) |

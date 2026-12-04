@@ -6,4 +6,4 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 
 | Tool | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-prices-forecast | GET /api/v1/prices/forecast | Retrieve prices forecast. | chargePointId, priceGroupId, teamMemberId | R | [docs](https://developer.monta.com/api/v1/retrieve-prices-forecast) |
+| get-prices-forecast | GET /api/v1/prices/forecast | Retrieve prices forecast. | chargePointId, priceGroupId, teamMemberId | R | [docs](https://developer.monta.com/api/v1/prices/forecast) |

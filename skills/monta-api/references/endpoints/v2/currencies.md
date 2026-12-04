@@ -6,5 +6,5 @@ HTTP only with the `Monta-Version: v2` header, none of these is an MCP tool, see
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-currencies | GET /api/v1/currencies | Retrieve a list of currencies | page, perPage, identifier | R | [docs](https://developer.monta.com/api/v2/retrieve-a-list-of-currencies) |
-| get-currency | GET /api/v1/currencies/{currencyId} | Retrieve a single currency |  | R | [docs](https://developer.monta.com/api/v2/retrieve-a-single-currency) |
+| get-currencies | GET /api/v1/currencies | Retrieve a list of currencies | page, perPage, identifier | R | [docs](https://developer.monta.com/api/v2/currencies) |
+| get-currency | GET /api/v1/currencies/{currencyId} | Retrieve a single currency |  | R | [docs](https://developer.monta.com/api/v2/currencies/currencyId) |

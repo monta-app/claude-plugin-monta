@@ -6,15 +6,16 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 
 | Tool | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-users | GET /api/v1/users | Retrieve users | page, perPage, email, phone, includeDeleted, fromUpdatedAt | R | [docs](https://developer.monta.com/api/v1/retrieve-users) |
-| create-user | POST /api/v1/users | Create a user |  | M | [docs](https://developer.monta.com/api/v1/create-a-user) |
-| send-users-welcome-email | POST /api/v1/users/welcome-email | Send the welcome email to users |  | M | [docs](https://developer.monta.com/api/v1/send-the-welcome-email-to-users) |
-| get-user | GET /api/v1/users/{userId} | Retrieve a user |  | R | [docs](https://developer.monta.com/api/v1/retrieve-a-user) |
-| patch-user | PATCH /api/v1/users/{userId} | Update a user |  | M | [docs](https://developer.monta.com/api/v1/update-a-user) |
-| delete-user | DELETE /api/v1/users/{userId} | Delete a user |  | D | [docs](https://developer.monta.com/api/v1/delete-a-user) |
-| get-user-charge-points | GET /api/v1/users/{userId}/charge-points | Retrieve charge-points for a user | page, perPage | R | [docs](https://developer.monta.com/api/v1/retrieve-charge-points-for-a-user) |
-| get-user-charges | GET /api/v1/users/{userId}/charges | Retrieve charges for a user | page, perPage | R | [docs](https://developer.monta.com/api/v1/retrieve-charges-for-a-user) |
-| patch-user-contacts | PATCH /api/v1/users/{userId}/contacts | Update contact information for a user |  | M | [docs](https://developer.monta.com/api/v1/update-contact-information-for-a-user) |
-| set-user-default-team | PUT /api/v1/users/{userId}/default-team | Set the default team for a user |  | M | [docs](https://developer.monta.com/api/v1/set-the-default-team-for-a-user) |
-| export-user-data | POST /api/v1/users/{userId}/export-data | Request export of user data |  | D | [docs](https://developer.monta.com/api/v1/request-export-of-user-data) |
-| get-user-teams | GET /api/v1/users/{userId}/teams | Retrieve teams for a user | page, perPage | R | [docs](https://developer.monta.com/api/v1/retrieve-teams-for-a-user) |
+| get-users | GET /api/v1/users | Retrieve users | page, perPage, email, phone, includeDeleted, fromUpdatedAt | R | [docs](https://developer.monta.com/api/v1/users/get) |
+| create-user | POST /api/v1/users | Create a user |  | M | [docs](https://developer.monta.com/api/v1/users/post) |
+| send-users-welcome-email | POST /api/v1/users/welcome-email | Send the welcome email to users |  | M | [docs](https://developer.monta.com/api/v1/users/welcome-email) |
+| get-user | GET /api/v1/users/{userId} | Retrieve a user |  | R | [docs](https://developer.monta.com/api/v1/users/userId/get) |
+| patch-user | PATCH /api/v1/users/{userId} | Update a user |  | M | [docs](https://developer.monta.com/api/v1/users/userId/patch) |
+| delete-user | DELETE /api/v1/users/{userId} | Delete a user |  | D | [docs](https://developer.monta.com/api/v1/users/userId/delete) |
+| get-user-charge-points | GET /api/v1/users/{userId}/charge-points | Retrieve charge-points for a user | page, perPage | R | [docs](https://developer.monta.com/api/v1/users/userId/charge-points) |
+| get-user-charges | GET /api/v1/users/{userId}/charges | Retrieve charges for a user | page, perPage | R | [docs](https://developer.monta.com/api/v1/users/userId/charges) |
+| patch-user-contacts | PATCH /api/v1/users/{userId}/contacts | Update contact information for a user |  | M | [docs](https://developer.monta.com/api/v1/users/userId/contacts) |
+| set-user-default-team | PUT /api/v1/users/{userId}/default-team | Set the default team for a user |  | M | [docs](https://developer.monta.com/api/v1/users/userId/default-team) |
+| export-user-data | POST /api/v1/users/{userId}/export-data | Request export of user data |  | D | [docs](https://developer.monta.com/api/v1/users/userId/export-data) |
+| get-user-kwh-allowances | GET /api/v1/users/{userId}/kwh-allowances | Retrieve kWh allowances for a user | page, perPage | R | [docs](https://developer.monta.com/api/v1/users/userId/kwh-allowances) |
+| get-user-teams | GET /api/v1/users/{userId}/teams | Retrieve teams for a user | page, perPage | R | [docs](https://developer.monta.com/api/v1/users/userId/teams) |
