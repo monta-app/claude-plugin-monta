@@ -8,6 +8,7 @@ Safety: **R** read-only, **M** mutating (confirm first), **D** destructive (conf
 
 | Tag | Operations | File |
 |---|---|---|
+| AI | 2 | [endpoints/v1/ai.md](endpoints/v1/ai.md) |
 | Alerts | 7 | [endpoints/v1/alerts.md](endpoints/v1/alerts.md) |
 | Audit Log | 2 | [endpoints/v1/audit-log.md](endpoints/v1/audit-log.md) |
 | Authentication | 2 | [endpoints/v1/authentication.md](endpoints/v1/authentication.md) |
@@ -20,9 +21,10 @@ Safety: **R** read-only, **M** mutating (confirm first), **D** destructive (conf
 | Charge Point Integrations | 4 | [endpoints/v1/charge-point-integrations.md](endpoints/v1/charge-point-integrations.md) |
 | Charge Point Models | 2 | [endpoints/v1/charge-point-models.md](endpoints/v1/charge-point-models.md) |
 | Charge Point Statistics | 2 | [endpoints/v1/charge-point-statistics.md](endpoints/v1/charge-point-statistics.md) |
-| Charge Points | 32 | [endpoints/v1/charge-points.md](endpoints/v1/charge-points.md) |
+| Charge Points | 33 | [endpoints/v1/charge-points.md](endpoints/v1/charge-points.md) |
 | Charge Points Charging Rules | 5 | [endpoints/v1/charge-points-charging-rules.md](endpoints/v1/charge-points-charging-rules.md) |
 | Charge Points Sensors | 5 | [endpoints/v1/charge-points-sensors.md](endpoints/v1/charge-points-sensors.md) |
+| Charge Ratings | 2 | [endpoints/v1/charge-ratings.md](endpoints/v1/charge-ratings.md) |
 | Charges | 14 | [endpoints/v1/charges.md](endpoints/v1/charges.md) |
 | Consumer | 1 | [endpoints/v1/consumer.md](endpoints/v1/consumer.md) |
 | Cost Centers | 5 | [endpoints/v1/cost-centers.md](endpoints/v1/cost-centers.md) |
@@ -31,6 +33,7 @@ Safety: **R** read-only, **M** mutating (confirm first), **D** destructive (conf
 | Currencies | 2 | [endpoints/v1/currencies.md](endpoints/v1/currencies.md) |
 | Dashboard Statistics | 1 | [endpoints/v1/dashboard-statistics.md](endpoints/v1/dashboard-statistics.md) |
 | Deeplinks | 5 | [endpoints/v1/deeplinks.md](endpoints/v1/deeplinks.md) |
+| Driver Support Conversations | 2 | [endpoints/v1/driver-support-conversations.md](endpoints/v1/driver-support-conversations.md) |
 | E-invoices | 3 | [endpoints/v1/e-invoices.md](endpoints/v1/e-invoices.md) |
 | E-reports | 2 | [endpoints/v1/e-reports.md](endpoints/v1/e-reports.md) |
 | Energy Change Log | 3 | [endpoints/v1/energy-change-log.md](endpoints/v1/energy-change-log.md) |
@@ -54,13 +57,15 @@ Safety: **R** read-only, **M** mutating (confirm first), **D** destructive (conf
 | Price Groups | 13 | [endpoints/v1/price-groups.md](endpoints/v1/price-groups.md) |
 | Price Groups Tags | 5 | [endpoints/v1/price-groups-tags.md](endpoints/v1/price-groups-tags.md) |
 | Prices Forecast | 1 | [endpoints/v1/prices-forecast.md](endpoints/v1/prices-forecast.md) |
-| Promotion Codes | 8 | [endpoints/v1/promotion-codes.md](endpoints/v1/promotion-codes.md) |
-| Receipts | 1 | [endpoints/v1/receipts.md](endpoints/v1/receipts.md) |
+| Promotion Codes | 9 | [endpoints/v1/promotion-codes.md](endpoints/v1/promotion-codes.md) |
+| Receipts | 2 | [endpoints/v1/receipts.md](endpoints/v1/receipts.md) |
 | Report Reasons | 1 | [endpoints/v1/report-reasons.md](endpoints/v1/report-reasons.md) |
 | Reports | 2 | [endpoints/v1/reports.md](endpoints/v1/reports.md) |
 | Revenue Share | 15 | [endpoints/v1/revenue-share.md](endpoints/v1/revenue-share.md) |
+| Roaming connections | 13 | [endpoints/v1/roaming-connections.md](endpoints/v1/roaming-connections.md) |
 | Schedules | 5 | [endpoints/v1/schedules.md](endpoints/v1/schedules.md) |
 | Sites | 15 | [endpoints/v1/sites.md](endpoints/v1/sites.md) |
+| Spending Limits | 3 | [endpoints/v1/spending-limits.md](endpoints/v1/spending-limits.md) |
 | Split Billing | 3 | [endpoints/v1/split-billing.md](endpoints/v1/split-billing.md) |
 | Sponsored Charge Points | 9 | [endpoints/v1/sponsored-charge-points.md](endpoints/v1/sponsored-charge-points.md) |
 | Subscription Purchases | 2 | [endpoints/v1/subscription-purchases.md](endpoints/v1/subscription-purchases.md) |
@@ -68,14 +73,14 @@ Safety: **R** read-only, **M** mutating (confirm first), **D** destructive (conf
 | Tariff | 9 | [endpoints/v1/tariff.md](endpoints/v1/tariff.md) |
 | Tariff Period Groups | 5 | [endpoints/v1/tariff-period-groups.md](endpoints/v1/tariff-period-groups.md) |
 | Tariff Recurring Periods | 5 | [endpoints/v1/tariff-recurring-periods.md](endpoints/v1/tariff-recurring-periods.md) |
-| Tax Compliance | 2 | [endpoints/v1/tax-compliance.md](endpoints/v1/tax-compliance.md) |
+| Tax Compliance | 10 | [endpoints/v1/tax-compliance.md](endpoints/v1/tax-compliance.md) |
 | Team Member Fees | 6 | [endpoints/v1/team-member-fees.md](endpoints/v1/team-member-fees.md) |
 | Team Member Profiles (Member Groups) | 6 | [endpoints/v1/team-member-profiles-member-groups.md](endpoints/v1/team-member-profiles-member-groups.md) |
-| Team Members | 10 | [endpoints/v1/team-members.md](endpoints/v1/team-members.md) |
+| Team Members | 11 | [endpoints/v1/team-members.md](endpoints/v1/team-members.md) |
 | Team bank accounts | 3 | [endpoints/v1/team-bank-accounts.md](endpoints/v1/team-bank-accounts.md) |
 | Teams | 26 | [endpoints/v1/teams.md](endpoints/v1/teams.md) |
 | Themes | 5 | [endpoints/v1/themes.md](endpoints/v1/themes.md) |
-| Users | 12 | [endpoints/v1/users.md](endpoints/v1/users.md) |
+| Users | 13 | [endpoints/v1/users.md](endpoints/v1/users.md) |
 | Vehicles | 17 | [endpoints/v1/vehicles.md](endpoints/v1/vehicles.md) |
 | Wallet Transactions | 4 | [endpoints/v1/wallet-transactions.md](endpoints/v1/wallet-transactions.md) |
 | Wallets | 2 | [endpoints/v1/wallets.md](endpoints/v1/wallets.md) |

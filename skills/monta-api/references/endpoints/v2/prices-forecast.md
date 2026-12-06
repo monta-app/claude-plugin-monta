@@ -6,4 +6,4 @@ HTTP only with the `Monta-Version: v2` header, none of these is an MCP tool, see
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-prices-forecast | GET /api/v1/prices/forecast | Retrieve prices forecast. | chargePointId, priceGroupId, teamMemberId | R | [docs](https://developer.monta.com/api/v2/retrieve-prices-forecast) |
+| get-prices-forecast | GET /api/v1/prices/forecast | Retrieve prices forecast. | chargePointId, priceGroupId, teamMemberId | R | [docs](https://developer.monta.com/api/v2/prices/forecast) |

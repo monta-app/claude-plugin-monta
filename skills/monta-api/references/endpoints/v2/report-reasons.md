@@ -6,4 +6,4 @@ HTTP only with the `Monta-Version: v2` header, none of these is an MCP tool, see
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-report-reasons | GET /api/v1/report/reasons | Retrieve a list of report reasons for charge point(s). | page, perPage | R | [docs](https://developer.monta.com/api/v2/retrieve-a-list-of-report-reasons-for-charge-point-s) |
+| get-report-reasons | GET /api/v1/report/reasons | Retrieve a list of report reasons for charge point(s). | page, perPage | R | [docs](https://developer.monta.com/api/v2/report/reasons) |

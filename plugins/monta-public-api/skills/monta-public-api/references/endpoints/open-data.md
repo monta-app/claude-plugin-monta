@@ -6,4 +6,4 @@ HTTP only, none of these is an MCP tool, see `../endpoints.md`. Safety: **R** re
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-open-data-locations | GET /api/v1/open-data/locations | List UK charge points in OCPI 2.2.1 Location format | party_id, per_page, after, before, group_by_location | R | [docs](https://docs.public-api.monta.com/api/list-uk-charge-points-in-ocpi-2-2-1-location-format) |
+| get-open-data-locations | GET /api/v1/open-data/locations | List UK charge points in OCPI 2.2.1 Location format | party_id, per_page, after, before, group_by_location | R | [docs](https://docs.public-api.monta.com/api/v1/open-data/locations) |

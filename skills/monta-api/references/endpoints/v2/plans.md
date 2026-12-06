@@ -6,6 +6,6 @@ HTTP only with the `Monta-Version: v2` header, none of these is an MCP tool, see
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-plans | GET /api/v1/plans | Retrieve plans | page, perPage | R | [docs](https://developer.monta.com/api/v2/retrieve-plans) |
-| get-plans-stats | GET /api/v1/plans/stats | Retrieve plan stats |  | R | [docs](https://developer.monta.com/api/v2/retrieve-plan-stats) |
-| get-plan | GET /api/v1/plans/{id} | Retrieve a plan |  | R | [docs](https://developer.monta.com/api/v2/retrieve-a-plan) |
+| get-plans | GET /api/v1/plans | Retrieve plans | page, perPage | R | [docs](https://developer.monta.com/api/v2/plans) |
+| get-plans-stats | GET /api/v1/plans/stats | Retrieve plan stats |  | R | [docs](https://developer.monta.com/api/v2/plans/stats) |
+| get-plan | GET /api/v1/plans/{id} | Retrieve a plan |  | R | [docs](https://developer.monta.com/api/v2/plans/id) |

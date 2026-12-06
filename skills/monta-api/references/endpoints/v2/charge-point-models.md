@@ -6,5 +6,5 @@ HTTP only with the `Monta-Version: v2` header, none of these is an MCP tool, see
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-charge-point-models | GET /api/v1/charge-point-models | Retrieve list of charge point models. | search, brandId, page, perPage | R | [docs](https://developer.monta.com/api/v2/retrieve-list-of-charge-point-models) |
-| get-charge-point-model | GET /api/v1/charge-point-models/{chargePointModelId} | Retrieve a charge point model. |  | R | [docs](https://developer.monta.com/api/v2/retrieve-a-charge-point-model) |
+| get-charge-point-models | GET /api/v1/charge-point-models | Retrieve list of charge point models. | search, brandId, page, perPage | R | [docs](https://developer.monta.com/api/v2/charge-point-models) |
+| get-charge-point-model | GET /api/v1/charge-point-models/{chargePointModelId} | Retrieve a charge point model. |  | R | [docs](https://developer.monta.com/api/v2/charge-point-models/chargePointModelId) |

@@ -6,9 +6,9 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 
 | Tool | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-team-member-fees | GET /api/v1/teams/{teamId}/member-fees | Retrieve a list of member fees for a team. | page, perPage | R | [docs](https://developer.monta.com/api/v1/retrieve-a-list-of-member-fees-for-a-team) |
-| post-team-member-fee | POST /api/v1/teams/{teamId}/member-fees | Create a member fee for a team. |  | M | [docs](https://developer.monta.com/api/v1/create-a-member-fee-for-a-team) |
-| get-team-member-fee | GET /api/v1/teams/{teamId}/member-fees/{id} | Retrieve a single member fee for a team. |  | R | [docs](https://developer.monta.com/api/v1/retrieve-a-single-member-fee-for-a-team) |
-| update-team-member-fee | PUT /api/v1/teams/{teamId}/member-fees/{id} | Update a team member fee. |  | M | [docs](https://developer.monta.com/api/v1/update-a-team-member-fee) |
-| apply-team-member-fee | POST /api/v1/teams/{teamId}/member-fees/{id}/apply | Apply a member fee to one or more team members. |  | M | [docs](https://developer.monta.com/api/v1/apply-a-member-fee-to-one-or-more-team-members) |
-| remove-team-member-fee | DELETE /api/v1/teams/{teamId}/members/{teamMemberId}/member-fee | Remove a member fee from a team member. |  | D | [docs](https://developer.monta.com/api/v1/remove-a-member-fee-from-a-team-member) |
+| get-team-member-fees | GET /api/v1/teams/{teamId}/member-fees | Retrieve a list of member fees for a team. | page, perPage | R | [docs](https://developer.monta.com/api/v1/teams/teamId/member-fees/get) |
+| post-team-member-fee | POST /api/v1/teams/{teamId}/member-fees | Create a member fee for a team. |  | M | [docs](https://developer.monta.com/api/v1/teams/teamId/member-fees/post) |
+| get-team-member-fee | GET /api/v1/teams/{teamId}/member-fees/{id} | Retrieve a single member fee for a team. |  | R | [docs](https://developer.monta.com/api/v1/teams/teamId/member-fees/id/get) |
+| update-team-member-fee | PUT /api/v1/teams/{teamId}/member-fees/{id} | Update a team member fee. |  | M | [docs](https://developer.monta.com/api/v1/teams/teamId/member-fees/id/put) |
+| apply-team-member-fee | POST /api/v1/teams/{teamId}/member-fees/{id}/apply | Apply a member fee to one or more team members. |  | M | [docs](https://developer.monta.com/api/v1/teams/teamId/member-fees/id/apply) |
+| remove-team-member-fee | DELETE /api/v1/teams/{teamId}/members/{teamMemberId}/member-fee | Remove a member fee from a team member. |  | D | [docs](https://developer.monta.com/api/v1/teams/teamId/members/teamMemberId/member-fee) |

@@ -6,6 +6,6 @@ HTTP only with the `Monta-Version: v2` header, none of these is an MCP tool, see
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-charge-key-limit-caps | GET /api/v1/charge-key-limit-caps | Retrieve list of charge key limit caps | operatorId, page, perPage | R | [docs](https://developer.monta.com/api/v2/retrieve-list-of-charge-key-limit-caps) |
-| get-charge-key-limit-cap | GET /api/v1/charge-key-limit-caps/{chargeKeyLimitCapId} | Retrieve charge key limit caps |  | R | [docs](https://developer.monta.com/api/v2/retrieve-charge-key-limit-caps) |
-| patch-charge-key-limit-cap | PATCH /api/v1/charge-key-limit-caps/{chargeKeyLimitCapId} | Patch charge key limit caps |  | M | [docs](https://developer.monta.com/api/v2/patch-charge-key-limit-caps) |
+| get-charge-key-limit-caps | GET /api/v1/charge-key-limit-caps | Retrieve list of charge key limit caps | operatorId, page, perPage | R | [docs](https://developer.monta.com/api/v2/charge-key-limit-caps) |
+| get-charge-key-limit-cap | GET /api/v1/charge-key-limit-caps/{chargeKeyLimitCapId} | Retrieve charge key limit caps |  | R | [docs](https://developer.monta.com/api/v2/charge-key-limit-caps/chargeKeyLimitCapId/get) |
+| patch-charge-key-limit-cap | PATCH /api/v1/charge-key-limit-caps/{chargeKeyLimitCapId} | Patch charge key limit caps |  | M | [docs](https://developer.monta.com/api/v2/charge-key-limit-caps/chargeKeyLimitCapId/patch) |

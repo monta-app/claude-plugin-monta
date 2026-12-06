@@ -6,10 +6,10 @@ HTTP only with the `Monta-Version: v2` header, none of these is an MCP tool, see
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-webhook-config | GET /api/v1/webhooks/config | Get your webhook config |  | R | [docs](https://developer.monta.com/api/v2/get-your-webhook-config) |
-| update-webhook-config | PUT /api/v1/webhooks/config | Update your webhook config |  | M | [docs](https://developer.monta.com/api/v2/update-your-webhook-config) |
-| delete-webhook-config | DELETE /api/v1/webhooks/config | Delete webhook config |  | D | [docs](https://developer.monta.com/api/v2/delete-webhook-config) |
-| get-webhook-entries | GET /api/v1/webhooks/entries | Retrieve webhook entries | page, perPage, status | R | [docs](https://developer.monta.com/api/v2/retrieve-webhook-entries) |
-| replay-webhook-entries | POST /api/v1/webhooks/entries/replay | Replay failed webhook entries |  | M | [docs](https://developer.monta.com/api/v2/replay-failed-webhook-entries) |
-| get-webhook-entries_1 | GET /api/v1/webhooks/entries/{entryId} | Retrieve a single webhook entry by id |  | R | [docs](https://developer.monta.com/api/v2/retrieve-a-single-webhook-entry-by-id) |
-| get-signature-detail | POST /api/v1/webhooks/get-signature-detail | Endpoint to generate and explain signature details | includeSecrets, webhookSecret | M | [docs](https://developer.monta.com/api/v2/endpoint-to-generate-and-explain-signature-details) |
+| get-webhook-config | GET /api/v1/webhooks/config | Get your webhook config |  | R | [docs](https://developer.monta.com/api/v2/webhooks/config/get) |
+| update-webhook-config | PUT /api/v1/webhooks/config | Update your webhook config |  | M | [docs](https://developer.monta.com/api/v2/webhooks/config/put) |
+| delete-webhook-config | DELETE /api/v1/webhooks/config | Delete webhook config |  | D | [docs](https://developer.monta.com/api/v2/webhooks/config/delete) |
+| get-webhook-entries | GET /api/v1/webhooks/entries | Retrieve webhook entries | page, perPage, status | R | [docs](https://developer.monta.com/api/v2/webhooks/entries) |
+| replay-webhook-entries | POST /api/v1/webhooks/entries/replay | Replay failed webhook entries |  | M | [docs](https://developer.monta.com/api/v2/webhooks/entries/replay) |
+| get-webhook-entries_1 | GET /api/v1/webhooks/entries/{entryId} | Retrieve a single webhook entry by id |  | R | [docs](https://developer.monta.com/api/v2/webhooks/entries/entryId) |
+| get-signature-detail | POST /api/v1/webhooks/get-signature-detail | Endpoint to generate and explain signature details | includeSecrets, webhookSecret | M | [docs](https://developer.monta.com/api/v2/webhooks/get-signature-detail) |

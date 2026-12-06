@@ -6,5 +6,5 @@ HTTP only with the `Monta-Version: v2` header, none of these is an MCP tool, see
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-wallets | GET /api/v1/wallets | Retrieve your wallets. | page, perPage, teamId, operatorId | R | [docs](https://developer.monta.com/api/v2/retrieve-your-wallets) |
-| get-wallet | GET /api/v1/wallets/{walletId} | Retrieve a single wallet. |  | R | [docs](https://developer.monta.com/api/v2/retrieve-a-single-wallet) |
+| get-wallets | GET /api/v1/wallets | Retrieve your wallets. | page, perPage, teamId, operatorId, countryId | R | [docs](https://developer.monta.com/api/v2/wallets) |
+| get-wallet | GET /api/v1/wallets/{walletId} | Retrieve a single wallet. |  | R | [docs](https://developer.monta.com/api/v2/wallets/walletId) |

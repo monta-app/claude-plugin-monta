@@ -6,4 +6,4 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 
 | Tool | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| post-cdr-export | POST /api/v1/cdr-exports | Request a CDR export |  | M | [docs](https://developer.monta.com/api/v1/request-a-cdr-export) |
+| post-cdr-export | POST /api/v1/cdr-exports | Request a CDR export |  | M | [docs](https://developer.monta.com/api/v1/cdr-exports) |

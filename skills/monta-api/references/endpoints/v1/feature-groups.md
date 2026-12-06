@@ -6,7 +6,7 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 
 | Tool | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-feature-groups | GET /api/v1/feature-groups | Retrieve a list of feature groups | page, perPage | R | [docs](https://developer.monta.com/api/v1/retrieve-a-list-of-feature-groups) |
-| apply-feature-group-relation | POST /api/v1/feature-groups/{featureGroupId}/apply | Applies a feature group to a relation type |  | M | [docs](https://developer.monta.com/api/v1/applies-a-feature-group-to-a-relation-type) |
-| get-feature-group-configurations | GET /api/v1/feature-groups/{featureGroupId}/configurations | Retrieve a list of feature group configurations | page, perPage | R | [docs](https://developer.monta.com/api/v1/retrieve-a-list-of-feature-group-configurations) |
-| remove-feature-group-relation | POST /api/v1/feature-groups/{featureGroupId}/remove | Removes a feature group from a relation type |  | M | [docs](https://developer.monta.com/api/v1/removes-a-feature-group-from-a-relation-type) |
+| get-feature-groups | GET /api/v1/feature-groups | Retrieve a list of feature groups | page, perPage | R | [docs](https://developer.monta.com/api/v1/feature-groups) |
+| apply-feature-group-relation | POST /api/v1/feature-groups/{featureGroupId}/apply | Applies a feature group to a relation type |  | M | [docs](https://developer.monta.com/api/v1/feature-groups/featureGroupId/apply) |
+| get-feature-group-configurations | GET /api/v1/feature-groups/{featureGroupId}/configurations | Retrieve a list of feature group configurations | page, perPage | R | [docs](https://developer.monta.com/api/v1/feature-groups/featureGroupId/configurations) |
+| remove-feature-group-relation | POST /api/v1/feature-groups/{featureGroupId}/remove | Removes a feature group from a relation type |  | M | [docs](https://developer.monta.com/api/v1/feature-groups/featureGroupId/remove) |
