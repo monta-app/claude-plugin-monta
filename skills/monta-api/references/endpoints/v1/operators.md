@@ -6,9 +6,9 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 
 | Tool | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-operators | GET /api/v1/operators | Retrieve operators | page, perPage | R | [docs](https://developer.monta.com/api/v1/retrieve-operators) |
-| get-operator-third-party-integrations | GET /api/v1/operators/third-party-integrations | Retrieve third-party integration status for the calling operator |  | R | [docs](https://developer.monta.com/api/v1/retrieve-third-party-integration-status-for-the-calling-operator) |
-| post-operator-third-party-integrations | POST /api/v1/operators/third-party-integrations | Connect a third-party integration for the calling operator |  | M | [docs](https://developer.monta.com/api/v1/connect-a-third-party-integration-for-the-calling-operator) |
-| get-operator | GET /api/v1/operators/{id} | Retrieve an operator |  | R | [docs](https://developer.monta.com/api/v1/retrieve-an-operator) |
-| patch-operator | PATCH /api/v1/operators/{id} | Patch an operator |  | M | [docs](https://developer.monta.com/api/v1/patch-an-operator) |
-| get-operator-sub-operators | GET /api/v1/operators/{id}/sub-operators | Retrieve the sub-operators of an operator | page, perPage | R | [docs](https://developer.monta.com/api/v1/retrieve-the-sub-operators-of-an-operator) |
+| get-operators | GET /api/v1/operators | Retrieve operators | page, perPage | R | [docs](https://developer.monta.com/api/v1/operators) |
+| get-operator-third-party-integrations | GET /api/v1/operators/third-party-integrations | Retrieve third-party integration status for the calling operator |  | R | [docs](https://developer.monta.com/api/v1/operators/third-party-integrations/get) |
+| post-operator-third-party-integrations | POST /api/v1/operators/third-party-integrations | Connect a third-party integration for the calling operator |  | M | [docs](https://developer.monta.com/api/v1/operators/third-party-integrations/post) |
+| get-operator | GET /api/v1/operators/{id} | Retrieve an operator |  | R | [docs](https://developer.monta.com/api/v1/operators/id/get) |
+| patch-operator | PATCH /api/v1/operators/{id} | Patch an operator |  | M | [docs](https://developer.monta.com/api/v1/operators/id/patch) |
+| get-operator-sub-operators | GET /api/v1/operators/{id}/sub-operators | Retrieve the sub-operators of an operator | page, perPage | R | [docs](https://developer.monta.com/api/v1/operators/id/sub-operators) |

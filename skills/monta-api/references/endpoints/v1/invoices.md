@@ -6,5 +6,5 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 
 | Tool | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-invoice | GET /api/v1/invoices | Retrieves a list of invoices by walletId | page, perPage, walletId, pageable | R | [docs](https://developer.monta.com/api/v1/retrieves-a-list-of-invoices-by-walletid) |
-| get-invoice_1 | GET /api/v1/invoices/{invoiceId} | Retrieves an invoice by its id | teamId | R | [docs](https://developer.monta.com/api/v1/retrieves-an-invoice-by-its-id) |
+| get-invoice | GET /api/v1/invoices | Retrieves a list of invoices by walletId | page, perPage, walletId, pageable | R | [docs](https://developer.monta.com/api/v1/invoices) |
+| get-invoice_1 | GET /api/v1/invoices/{invoiceId} | Retrieves an invoice by its id | teamId | R | [docs](https://developer.monta.com/api/v1/invoices/invoiceId) |

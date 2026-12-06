@@ -6,10 +6,10 @@ HTTP only with the `Monta-Version: v2` header, none of these is an MCP tool, see
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-alerts | GET /api/v1/alerts | Retrieve a list of alerts. | operatorId, status, lastEventFrom | R | [docs](https://developer.monta.com/api/v2/retrieve-a-list-of-alerts) |
-| post-alert | POST /api/v1/alerts | Create a manual alert. |  | M | [docs](https://developer.monta.com/api/v2/create-a-manual-alert) |
-| get-alert | GET /api/v1/alerts/{alertId} | Retrieve a single alert. | operatorId | R | [docs](https://developer.monta.com/api/v2/retrieve-a-single-alert) |
-| get-alert-comments | GET /api/v1/alerts/{alertId}/comments | Retrieve the comments on an alert. | operatorId | R | [docs](https://developer.monta.com/api/v2/retrieve-the-comments-on-an-alert) |
-| post-alert-comment | POST /api/v1/alerts/{alertId}/comments | Comment on an alert. | operatorId | M | [docs](https://developer.monta.com/api/v2/comment-on-an-alert) |
-| resolve-alert | POST /api/v1/alerts/{alertId}/resolve | Resolve an alert. | operatorId | M | [docs](https://developer.monta.com/api/v2/resolve-an-alert) |
-| snooze-alert | POST /api/v1/alerts/{alertId}/snooze | Snooze an alert. | operatorId | M | [docs](https://developer.monta.com/api/v2/snooze-an-alert) |
+| get-alerts | GET /api/v1/alerts | Retrieve a list of alerts. | operatorId, status, lastEventFrom | R | [docs](https://developer.monta.com/api/v2/alerts/get) |
+| post-alert | POST /api/v1/alerts | Create a manual alert. |  | M | [docs](https://developer.monta.com/api/v2/alerts/post) |
+| get-alert | GET /api/v1/alerts/{alertId} | Retrieve a single alert. | operatorId | R | [docs](https://developer.monta.com/api/v2/alerts/alertId) |
+| get-alert-comments | GET /api/v1/alerts/{alertId}/comments | Retrieve the comments on an alert. | operatorId | R | [docs](https://developer.monta.com/api/v2/alerts/alertId/comments/get) |
+| post-alert-comment | POST /api/v1/alerts/{alertId}/comments | Comment on an alert. | operatorId | M | [docs](https://developer.monta.com/api/v2/alerts/alertId/comments/post) |
+| resolve-alert | POST /api/v1/alerts/{alertId}/resolve | Resolve an alert. | operatorId | M | [docs](https://developer.monta.com/api/v2/alerts/alertId/resolve) |
+| snooze-alert | POST /api/v1/alerts/{alertId}/snooze | Snooze an alert. | operatorId | M | [docs](https://developer.monta.com/api/v2/alerts/alertId/snooze) |

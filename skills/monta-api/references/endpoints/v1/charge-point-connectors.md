@@ -6,5 +6,5 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 
 | Tool | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-connectors | GET /api/v1/charge-point-connectors | Retrieve a list of charge point connectors. | page, perPage | R | [docs](https://developer.monta.com/api/v1/retrieve-a-list-of-charge-point-connectors) |
-| get-connector | GET /api/v1/charge-point-connectors/{connectorId} | Retrieve a single charge point connector. |  | R | [docs](https://developer.monta.com/api/v1/retrieve-a-single-charge-point-connector) |
+| get-connectors | GET /api/v1/charge-point-connectors | Retrieve a list of charge point connectors. | page, perPage | R | [docs](https://developer.monta.com/api/v1/charge-point-connectors) |
+| get-connector | GET /api/v1/charge-point-connectors/{connectorId} | Retrieve a single charge point connector. |  | R | [docs](https://developer.monta.com/api/v1/charge-point-connectors/connectorId) |

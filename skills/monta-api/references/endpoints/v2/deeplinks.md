@@ -6,8 +6,8 @@ HTTP only with the `Monta-Version: v2` header, none of these is an MCP tool, see
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-deeplinks | GET /api/v1/deeplinks | Retrieve a list of deeplinks | page, perPage, operatorId, fromCreatedAt, fromUpdatedAt | R | [docs](https://developer.monta.com/api/v2/retrieve-a-list-of-deeplinks) |
-| post-deeplink | POST /api/v1/deeplinks | Create a deeplink |  | M | [docs](https://developer.monta.com/api/v2/create-a-deeplink) |
-| get-deeplink | GET /api/v1/deeplinks/{deeplinkId} | Retrieve a single deeplink |  | R | [docs](https://developer.monta.com/api/v2/retrieve-a-single-deeplink) |
-| patch-deeplink | PATCH /api/v1/deeplinks/{deeplinkId} | Patch an existing deeplink |  | M | [docs](https://developer.monta.com/api/v2/patch-an-existing-deeplink) |
-| delete-deeplink | DELETE /api/v1/deeplinks/{deeplinkId} | Delete an existing deeplink |  | D | [docs](https://developer.monta.com/api/v2/delete-an-existing-deeplink) |
+| get-deeplinks | GET /api/v1/deeplinks | Retrieve a list of deeplinks | page, perPage, operatorId, fromCreatedAt, fromUpdatedAt | R | [docs](https://developer.monta.com/api/v2/deeplinks/get) |
+| post-deeplink | POST /api/v1/deeplinks | Create a deeplink |  | M | [docs](https://developer.monta.com/api/v2/deeplinks/post) |
+| get-deeplink | GET /api/v1/deeplinks/{deeplinkId} | Retrieve a single deeplink |  | R | [docs](https://developer.monta.com/api/v2/deeplinks/deeplinkId/get) |
+| patch-deeplink | PATCH /api/v1/deeplinks/{deeplinkId} | Patch an existing deeplink |  | M | [docs](https://developer.monta.com/api/v2/deeplinks/deeplinkId/patch) |
+| delete-deeplink | DELETE /api/v1/deeplinks/{deeplinkId} | Delete an existing deeplink |  | D | [docs](https://developer.monta.com/api/v2/deeplinks/deeplinkId/delete) |

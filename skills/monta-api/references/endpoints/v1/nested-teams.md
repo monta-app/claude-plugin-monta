@@ -6,10 +6,10 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 
 | Tool | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| getNestedTeams | GET /api/v1/nested-teams | Retrieve a list of nested team relations | page, perPage, state, includeDeleted, nestedTeamIds, parentTeamIds, priceGroupIds, invitedByUserIds, access | R | [docs](https://developer.monta.com/api/v1/retrieve-a-list-of-nested-team-relations) |
-| invite | POST /api/v1/nested-teams/invite | Nested team invite |  | M | [docs](https://developer.monta.com/api/v1/nested-team-invite) |
-| getNestedTeam | GET /api/v1/nested-teams/{relationId} | Get a nested team by nested team relation id |  | R | [docs](https://developer.monta.com/api/v1/get-a-nested-team-by-nested-team-relation-id) |
-| updateNestedTeam | PATCH /api/v1/nested-teams/{relationId} | Update a nested team relation |  | M | [docs](https://developer.monta.com/api/v1/update-a-nested-team-relation) |
-| deleteNestedTeam | DELETE /api/v1/nested-teams/{relationId} | Delete a nested team relation |  | D | [docs](https://developer.monta.com/api/v1/delete-a-nested-team-relation) |
-| acceptInvite | POST /api/v1/nested-teams/{relationId}/accept-invite | Accept a nested team invitation |  | M | [docs](https://developer.monta.com/api/v1/accept-a-nested-team-invitation) |
-| rejectInvite | POST /api/v1/nested-teams/{relationId}/reject-invite | Reject a nested team invitation |  | M | [docs](https://developer.monta.com/api/v1/reject-a-nested-team-invitation) |
+| getNestedTeams | GET /api/v1/nested-teams | Retrieve a list of nested team relations | page, perPage, state, includeDeleted, nestedTeamIds, parentTeamIds, priceGroupIds, invitedByUserIds, access | R | [docs](https://developer.monta.com/api/v1/nested-teams) |
+| invite | POST /api/v1/nested-teams/invite | Nested team invite |  | M | [docs](https://developer.monta.com/api/v1/nested-teams/invite) |
+| getNestedTeam | GET /api/v1/nested-teams/{relationId} | Get a nested team by nested team relation id |  | R | [docs](https://developer.monta.com/api/v1/nested-teams/relationId/get) |
+| updateNestedTeam | PATCH /api/v1/nested-teams/{relationId} | Update a nested team relation |  | M | [docs](https://developer.monta.com/api/v1/nested-teams/relationId/patch) |
+| deleteNestedTeam | DELETE /api/v1/nested-teams/{relationId} | Delete a nested team relation |  | D | [docs](https://developer.monta.com/api/v1/nested-teams/relationId/delete) |
+| acceptInvite | POST /api/v1/nested-teams/{relationId}/accept-invite | Accept a nested team invitation |  | M | [docs](https://developer.monta.com/api/v1/nested-teams/relationId/accept-invite) |
+| rejectInvite | POST /api/v1/nested-teams/{relationId}/reject-invite | Reject a nested team invitation |  | M | [docs](https://developer.monta.com/api/v1/nested-teams/relationId/reject-invite) |

@@ -6,4 +6,4 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 
 | Tool | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-energy-vehicles | GET /api/v1/energy/vehicles | List vehicles across your sites | search, page, perPage | R | [docs](https://developer.monta.com/api/v1/list-vehicles-across-your-sites) |
+| get-energy-vehicles | GET /api/v1/energy/vehicles | List vehicles across your sites | search, page, perPage | R | [docs](https://developer.monta.com/api/v1/energy/vehicles) |

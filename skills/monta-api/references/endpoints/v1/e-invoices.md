@@ -6,6 +6,6 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 
 | Tool | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-e-invoices | GET /api/v1/wallets/{walletId}/e-invoices | Retrieves the e-invoices issued from a wallet | issueDateFrom, issueDateTo, search, perPage, before, after | R | [docs](https://developer.monta.com/api/v1/retrieves-the-e-invoices-issued-from-a-wallet) |
-| get-e-invoice | GET /api/v1/wallets/{walletId}/e-invoices/{eInvoiceId} | Retrieves an e-invoice by its id |  | R | [docs](https://developer.monta.com/api/v1/retrieves-an-e-invoice-by-its-id) |
-| get-e-invoice-document | GET /api/v1/wallets/{walletId}/e-invoices/{eInvoiceId}/document | Downloads the document transmitted for an e-invoice |  | R | [docs](https://developer.monta.com/api/v1/downloads-the-document-transmitted-for-an-e-invoice) |
+| get-e-invoices | GET /api/v1/wallets/{walletId}/e-invoices | Retrieves the e-invoices issued from a wallet | issueDateFrom, issueDateTo, search, perPage, before, after | R | [docs](https://developer.monta.com/api/v1/wallets/walletId/e-invoices) |
+| get-e-invoice | GET /api/v1/wallets/{walletId}/e-invoices/{eInvoiceId} | Retrieves an e-invoice by its id |  | R | [docs](https://developer.monta.com/api/v1/wallets/walletId/e-invoices/eInvoiceId) |
+| get-e-invoice-document | GET /api/v1/wallets/{walletId}/e-invoices/{eInvoiceId}/document | Downloads the document transmitted for an e-invoice |  | R | [docs](https://developer.monta.com/api/v1/wallets/walletId/e-invoices/eInvoiceId/document) |

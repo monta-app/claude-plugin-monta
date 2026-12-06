@@ -6,4 +6,4 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 
 | Tool | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-report-reasons | GET /api/v1/report/reasons | Retrieve a list of report reasons for charge point(s). | page, perPage | R | [docs](https://developer.monta.com/api/v1/retrieve-a-list-of-report-reasons-for-charge-point-s) |
+| get-report-reasons | GET /api/v1/report/reasons | Retrieve a list of report reasons for charge point(s). | page, perPage | R | [docs](https://developer.monta.com/api/v1/report/reasons) |

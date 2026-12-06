@@ -6,4 +6,4 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 
 | Tool | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-cdrs | GET /api/v1/cdrs | List CDRs (cursor-paginated) | operatorId, from, to, cursor, limit | R | [docs](https://developer.monta.com/api/v1/list-cdrs-cursor-paginated) |
+| get-cdrs | GET /api/v1/cdrs | List CDRs (cursor-paginated) | operatorId, from, to, cursor, limit | R | [docs](https://developer.monta.com/api/v1/cdrs) |

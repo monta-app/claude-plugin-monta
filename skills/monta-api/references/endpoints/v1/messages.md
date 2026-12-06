@@ -6,6 +6,6 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 
 | Tool | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-messages | GET /api/v1/messages | List messages you have sent. | userId, readState, after, perPage | R | [docs](https://developer.monta.com/api/v1/list-messages-you-have-sent) |
-| send-message | POST /api/v1/messages | Send a message to a user. |  | M | [docs](https://developer.monta.com/api/v1/send-a-message-to-a-user) |
-| get-message | GET /api/v1/messages/{messageId} | Retrieve a single message you have sent. |  | R | [docs](https://developer.monta.com/api/v1/retrieve-a-single-message-you-have-sent) |
+| get-messages | GET /api/v1/messages | List messages you have sent. | userId, readState, after, perPage | R | [docs](https://developer.monta.com/api/v1/messages/get) |
+| send-message | POST /api/v1/messages | Send a message to a user. |  | M | [docs](https://developer.monta.com/api/v1/messages/post) |
+| get-message | GET /api/v1/messages/{messageId} | Retrieve a single message you have sent. |  | R | [docs](https://developer.monta.com/api/v1/messages/messageId) |
