@@ -26,9 +26,8 @@ In Monta:
 
 - A Monta API credential (Client ID and Client Secret), created in Monta Hub, for the **whole operator**, not restricted to teams.
 - The `ai-diagnostics` scope **granted by name** on that credential. `all` and `all:read` don't include it. It also needs read access to charge points and charges.
-- AI diagnostics enabled for your operator. Monta enables it on request: ask your Monta contact. Until then every question returns an error.
 
-Each credential may ask Monta AI 10 questions per 10 minutes. With one shared credential, that limit is shared by everyone.
+Monta AI is available to every operator; there is nothing to enable. Each credential may ask Monta AI 60 questions per hour. With one shared credential, that limit is shared by everyone.
 
 ## 1. Register the Monta sign-in in the Teams developer portal
 
@@ -87,6 +86,6 @@ This repository packages only the declarative agent. You can build a Monta agent
 ## Troubleshooting
 
 - **The sign-in page says "Invalid redirect_uri"**: Monta's MCP server doesn't accept Microsoft's sign-in address yet. Ask your Monta contact.
-- **"AI diagnostics is not enabled" or 403**: the credential lacks the `ai-diagnostics` scope, is restricted to teams, or your operator isn't enabled yet.
-- **Too many questions (429)**: the credential asked 10 questions in the last 10 minutes; the agent says when to try again.
+- **403 from Monta AI**: the credential lacks the `ai-diagnostics` scope or is restricted to teams.
+- **Too many questions (429)**: the credential has used its 60 questions for the hour; the agent says when to try again.
 - **Every tool call fails with 404**: the OAuth registration is bound to one app; set **Restrict usage by app** to **Any Teams app**.
