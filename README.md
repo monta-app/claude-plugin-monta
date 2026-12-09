@@ -86,13 +86,12 @@ Everything else the Monta API offers (members, price groups, tariffs, tokens, ve
 
 ## Monta AI
 
-`/monta:diagnose` and the `monta-charger-troubleshooting` skill ask Monta AI about a charge point through the MCP server's `ask_monta_ai` tool (and `get_monta_ai_answer` when the answer takes longer than about 2 minutes). Three things must be in place:
+`/monta:diagnose` and the `monta-charger-troubleshooting` skill ask Monta AI about a charge point through the MCP server's `ask_monta_ai` tool (and `get_monta_ai_answer` when the answer takes longer than about 2 minutes). Monta AI is available to every operator; the credential needs two things:
 
 - The credential has the `ai-diagnostics` scope, **granted by name**. `all` and `all:read` do not include it, so a credential with only those does not see the tool.
 - The credential is for the whole operator, not restricted to teams.
-- AI diagnostics is enabled for your operator. Monta enables it on request: ask your Monta contact. Until then every question returns 403.
 
-Each credential may ask 10 questions per 10 minutes; checking for an answer does not count. The skill asks once per charge point, never once per charge.
+Each credential may ask 60 questions per hour; checking for an answer does not count. The skill asks once per charge point, never once per charge.
 
 ## Use it outside Claude
 
