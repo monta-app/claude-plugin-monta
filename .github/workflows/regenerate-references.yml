@@ -68,6 +68,11 @@ jobs:
         run: |
           if [ "$PARTNER_CHANGED" = true ]; then node scripts/bump-plugin.mjs . "Monta API"; fi
           if [ "$PUBLIC_CHANGED" = true ]; then node scripts/bump-plugin.mjs plugins/monta-public-api "Monta Public API"; fi
+      - name: Rebuild the Gemini CLI extension and the Microsoft 365 Copilot agent, which carry the monta plugin's version
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          node scripts/build-gemini-extension.mjs
+          node scripts/build-m365-agent.mjs
       - name: Open or update the references PR
         id: cpr
         if: steps.changes.outputs.changed == 'true'
@@ -82,6 +87,8 @@ jobs:
             plugins/monta-public-api/skills/monta-public-api/references
             plugins/monta-public-api/.claude-plugin/plugin.json
             plugins/monta-public-api/CHANGELOG.md
+            plugins/monta-gemini
+            plugins/monta-m365-copilot
           commit-message: Regenerate the Monta API and Monta Public API references from the OpenAPI specs
           title: Regenerate the Monta API and Monta Public API references from the OpenAPI specs
           body: |
