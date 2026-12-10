@@ -28,7 +28,6 @@ jobs:
           node-version: '22'
       - run: npm ci
       - name: Generate the references from the Monta API and Monta Public API specs
-        # The production docs sites publish the endpoint indexes only after the portal cutover, so read them from staging until then
         env:
           PARTNER_DOCS_INDEX_ORIGIN: https://developer.staging.monta.com
           PUBLIC_DOCS_INDEX_ORIGIN: https://docs.public-api.staging.monta.com
@@ -51,7 +50,6 @@ jobs:
           fi
       - name: Check a sample of docs links
         if: steps.changes.outputs.changed == 'true'
-        # developer.monta.com and docs.public-api.monta.com serve the old docs until the portal cutover, so check the same paths on the staging hosts
         run: |
           for refs in skills/monta-api/references plugins/monta-public-api/skills/monta-public-api/references; do
             grep -rohE 'https://(developer|docs\.public-api)\.monta\.com/[^)[:space:]]*[^).[:space:]]' "$refs" | sort -u | shuf -n 5
@@ -92,7 +90,6 @@ jobs:
             Make any fix in a separate pull request to main: the next scheduled run rebuilds this branch from main and drops commits pushed to it.
       - name: Run the required checks on the references PR
         if: steps.cpr.outputs.pull-request-operation == 'created' || steps.cpr.outputs.pull-request-operation == 'updated'
-        # A pull request opened with the job's own token starts no pull_request workflows, so dispatch the checks the main branch requires
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run validate.yml --repo "$GITHUB_REPOSITORY" --ref bot/regenerate-references
