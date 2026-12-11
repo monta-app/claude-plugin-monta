@@ -20,7 +20,6 @@ In Microsoft 365:
 - Microsoft 365 Copilot licences for the people who will use the agent.
 - A Teams administrator (or Global Administrator) to upload the app, and custom app upload allowed for your organisation ([Microsoft: manage custom app policies](https://learn.microsoft.com/en-us/microsoftteams/upload-custom-apps)).
 - Access to the [Teams developer portal](https://dev.teams.microsoft.com) to register the sign-in.
-- Node.js 22 or later on the computer you package from.
 
 In Monta:
 
@@ -51,22 +50,47 @@ In the [Teams developer portal](https://dev.teams.microsoft.com), open **Tools �
 
 Save, then copy the **OAuth client registration ID** it shows.
 
-## 2. Build the app package
+## 2. Put your registration ID in the app package
+
+Download [`monta-m365-copilot.zip`](https://github.com/monta-app/claude-plugin-monta/releases/latest/download/monta-m365-copilot.zip) from the latest [release](https://github.com/monta-app/claude-plugin-monta/releases). Its `ai-plugin.json` holds the placeholder `MONTA_OAUTH_REGISTRATION_ID` where your registration ID goes: replace it, then zip the files again. The ID isn't a secret, but it belongs to your tenant, so don't share or commit the package you make.
+
+The files must sit at the top of the zip, not inside a folder, and `ai-plugin.json` must stay plain UTF-8 text.
+
+On Windows, in PowerShell, from the folder you downloaded to:
+
+```powershell
+$id = "<OAuth client registration ID>"
+Expand-Archive monta-m365-copilot.zip -DestinationPath monta-agent
+$file = (Resolve-Path monta-agent\ai-plugin.json).Path
+[IO.File]::WriteAllText($file, [IO.File]::ReadAllText($file).Replace("MONTA_OAUTH_REGISTRATION_ID", $id))
+Compress-Archive -Path monta-agent\* -DestinationPath monta-agent.zip
+```
+
+On macOS, in Terminal, from the folder you downloaded to:
+
+```bash
+id='<OAuth client registration ID>'
+unzip monta-m365-copilot.zip -d monta-agent
+sed -i '' "s/MONTA_OAUTH_REGISTRATION_ID/$id/" monta-agent/ai-plugin.json
+(cd monta-agent && zip -X ../monta-agent.zip *)
+```
+
+Check that `ai-plugin.json` in `monta-agent` now shows your ID after `"reference_id":`. You upload `monta-agent.zip` in the next step.
+
+With Node.js 22 or later you can build the same package from a clone of this repository instead:
 
 ```bash
 git clone https://github.com/monta-app/claude-plugin-monta
 cd claude-plugin-monta
-node scripts/package-m365-agent.mjs <OAuth client registration ID> monta-m365-copilot.zip
+node scripts/package-m365-agent.mjs <OAuth client registration ID> monta-agent.zip
 ```
-
-This zips `plugins/monta-m365-copilot/appPackage` with your registration ID in place of the `MONTA_OAUTH_REGISTRATION_ID` placeholder. The ID isn't a secret, but it belongs to your tenant, so don't commit it.
 
 ## 3. Deploy it to your organisation
 
-1. In the [Teams admin center](https://admin.teams.microsoft.com), open **Teams apps → Manage apps → Upload new app** and upload `monta-m365-copilot.zip`. An admin upload is available to the organisation without further approval ([Microsoft: upload custom apps](https://learn.microsoft.com/en-us/microsoftteams/upload-custom-apps)).
+1. In the [Teams admin center](https://admin.teams.microsoft.com), open **Teams apps → Manage apps → Upload new app** and upload `monta-agent.zip`. An admin upload is available to the organisation without further approval ([Microsoft: upload custom apps](https://learn.microsoft.com/en-us/microsoftteams/upload-custom-apps)).
 2. In the [Microsoft 365 admin center](https://admin.microsoft.com), under **Agents**, check the Monta agent is available and assign it to the users or groups who should have it ([Microsoft: manage agents](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/manage-copilot-agents-integrated-apps)). Start with a small group.
 
-To update the agent later, pull this repository, run step 2 again with the same registration ID, and upload the new package over the old one: it keeps the same app ID.
+To update the agent later, download the latest release's package, run step 2 again with the same registration ID, and upload the new package over the old one: it keeps the same app ID.
 
 ## 4. First use
 

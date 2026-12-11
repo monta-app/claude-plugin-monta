@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.5
+
+- Each release of the `monta` plugin attaches the Microsoft 365 Copilot app package, `monta-m365-copilot.zip`, so an IT admin downloads it instead of building it: they put their OAuth client registration ID in its `ai-plugin.json` and zip it again with the tools Windows and macOS already have, as `docs/microsoft-365-copilot.md` shows. `scripts/package-m365-agent.mjs` still builds it from a clone.
+
 ## 0.2.4
 
 - Monta AI is available to every operator and takes 60 questions per hour per credential. The charger-troubleshooting and setup skills, `/monta:help`, the README, the Microsoft 365 Copilot guide and the generated Gemini CLI and Copilot packages no longer say it is enabled on request or limited to 10 questions per 10 minutes, and a 403 from Monta AI now points only to a missing `ai-diagnostics` scope or a credential restricted to teams.
