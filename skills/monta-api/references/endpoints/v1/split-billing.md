@@ -6,6 +6,6 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 
 | Tool | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-split-billing-settlements | GET /api/v1/split-billing/settlements | Retrieve a list of split billing settlements | page, perPage, teamId, status, createdAtFrom, createdAtTo | R | [docs](https://developer.monta.com/api/v1/retrieve-a-list-of-split-billing-settlements) |
-| get-split-billing-settlement | GET /api/v1/split-billing/settlements/{settlementId} | Retrieve a single split billing settlement |  | R | [docs](https://developer.monta.com/api/v1/retrieve-a-single-split-billing-settlement) |
-| get-split-billing-settlement-items | GET /api/v1/split-billing/settlements/{settlementId}/items | List items for a split billing settlement | page, perPage | R | [docs](https://developer.monta.com/api/v1/list-items-for-a-split-billing-settlement) |
+| get-split-billing-settlements | GET /api/v1/split-billing/settlements | Retrieve a list of split billing settlements | page, perPage, teamId, status, createdAtFrom, createdAtTo | R | [docs](https://developer.monta.com/api/v1/split-billing/settlements) |
+| get-split-billing-settlement | GET /api/v1/split-billing/settlements/{settlementId} | Retrieve a single split billing settlement |  | R | [docs](https://developer.monta.com/api/v1/split-billing/settlements/settlementId) |
+| get-split-billing-settlement-items | GET /api/v1/split-billing/settlements/{settlementId}/items | List items for a split billing settlement | page, perPage | R | [docs](https://developer.monta.com/api/v1/split-billing/settlements/settlementId/items) |

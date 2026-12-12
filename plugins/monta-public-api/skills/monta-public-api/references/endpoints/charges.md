@@ -6,8 +6,8 @@ HTTP only, none of these is an MCP tool, see `../endpoints.md`. Safety: **R** re
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-charges | GET /api/v1/charges | Retrieve a list of charges. | chargePointId, state, fromDate, toDate, page, perPage | R | [docs](https://docs.public-api.monta.com/api/retrieve-a-list-of-charges) |
-| start-charge | POST /api/v1/charges | Start a charge. |  | M | [docs](https://docs.public-api.monta.com/api/start-a-charge) |
-| get-charge | GET /api/v1/charges/{chargeId} | Retrieve a single charge. |  | R | [docs](https://docs.public-api.monta.com/api/retrieve-a-single-charge) |
-| get-charge-kwh-consumption | GET /api/v1/charges/{chargeId}/kwh-consumption | Retrieve a charge kwh consumption breakdown. | consumptionPeriodSizeInSeconds | R | [docs](https://docs.public-api.monta.com/api/retrieve-a-charge-kwh-consumption-breakdown) |
-| stop-charge | POST /api/v1/charges/{chargeId}/stop | Stop a charge. |  | D | [docs](https://docs.public-api.monta.com/api/stop-a-charge) |
+| get-charges | GET /api/v1/charges | Retrieve a list of charges. | chargePointId, state, active, fromDate, toDate, page, perPage | R | [docs](https://docs.public-api.monta.com/api/v1/charges/get) |
+| start-charge | POST /api/v1/charges | Start a charge. |  | M | [docs](https://docs.public-api.monta.com/api/v1/charges/post) |
+| get-charge | GET /api/v1/charges/{chargeId} | Retrieve a single charge. |  | R | [docs](https://docs.public-api.monta.com/api/v1/charges/chargeId) |
+| get-charge-kwh-consumption | GET /api/v1/charges/{chargeId}/kwh-consumption | Retrieve a charge kwh consumption breakdown. | consumptionPeriodSizeInSeconds | R | [docs](https://docs.public-api.monta.com/api/v1/charges/chargeId/kwh-consumption) |
+| stop-charge | POST /api/v1/charges/{chargeId}/stop | Stop a charge. |  | D | [docs](https://docs.public-api.monta.com/api/v1/charges/chargeId/stop) |

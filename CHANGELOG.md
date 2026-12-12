@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.6
+
+- Regenerate the Monta API references from the latest OpenAPI spec.
+
 ## 0.2.5
 
 - Each release of the `monta` plugin attaches the Microsoft 365 Copilot app package, `monta-m365-copilot.zip`, so an IT admin downloads it instead of building it: they put their OAuth client registration ID in its `ai-plugin.json` and zip it again with the tools Windows and macOS already have, as `docs/microsoft-365-copilot.md` shows. `scripts/package-m365-agent.mjs` still builds it from a clone.

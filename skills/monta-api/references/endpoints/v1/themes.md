@@ -6,8 +6,8 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 
 | Tool | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-themes | GET /api/v1/themes | Retrieve a list of themes | page, perPage, operatorId | R | [docs](https://developer.monta.com/api/v1/retrieve-a-list-of-themes) |
-| create-theme | POST /api/v1/themes | Create a theme |  | M | [docs](https://developer.monta.com/api/v1/create-a-theme) |
-| get-theme | GET /api/v1/themes/{themeId} | Retrieve a single theme |  | R | [docs](https://developer.monta.com/api/v1/retrieve-a-single-theme) |
-| update-theme | PUT /api/v1/themes/{themeId} | Update a theme |  | M | [docs](https://developer.monta.com/api/v1/update-a-theme) |
-| delete-theme | DELETE /api/v1/themes/{themeId} | Delete a theme |  | D | [docs](https://developer.monta.com/api/v1/delete-a-theme) |
+| get-themes | GET /api/v1/themes | Retrieve a list of themes | page, perPage, operatorId | R | [docs](https://developer.monta.com/api/v1/themes/get) |
+| create-theme | POST /api/v1/themes | Create a theme |  | M | [docs](https://developer.monta.com/api/v1/themes/post) |
+| get-theme | GET /api/v1/themes/{themeId} | Retrieve a single theme |  | R | [docs](https://developer.monta.com/api/v1/themes/themeId/get) |
+| update-theme | PUT /api/v1/themes/{themeId} | Update a theme |  | M | [docs](https://developer.monta.com/api/v1/themes/themeId/put) |
+| delete-theme | DELETE /api/v1/themes/{themeId} | Delete a theme |  | D | [docs](https://developer.monta.com/api/v1/themes/themeId/delete) |

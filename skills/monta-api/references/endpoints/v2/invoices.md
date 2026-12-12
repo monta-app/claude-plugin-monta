@@ -6,5 +6,5 @@ HTTP only with the `Monta-Version: v2` header, none of these is an MCP tool, see
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-invoice | GET /api/v1/invoices | Retrieves a list of invoices by walletId | page, perPage, walletId, pageable | R | [docs](https://developer.monta.com/api/v2/retrieves-a-list-of-invoices-by-walletid) |
-| get-invoice_1 | GET /api/v1/invoices/{invoiceId} | Retrieves an invoice by its id | teamId | R | [docs](https://developer.monta.com/api/v2/retrieves-an-invoice-by-its-id) |
+| get-invoice | GET /api/v1/invoices | Retrieves a list of invoices by walletId | page, perPage, walletId, pageable | R | [docs](https://developer.monta.com/api/v2/invoices) |
+| get-invoice_1 | GET /api/v1/invoices/{invoiceId} | Retrieves an invoice by its id | teamId | R | [docs](https://developer.monta.com/api/v2/invoices/invoiceId) |

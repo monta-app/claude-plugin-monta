@@ -6,5 +6,5 @@ HTTP only with the `Monta-Version: v2` header, none of these is an MCP tool, see
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-api-versions | GET /api/v1/versions | Retrieve API versions. | page, perPage, identifier | R | [docs](https://developer.monta.com/api/v2/retrieve-api-versions) |
-| get-api-version | GET /api/v1/versions/{id} | Retrieve a single API version. |  | R | [docs](https://developer.monta.com/api/v2/retrieve-a-single-api-version) |
+| get-api-versions | GET /api/v1/versions | Retrieve API versions. | page, perPage, identifier | R | [docs](https://developer.monta.com/api/v2/versions) |
+| get-api-version | GET /api/v1/versions/{id} | Retrieve a single API version. |  | R | [docs](https://developer.monta.com/api/v2/versions/id) |

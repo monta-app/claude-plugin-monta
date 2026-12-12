@@ -6,5 +6,5 @@ HTTP only with the `Monta-Version: v2` header, none of these is an MCP tool, see
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| search-audit-log | GET /api/v1/auditlog/events | Retrieve audit events filtered by search criteria | operatorId, userId, teamId, entityType, entityId, action, operation, sourceType, search, toDate, fromDate, perPage, after, before | R | [docs](https://developer.monta.com/api/v2/retrieve-audit-events-filtered-by-search-criteria) |
-| get-audit-log | GET /api/v1/auditlog/events/{eventId} | Retrieve single audit event by id |  | R | [docs](https://developer.monta.com/api/v2/retrieve-single-audit-event-by-id) |
+| search-audit-log | GET /api/v1/auditlog/events | Retrieve audit events filtered by search criteria | operatorId, userId, teamId, entityType, entityId, action, operation, sourceType, search, toDate, fromDate, perPage, after, before | R | [docs](https://developer.monta.com/api/v2/auditlog/events) |
+| get-audit-log | GET /api/v1/auditlog/events/{eventId} | Retrieve single audit event by id |  | R | [docs](https://developer.monta.com/api/v2/auditlog/events/eventId) |

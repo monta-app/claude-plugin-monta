@@ -6,5 +6,5 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 
 | Tool | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| getCountries | GET /api/v1/countries | Retrieve a countries. |  | R | [docs](https://developer.monta.com/api/v1/retrieve-a-countries) |
-| getCountry | GET /api/v1/countries/{id} | Retrieve a country. |  | R | [docs](https://developer.monta.com/api/v1/retrieve-a-country) |
+| getCountries | GET /api/v1/countries | Retrieve a countries. |  | R | [docs](https://developer.monta.com/api/v1/countries) |
+| getCountry | GET /api/v1/countries/{id} | Retrieve a country. |  | R | [docs](https://developer.monta.com/api/v1/countries/id) |

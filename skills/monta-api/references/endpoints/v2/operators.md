@@ -6,5 +6,5 @@ HTTP only with the `Monta-Version: v2` header, none of these is an MCP tool, see
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-operator-third-party-integrations | GET /api/v1/operators/third-party-integrations | Retrieve third-party integration status for the calling operator |  | R | [docs](https://developer.monta.com/api/v2/retrieve-third-party-integration-status-for-the-calling-operator) |
-| post-operator-third-party-integrations | POST /api/v1/operators/third-party-integrations | Connect a third-party integration for the calling operator |  | M | [docs](https://developer.monta.com/api/v2/connect-a-third-party-integration-for-the-calling-operator) |
+| get-operator-third-party-integrations | GET /api/v1/operators/third-party-integrations | Retrieve third-party integration status for the calling operator |  | R | [docs](https://developer.monta.com/api/v2/operators/third-party-integrations/get) |
+| post-operator-third-party-integrations | POST /api/v1/operators/third-party-integrations | Connect a third-party integration for the calling operator |  | M | [docs](https://developer.monta.com/api/v2/operators/third-party-integrations/post) |

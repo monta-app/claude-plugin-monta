@@ -6,4 +6,5 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 
 | Tool | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-receipt-by-charge | GET /api/v1/receipts/by-charge/{chargeId} | Retrieve a single receipt by charge id |  | R | [docs](https://developer.monta.com/api/v1/retrieve-a-single-receipt-by-charge-id) |
+| get-receipt-by-charge | GET /api/v1/receipts/by-charge/{chargeId} | Retrieve a single receipt by charge id |  | R | [docs](https://developer.monta.com/api/v1/receipts/by-charge/chargeId) |
+| get-receipt-by-transaction | GET /api/v1/receipts/by-transaction/{transactionId} | Retrieve the receipt of a single wallet transaction |  | R | [docs](https://developer.monta.com/api/v1/receipts/by-transaction/transactionId) |

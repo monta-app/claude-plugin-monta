@@ -6,5 +6,13 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 
 | Tool | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| put-operator-tax-compliance | PUT /api/v1/operators/{operatorId}/tax-compliance/{countryCode} | Register an operator's FR tax compliance |  | M | [docs](https://developer.monta.com/api/v1/register-an-operators-fr-tax-compliance) |
-| put-team-tax-compliance | PUT /api/v1/teams/{teamId}/tax-compliance/{countryCode} | Register a team's FR tax compliance |  | M | [docs](https://developer.monta.com/api/v1/register-a-teams-fr-tax-compliance) |
+| get-operator-tax-compliance-de | GET /api/v1/operators/{operatorId}/tax-compliance/de | Get an operator's German tax compliance |  | R | [docs](https://developer.monta.com/api/v1/operators/operatorId/tax-compliance/de/get) |
+| put-operator-tax-compliance-de | PUT /api/v1/operators/{operatorId}/tax-compliance/de | Register an operator's German tax compliance |  | M | [docs](https://developer.monta.com/api/v1/operators/operatorId/tax-compliance/de/put) |
+| put-operator-tax-compliance | PUT /api/v1/operators/{operatorId}/tax-compliance/fr | Register an operator's FR tax compliance |  | M | [docs](https://developer.monta.com/api/v1/operators/operatorId/tax-compliance/fr) |
+| get-operator-tax-compliance-no | GET /api/v1/operators/{operatorId}/tax-compliance/no | Get an operator's Norwegian tax compliance |  | R | [docs](https://developer.monta.com/api/v1/operators/operatorId/tax-compliance/no/get) |
+| put-operator-tax-compliance-no | PUT /api/v1/operators/{operatorId}/tax-compliance/no | Register an operator's Norwegian tax compliance |  | M | [docs](https://developer.monta.com/api/v1/operators/operatorId/tax-compliance/no/put) |
+| get-team-tax-compliance-de | GET /api/v1/teams/{teamId}/tax-compliance/de | Get a team's German tax compliance |  | R | [docs](https://developer.monta.com/api/v1/teams/teamId/tax-compliance/de/get) |
+| put-team-tax-compliance-de | PUT /api/v1/teams/{teamId}/tax-compliance/de | Register a team's German tax compliance |  | M | [docs](https://developer.monta.com/api/v1/teams/teamId/tax-compliance/de/put) |
+| put-team-tax-compliance | PUT /api/v1/teams/{teamId}/tax-compliance/fr | Register a team's FR tax compliance |  | M | [docs](https://developer.monta.com/api/v1/teams/teamId/tax-compliance/fr) |
+| get-team-tax-compliance-no | GET /api/v1/teams/{teamId}/tax-compliance/no | Get a team's Norwegian tax compliance |  | R | [docs](https://developer.monta.com/api/v1/teams/teamId/tax-compliance/no/get) |
+| put-team-tax-compliance-no | PUT /api/v1/teams/{teamId}/tax-compliance/no | Register a team's Norwegian tax compliance |  | M | [docs](https://developer.monta.com/api/v1/teams/teamId/tax-compliance/no/put) |

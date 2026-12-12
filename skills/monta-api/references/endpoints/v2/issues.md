@@ -6,10 +6,10 @@ HTTP only with the `Monta-Version: v2` header, none of these is an MCP tool, see
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-issues | GET /api/v1/issues | Retrieve a list of issues. | operatorId, status, lastEventFrom | R | [docs](https://developer.monta.com/api/v2/retrieve-a-list-of-issues) |
-| post-issue | POST /api/v1/issues | Report an issue. |  | M | [docs](https://developer.monta.com/api/v2/report-an-issue) |
-| get-issue | GET /api/v1/issues/{issueId} | Retrieve a single issue, including its recent events. | operatorId | R | [docs](https://developer.monta.com/api/v2/retrieve-a-single-issue-including-its-recent-events) |
-| get-issue-comments | GET /api/v1/issues/{issueId}/comments | Retrieve the comments on an issue. | operatorId | R | [docs](https://developer.monta.com/api/v2/retrieve-the-comments-on-an-issue) |
-| post-issue-comment | POST /api/v1/issues/{issueId}/comments | Comment on an issue. | operatorId | M | [docs](https://developer.monta.com/api/v2/comment-on-an-issue) |
-| resolve-issue | POST /api/v1/issues/{issueId}/resolve | Resolve an issue. | operatorId | M | [docs](https://developer.monta.com/api/v2/resolve-an-issue) |
-| get-issue-sources | GET /api/v1/issues/{issueId}/sources | Retrieve the event-source breakdown for an issue. | operatorId | R | [docs](https://developer.monta.com/api/v2/retrieve-the-event-source-breakdown-for-an-issue) |
+| get-issues | GET /api/v1/issues | Retrieve a list of issues. | operatorId, status, lastEventFrom | R | [docs](https://developer.monta.com/api/v2/issues/get) |
+| post-issue | POST /api/v1/issues | Report an issue. |  | M | [docs](https://developer.monta.com/api/v2/issues/post) |
+| get-issue | GET /api/v1/issues/{issueId} | Retrieve a single issue, including its recent events. | operatorId | R | [docs](https://developer.monta.com/api/v2/issues/issueId) |
+| get-issue-comments | GET /api/v1/issues/{issueId}/comments | Retrieve the comments on an issue. | operatorId | R | [docs](https://developer.monta.com/api/v2/issues/issueId/comments/get) |
+| post-issue-comment | POST /api/v1/issues/{issueId}/comments | Comment on an issue. | operatorId | M | [docs](https://developer.monta.com/api/v2/issues/issueId/comments/post) |
+| resolve-issue | POST /api/v1/issues/{issueId}/resolve | Resolve an issue. | operatorId | M | [docs](https://developer.monta.com/api/v2/issues/issueId/resolve) |
+| get-issue-sources | GET /api/v1/issues/{issueId}/sources | Retrieve the event-source breakdown for an issue. | operatorId | R | [docs](https://developer.monta.com/api/v2/issues/issueId/sources) |
