@@ -1,6 +1,6 @@
 {
   "name": "monta-gemini",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "description": "Ask Monta AI why an EV charge point is failing, through Monta's hosted MCP server. Needs a Monta API credential with the ai-diagnostics scope.",
   "contextFileName": "GEMINI.md",
   "settings": [

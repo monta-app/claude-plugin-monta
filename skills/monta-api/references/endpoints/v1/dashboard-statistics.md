@@ -6,4 +6,4 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 
 | Tool | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-dashboard-network-overview | GET /api/v1/dashboard-statistics/network-overview | Retrieve a network overview of charge point states | currentType, visibility | R | [docs](https://developer.monta.com/api/v1/retrieve-a-network-overview-of-charge-point-states) |
+| get-dashboard-network-overview | GET /api/v1/dashboard-statistics/network-overview | Retrieve a network overview of charge point states | currentType, visibility | R | [docs](https://developer.monta.com/api/v1/dashboard-statistics/network-overview) |

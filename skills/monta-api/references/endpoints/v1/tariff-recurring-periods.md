@@ -6,8 +6,8 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 
 | Tool | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-tariff-recurring-periods | GET /api/v1/tariff-recurring-periods | Retrieve recurring periods. | page, perPage, tariffId, tariffPeriodGroupId | R | [docs](https://developer.monta.com/api/v1/retrieve-recurring-periods) |
-| create-tariff-recurring-periods | POST /api/v1/tariff-recurring-periods | Create new recurring period. |  | M | [docs](https://developer.monta.com/api/v1/create-new-recurring-period) |
-| get-tariff-recurring-period | GET /api/v1/tariff-recurring-periods/{id} | Retrieve a tariff recurring period. |  | R | [docs](https://developer.monta.com/api/v1/retrieve-a-tariff-recurring-period) |
-| update-tariff-recurring-periods | PATCH /api/v1/tariff-recurring-periods/{id} | Update existing recurring period. |  | M | [docs](https://developer.monta.com/api/v1/update-existing-recurring-period) |
-| delete-tariff-recurring-period | DELETE /api/v1/tariff-recurring-periods/{id} | Delete an existing Tariff Recurring Period , and all contained prices. |  | D | [docs](https://developer.monta.com/api/v1/delete-an-existing-tariff-recurring-period-and-all-contained-prices) |
+| get-tariff-recurring-periods | GET /api/v1/tariff-recurring-periods | Retrieve recurring periods. | page, perPage, tariffId, tariffPeriodGroupId | R | [docs](https://developer.monta.com/api/v1/tariff-recurring-periods/get) |
+| create-tariff-recurring-periods | POST /api/v1/tariff-recurring-periods | Create new recurring period. |  | M | [docs](https://developer.monta.com/api/v1/tariff-recurring-periods/post) |
+| get-tariff-recurring-period | GET /api/v1/tariff-recurring-periods/{id} | Retrieve a tariff recurring period. |  | R | [docs](https://developer.monta.com/api/v1/tariff-recurring-periods/id/get) |
+| update-tariff-recurring-periods | PATCH /api/v1/tariff-recurring-periods/{id} | Update existing recurring period. |  | M | [docs](https://developer.monta.com/api/v1/tariff-recurring-periods/id/patch) |
+| delete-tariff-recurring-period | DELETE /api/v1/tariff-recurring-periods/{id} | Delete an existing Tariff Recurring Period , and all contained prices. |  | D | [docs](https://developer.monta.com/api/v1/tariff-recurring-periods/id/delete) |

@@ -6,4 +6,4 @@ HTTP only with the `Monta-Version: v2` header, none of these is an MCP tool, see
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-energy-vehicles | GET /api/v1/energy/vehicles | List vehicles across your sites | search, page, perPage | R | [docs](https://developer.monta.com/api/v2/list-vehicles-across-your-sites) |
+| get-energy-vehicles | GET /api/v1/energy/vehicles | List vehicles across your sites | search, page, perPage | R | [docs](https://developer.monta.com/api/v2/energy/vehicles) |

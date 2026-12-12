@@ -6,8 +6,8 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 
 | Tool | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-deeplinks | GET /api/v1/deeplinks | Retrieve a list of deeplinks | page, perPage, operatorId, fromCreatedAt, fromUpdatedAt | R | [docs](https://developer.monta.com/api/v1/retrieve-a-list-of-deeplinks) |
-| post-deeplink | POST /api/v1/deeplinks | Create a deeplink |  | M | [docs](https://developer.monta.com/api/v1/create-a-deeplink) |
-| get-deeplink | GET /api/v1/deeplinks/{deeplinkId} | Retrieve a single deeplink |  | R | [docs](https://developer.monta.com/api/v1/retrieve-a-single-deeplink) |
-| patch-deeplink | PATCH /api/v1/deeplinks/{deeplinkId} | Patch an existing deeplink |  | M | [docs](https://developer.monta.com/api/v1/patch-an-existing-deeplink) |
-| delete-deeplink | DELETE /api/v1/deeplinks/{deeplinkId} | Delete an existing deeplink |  | D | [docs](https://developer.monta.com/api/v1/delete-an-existing-deeplink) |
+| get-deeplinks | GET /api/v1/deeplinks | Retrieve a list of deeplinks | page, perPage, operatorId, fromCreatedAt, fromUpdatedAt | R | [docs](https://developer.monta.com/api/v1/deeplinks/get) |
+| post-deeplink | POST /api/v1/deeplinks | Create a deeplink |  | M | [docs](https://developer.monta.com/api/v1/deeplinks/post) |
+| get-deeplink | GET /api/v1/deeplinks/{deeplinkId} | Retrieve a single deeplink |  | R | [docs](https://developer.monta.com/api/v1/deeplinks/deeplinkId/get) |
+| patch-deeplink | PATCH /api/v1/deeplinks/{deeplinkId} | Patch an existing deeplink |  | M | [docs](https://developer.monta.com/api/v1/deeplinks/deeplinkId/patch) |
+| delete-deeplink | DELETE /api/v1/deeplinks/{deeplinkId} | Delete an existing deeplink |  | D | [docs](https://developer.monta.com/api/v1/deeplinks/deeplinkId/delete) |

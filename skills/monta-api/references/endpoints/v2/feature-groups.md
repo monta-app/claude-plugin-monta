@@ -6,7 +6,7 @@ HTTP only with the `Monta-Version: v2` header, none of these is an MCP tool, see
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-feature-groups | GET /api/v1/feature-groups | Retrieve a list of feature groups | page, perPage | R | [docs](https://developer.monta.com/api/v2/retrieve-a-list-of-feature-groups) |
-| apply-feature-group-relation | POST /api/v1/feature-groups/{featureGroupId}/apply | Applies a feature group to a relation type |  | M | [docs](https://developer.monta.com/api/v2/applies-a-feature-group-to-a-relation-type) |
-| get-feature-group-configurations | GET /api/v1/feature-groups/{featureGroupId}/configurations | Retrieve a list of feature group configurations | page, perPage | R | [docs](https://developer.monta.com/api/v2/retrieve-a-list-of-feature-group-configurations) |
-| remove-feature-group-relation | POST /api/v1/feature-groups/{featureGroupId}/remove | Removes a feature group from a relation type |  | M | [docs](https://developer.monta.com/api/v2/removes-a-feature-group-from-a-relation-type) |
+| get-feature-groups | GET /api/v1/feature-groups | Retrieve a list of feature groups | page, perPage | R | [docs](https://developer.monta.com/api/v2/feature-groups) |
+| apply-feature-group-relation | POST /api/v1/feature-groups/{featureGroupId}/apply | Applies a feature group to a relation type |  | M | [docs](https://developer.monta.com/api/v2/feature-groups/featureGroupId/apply) |
+| get-feature-group-configurations | GET /api/v1/feature-groups/{featureGroupId}/configurations | Retrieve a list of feature group configurations | page, perPage | R | [docs](https://developer.monta.com/api/v2/feature-groups/featureGroupId/configurations) |
+| remove-feature-group-relation | POST /api/v1/feature-groups/{featureGroupId}/remove | Removes a feature group from a relation type |  | M | [docs](https://developer.monta.com/api/v2/feature-groups/featureGroupId/remove) |

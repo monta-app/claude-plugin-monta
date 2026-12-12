@@ -6,8 +6,8 @@ HTTP only with the `Monta-Version: v2` header, none of these is an MCP tool, see
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-period-groups | GET /api/v1/tariff-period-groups | Retrieve Tariff Period Groups by tariff id | tariffId | R | [docs](https://developer.monta.com/api/v2/retrieve-tariff-period-groups-by-tariff-id) |
-| create-tariff-period-group | POST /api/v1/tariff-period-groups | Create a new Tariff Period Group. |  | M | [docs](https://developer.monta.com/api/v2/create-a-new-tariff-period-group) |
-| get-period-group | GET /api/v1/tariff-period-groups/{id} | Retrieve Tariff Period Groups by id |  | R | [docs](https://developer.monta.com/api/v2/retrieve-tariff-period-groups-by-id) |
-| update-tariff-period-group | PATCH /api/v1/tariff-period-groups/{id} | Update existing Tariff Period Group. |  | M | [docs](https://developer.monta.com/api/v2/update-existing-tariff-period-group) |
-| delete-tariff-period-group | DELETE /api/v1/tariff-period-groups/{id} | Delete an existing Tariff Period Group, and all contained recurring periods and prices. |  | D | [docs](https://developer.monta.com/api/v2/delete-an-existing-tariff-period-group-and-all-contained-recurring-periods-and-prices) |
+| get-period-groups | GET /api/v1/tariff-period-groups | Retrieve Tariff Period Groups by tariff id | tariffId | R | [docs](https://developer.monta.com/api/v2/tariff-period-groups/get) |
+| create-tariff-period-group | POST /api/v1/tariff-period-groups | Create a new Tariff Period Group. |  | M | [docs](https://developer.monta.com/api/v2/tariff-period-groups/post) |
+| get-period-group | GET /api/v1/tariff-period-groups/{id} | Retrieve Tariff Period Groups by id |  | R | [docs](https://developer.monta.com/api/v2/tariff-period-groups/id/get) |
+| update-tariff-period-group | PATCH /api/v1/tariff-period-groups/{id} | Update existing Tariff Period Group. |  | M | [docs](https://developer.monta.com/api/v2/tariff-period-groups/id/patch) |
+| delete-tariff-period-group | DELETE /api/v1/tariff-period-groups/{id} | Delete an existing Tariff Period Group, and all contained recurring periods and prices. |  | D | [docs](https://developer.monta.com/api/v2/tariff-period-groups/id/delete) |

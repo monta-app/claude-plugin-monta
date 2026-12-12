@@ -11,9 +11,15 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | AddVehicleUser |  | userId |
 | AdditionalPricing |  | type, value |
 | Address |  | address1, city, zip |
+| AdvenirPublishSettings | Enrolment of this charge point in the French ADVENIR programme. |  |
 | AfirChargePointDto |  | connectors, evseId, id, isAvailable, isOperational, location, openingHours |
 | AfirChargePointDto.OpeningHours |  | openTwentyFourSeven |
 | AfirChargePointDto.OpeningHours.Schedule.OpeningHourEntry |  | from, to |
+| AiDiagnosticsBasedOn |  | chargeIds, chargePointIds, siteIds |
+| AiDiagnosticsFindings |  | issues, summary, undetermined |
+| AiDiagnosticsIssue |  | description, evidence |
+| AiDiagnosticsJob |  | createdAt, jobId, status |
+| AiDiagnosticsRequest |  | question |
 | Alert | An operational alert aggregating one or more issues for your operator. | id, scope, status, type |
 | AlertComment | A comment left on an alert or an issue. | authorName, body, createdAt, id |
 | AlertDetail | An alert with its member issues, delivery notifications and event-source breakdown. | chargePointCount, eventCount, id, isManual, issueCount, issues, notifications, operatorId, scope, sources, status, type |
@@ -27,7 +33,7 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | AmenityUpdate |  | attribute |
 | AppliedPriceGroupTeam |  | appliedChargePointCount, appliedCostCount, appliedMemberCount, appliedRoamingCount, teamId, teamName, totalChargePointCount, totalMemberCount |
 | ApplyChargePoints |  | charge_point_ids |
-| ApplyRevenueShareAgreement |  | policyCode, recipientTeamId, sourceTeamId |
+| ApplyRevenueShareAgreement |  | policyCode, recipientTeamId |
 | ApplyTeamMemberFeeDto |  | team_member_ids |
 | AttachEvseRequest |  | chargingStationIdentity, connectorId, loadManagementDisabled, phaseSetup, zeroAllowed |
 | AuditEvent | An event describing a single action taken within the system by a user | action, entityId, entityType, id, metadata, operatorId, timestamp, user |
@@ -39,6 +45,8 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | AvailableEvse |  | chargingStationIdentity, connectorId |
 | AvailableEvseList |  | evses |
 | BankAccount |  | createdAt, name |
+| BilateralAgreementAdjustmentType | The type of pricing adjustment applied by a managed bilateral agreement |  |
+| BilateralAgreementComponentMetadata |  | adjustmentType, type |
 | Breakdown |  | components, subTotalMasterPrice, subTotalPrice, subTotalSecondaryPrice |
 | BreakdownSummary |  | totalAdjustments, totalFees, totalMasterPrice, totalPrice, totalSecondaryPrice |
 | BulkCreatePromotionCode |  | amount, codes, name |
@@ -47,6 +55,12 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | BulkInviteTeamMember |  | members |
 | BulkInviteTeamMemberItem |  | role |
 | BulkInviteTeamMemberResult |  | status |
+| BulkRoamingConnectionRunError |  | errorCode |
+| BulkRoamingConnectionRunItem |  | action, connectionId |
+| BulkRoamingConnectionRunResult |  | connectionId, index, status |
+| BulkRoamingConnectionRuns |  | items |
+| BulkRoamingConnectionRunsMeta |  | failureCount, successCount |
+| BulkRoamingConnectionRunsResponse |  | data, meta |
 | BulkTeamAutoWithdrawal |  | enabled, teamIds |
 | BulkTeamAutoWithdrawalResult |  | results, summary |
 | BulkTeamOnboarding |  | onboardingSteps, teamIds |
@@ -55,13 +69,16 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | CdrExportAccepted |  | message, status |
 | CdrExportRequest |  | email, from, to |
 | ChangeLogCount |  | total |
-| Charge |  | costBreakdown, createdAt, emaidProviderId, humanReadableId, kwhPerHour, kwhPerMaxResolution, priceBreakdown, protocolData, publicChargePoint, rawState, state, type, updatedAt, user |
+| Charge |  | costBreakdown, createdAt, emaidProviderId, humanReadableId, kwhPerHour, kwhPerMaxResolution, priceBreakdown, protocolData, publicChargePoint, rawState, state, transactionIds, type, updatedAt, user |
 | ChargeAuthToken |  | createdAt, identifier, type, updatedAt |
 | ChargeAuthTokenInventory | An operator-owned charge auth token stock entry. | identifier, status |
 | ChargeAuthTokenInventoryBulkLoad |  | identifiers |
 | ChargeAuthTokenInventoryBulkLoadItem | A card to load as available stock. | identifier |
+| ChargeAuthTokenScanned |  | type, user |
+| ChargeAuthTokenScannedDto.User |  | email, firstName, id, lastName |
 | ChargeAuthentication |  | id, type |
 | ChargeBreakdown |  | chargeId, costBreakdown, priceBreakdown |
+| ChargeCdr | The OCPI CDR Monta sent or received for a roaming charge. | chargeId, direction |
 | ChargeCost |  | time |
 | ChargeEmissionFactorDto | One emission factor, with the published set it came from. |  |
 | ChargeHistoryItem |  | chargePointIdentity, connectorId, internalChargeId, nodeId, nodeName, ocppChargeId, startTime, status |
@@ -70,15 +87,20 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | ChargeIntent |  | scheduleOverrides, type |
 | ChargeIntentInstance |  | intentSource, priority, target, type |
 | ChargeKeyLimitCap | A set of charge key usage limit caps: the highest usage limits a charge key may be given. | max, recommended |
-| ChargeMetadata |  | type |
+| ChargePaymentEvent | One step of the payment of a charge. | eventCode |
+| ChargePaymentEventCode | What happened to a charge's payment. |  |
 | ChargePoint |  | cablePluggedIn, connectors, createdAt, deeplinks, evseId, id, isActive, location, protocolData, reservable, roaming, showOnMap, teamId, updatedAt, visibility |
 | ChargePointBrand |  | identifier, name |
 | ChargePointCTClamps |  | chargePointIdentity |
 | ChargePointCTClamps_1 |  | result |
 | ChargePointCTClamps_2 |  | chargePointIdentity |
+| ChargePointConnectedDto |  | chargePointIdentity, protocol, protocolVersion |
+| ChargePointConnectedMessage | The charge point opened its connection to Monta | chargePointIdentity, id, protocol, protocolVersion, timestamp, type |
 | ChargePointConnector |  | identifier, name |
 | ChargePointDataConsumption | Network (SIM) data consumption for a charge point over a period | consumptions, totalConsumption |
 | ChargePointDeeplinks |  | app, web |
+| ChargePointDisconnectedDto |  | chargePointIdentity, protocol, protocolVersion |
+| ChargePointDisconnectedMessage | The charge point's connection to Monta closed | chargePointIdentity, id, protocol, protocolVersion, timestamp, type |
 | ChargePointGridV2Response |  | name, subscription |
 | ChargePointIntegration |  | chargePoint, chargePointIdentity, createdAt, integrationTypeIdentifier, serialNumber, state |
 | ChargePointIntegrationStateDto | Enumerate the possible states for a charge point integration |  |
@@ -91,6 +113,7 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | ChargePointModel |  | brand, features, identifier, name |
 | ChargePointModelDto.ChargePointBrandDto |  | name |
 | ChargePointModelFeature |  | key |
+| ChargePointOcppMessage | One OCPP message event of a charge point, with the fields of the matching `ocpp-messages` webhook payload. | chargePointIdentity, id, protocol, protocolVersion, timestamp, type |
 | ChargePointOcppStatus | Various types of Charge Point OCPP protocol statuses |  |
 | ChargePointPublishSettings | Settings that control whether a charge point exposes a public web link showing live charge data. |  |
 | ChargePointSensor |  | createdAt, type, updatedAt |
@@ -98,7 +121,9 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | ChargePointState | Various types of Charge Point states. |  |
 | ChargePointStatisticsDto |  | fromDate, sessionSuccessRate, toDate, totalEnergyConsumed, totalSessions |
 | ChargePointTicket | Reference to a ticket in an external maintenance or ticketing system, linked to a charge point. | createdAt, externalId, status, system, title, updatedAt |
+| ChargePoint_v2 |  | createdAt, deeplinks, evseId, location, operatorName, protocolData, state, supportedConnectors, updatedAt, visibility |
 | ChargePrice |  | time |
+| ChargeRating | A driver's rating of one charge session | chargeFailed, chargeId, chargePointId, createdAt, id, rating |
 | ChargeScheduleItem |  | currentA, end, numberOfPhases, powerW, start |
 | ChargeStateDto | Enumerate the various types of charge state |  |
 | ChargeVerification |  | confirmations, flags, inconclusive, notApplicable, outcome, results, unresolvedFlags |
@@ -129,11 +154,15 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | ChargingRuleType | Types of Charge Point Charging Rules |  |
 | CircuitSettings |  | numPhases, voltageLevelVLN |
 | ClearChargingProfileConfirmation |  | status |
+| CompanyAddressRequest |  | address1, city, zip |
+| CompanyDto |  | legal_name |
+| CompanyRequest |  | address, legal_name |
 | Component |  | description, masterPricing, price, type |
 | ComponentMetadataDto |  | type |
 | ComponentMetadataTypeDto | Enumerate the various types of metadata.The content of metadata payloads may differ depending on the typefor example, a tariff payload is different from a spot-price payload. |  |
 | ComponentTypeDto | Enumerate the various component types.component types identify the component inside a break down |  |
 | ConnectThirdPartyIntegrationDto | Request body for connecting a third-party integration | name |
+| Consent |  | consentType |
 | ConsentRequest |  | consent_type |
 | Consumer |  | clientId, createdAt, name, operatorIds, scopes, teamIds |
 | CostCenter |  | createdAt, externalId, name, updatedAt |
@@ -165,13 +194,16 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | CreateOrUpdatePricingDto |  | endAtFullyCharged, price, type, vat |
 | CreatePriceGroupTag |  | name |
 | CreatePromotionCode |  | amount, code, name |
+| CreatePublicHoliday |  | countryId, date, isHoliday |
 | CreateRevenueSharePolicy |  | kind, moneyFlow, name, policyType, policyValue, seller, validFrom |
 | CreateRfidChargeIntent |  | rfid, scheduleOverrides, type |
 | CreateScheduleDto |  | name, teamId, timezone |
 | CreateScheduleEntryDto |  | dayOfWeek, from, to |
 | CreateSite |  | address, name, teamId, visibility |
 | CreateSolarPanelRequest |  | azimuth, declination, latitude, longitude, peakProductionKw |
-| CreateSponsoredChargePointDto |  | payoutSchedule |
+| CreateSpendingLimit | A new spending limit. | currencyCode, name, onBreachAction, spendCapsEnabled |
+| CreateSpendingLimitAssignment | A spending limit to apply to one subject. | spendingLimitId, subjectId, subjectType |
+| CreateSponsoredChargePointDto |  | chargePointId, payoutSchedule, sponsoringTeamId, userId |
 | CreateSubscription |  | customerType |
 | CreateTariffPricesRequest |  | end, start |
 | CreateTariffRequest |  | area, countryId, currencyId, description, externalId, name, pricesWithVat, timeZone, zipCodes |
@@ -189,21 +221,30 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | Currency_1 |  | decimals, identifier |
 | CursorBasedResponse |  | data, meta |
 | CursorBasedResponse_1 |  | data, meta |
+| CursorBasedResponse_10 |  | data, meta |
+| CursorBasedResponse_11 |  | data, meta |
 | CursorBasedResponse_2 |  | data, meta |
 | CursorBasedResponse_3 |  | data, meta |
 | CursorBasedResponse_4 |  | data, meta |
-| CursorBasedResponse_5 |  | data, meta |
 | CursorBasedResponse_6 |  | data, meta |
+| CursorBasedResponse_7 |  | data, meta |
+| CursorBasedResponse_8 |  | data, meta |
+| CursorBasedResponse_9 |  | data, meta |
 | CursorPage_ChargeHistoryItem_ |  | content, currentSize, perPage, totalSize |
 | CustomHeaders |  | headers |
 | DailyDataConsumption |  | date |
 | DashboardNetworkOverviewDto |  | disconnectedCount, errorCount, maintenanceCount, totalChargePointCount |
 | DataTransferMeterIntegration |  | chargePointIdentity, timeoutSeconds |
+| DeeplinkAppScreen | App screen an `app-screen` deeplink opens, in the app of the deeplink's operator |  |
 | DeeplinkDto |  | createdAt, destinationType, updatedAt |
 | DefaultComponentMetadata |  | type |
 | DeleteMontaMqttMeter |  | meterUuid |
 | DeleteTariffConfirmationDto |  | confirm |
+| DestinationAppScreen |  | screen |
 | DetailedBreakdown |  | adjustments, breakdown, currency, fees, summary |
+| DriverSupportConversation | One driver support contact (a call handled by the Voice AI agent or a person), without its transcript. | context, createdAt |
+| DriverSupportConversationDetail | One driver support conversation with its transcript. | context, createdAt, id, transcript |
+| DriverSupportTranscriptTurn | One turn of a conversation's transcript. | sender, speaker, text |
 | DurationFeeComponentMetadata |  | type |
 | DynamicPriceEntry | A single price-interval entry to upsert on a DYNAMIC tariff. | price, timeEnd, timeStart |
 | DynamicTariffPrice | A single dynamic price entry on a DYNAMIC tariff. | price, resolution, source, timeEnd, timeStart |
@@ -227,6 +268,9 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | EReportIdentifier |  | id, scheme |
 | EReportOwnerType | Whether a declarant is a team or an operator |  |
 | EReportTypeCode | `IN` for an initial declaration, `RE` for a rectificative that restates it in full |  |
+| EffectivePrice |  | breakdown, chargePointId, currency, estimatedEnd, isPublicPrice, kwh, kwhPrice, notIncluded, priceGroup, start, total, totalWithoutFees |
+| EffectivePricePriceGroup |  | id |
+| EffectivePricePromotionCode |  | id |
 | ElectricCurrentType | definitions: |  |
 | EnergyMeterValues |  | measuredAt |
 | EnergySource |  | source |
@@ -256,12 +300,15 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | FilterMatchCount |  | count |
 | FilterMatchCountRequest |  | filterDefinition |
 | FiscalDeclarationRequest |  | issuanceScope |
-| FiscalRegistrationRequest |  | declaration |
+| FiscalRegistrationRequest |  | declaration, routingIdentifier |
 | ForecastItem |  | forecastPowerKw, isPowerEnoughForCharging, timestamp |
 | FullTariff |  | prices, tariff |
 | FuseProtectionSettings |  | fuseLimitCurrentA, fuseProtectionEnabled, fuseProtectionNotificationEnabled, fuseSafetyMarginCurrentA |
 | FuseProtectionState |  | fuseProtectionOperationalState |
 | GenericPaymentSession |  | externalId, provider |
+| GermanyComplianceDto | What was stored for the company. | compliance_identifiers, fiscal_registration |
+| GermanyComplianceIdentifierDto |  | value |
+| GermanyFiscalRegistrationRequest |  | above_turnover_threshold, established_in_germany, kleinunternehmer |
 | GracePeriod |  | endTime, startTime |
 | GridServiceProviderFeedbackMessages |  | configurationSaved, meterIdUpdated, subscribeSuccess, unsubscribeSuccess |
 | GridServiceProviderMeterId |  | label, status |
@@ -283,17 +330,27 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | IssueSourceBreakdown | One dimension's top entries, e.g. | dimension, entries, title |
 | IssueSourceEntry | One breakdown row. | label |
 | IssueSources | Sentry-style tag breakdowns aggregated over an issue's events. | breakdowns |
+| KwhAllowance |  | amountKwh, consumedKwh, period, remainingKwh |
+| KwhAllowancePeriod |  | amountKwh, consumedKwh, period, remainingKwh |
 | KwhConsumption |  | time |
 | KwhPerTime |  | time |
 | LocationDto |  | latitude, longitude |
+| ManagedRoamingCdr | A charge through managed roaming: a partner's driver at your EVSE (`cpo`), or your driver at a partner's EVSE (`emsp`). | chargeId, direction |
+| ManagedRoamingCdrDelivery | Whether the CDR reached the partner. |  |
+| ManagedRoamingLocation | A location (site) of a roaming partner, as the partner sent it to Monta. | evsesAc, evsesDc, evsesTotal, id |
+| ManagedRoamingPartner | The roaming partner on the other side of a CDR. |  |
+| ManagedRoamingParty | A roaming partner Monta reaches for you through managed roaming. | direction, id, name, role, source |
+| ManagedRoamingTariff | A price group a roaming partner's EVSEs charge with. | chargePointCount, fees, id, name, tariffs, type |
 | MapResult |  | chargePoints, cluster, sites |
 | MapResultChargePoint | Reduced model of Charge Point | connectors, deeplinks, location, visibility |
 | MapResultCluster | Cluster model | coordinates |
 | MapResultSite | Reduced model of Site | connectors, location, name, visibility |
+| MarketingConsentReason | Why the user's marketing consent changed, recorded with the change in their consent history: |  |
 | Message | A message your operator sent to a user. | body, channels, createdAt, deliveryResults, id |
 | MessageChannels | The channels a message is delivered on. |  |
 | MessageDeliveryResults | Per-channel delivery outcome. |  |
 | MessageDeliveryStatus | Delivery outcome for a single channel. | at, status |
+| MessageStatus |  | channel, messageId, status |
 | Meter |  | properties, type |
 | MeterMove |  | targetNodeId |
 | MeterValues |  | measuredAt |
@@ -308,10 +365,26 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | NestedTeamInvite |  | access, nestedTeamId, parentTeamId, priceGroupId |
 | Node |  | id, name |
 | NodeThresholds |  | bufferA, fuseLimitA, powerLimitSchedule, powerLimitW, time |
+| NorwayComplianceDto | What was stored for the company: its details as found in Brønnøysundregistrene, and when its declaration was recorded. | compliance_identifiers, fiscal_registration |
+| NorwayComplianceIdentifiersRequest |  | NO_ORG |
+| NorwayDeclarationRequest |  | confirmed |
+| NorwayFiscalRegistrationRequest |  | declaration |
+| OcppChargingProfile | An OCPP 1.6 charging profile (`csChargingProfiles` in OCPP's SetChargingProfile). | chargingProfileId, chargingProfileKind, chargingProfilePurpose, chargingSchedule, stackLevel |
+| OcppChargingSchedule | An OCPP 1.6 charging schedule: the limits over time. | chargingRateUnit, chargingSchedulePeriod |
+| OcppChargingSchedulePeriod | One period of an OCPP 1.6 charging schedule. | limit, startPeriod |
+| OcppMessageType | The kind of OCPP message event, with the \`monta:ocpp:\*\` names the \`ocpp-messages\` webhook sends as its event type. |  |
+| OcppProtocolErrorDto |  | chargePointIdentity, error, initiator, protocol, protocolVersion |
+| OcppProtocolErrorMessage | A message that broke the OCPP protocol | chargePointIdentity, error, id, initiator, protocol, protocolVersion, timestamp, type |
+| OcppRequestResponseDto |  | action, chargePointIdentity, initiator, messageId, protocol, protocolVersion, request |
+| OcppRequestResponseMessage | An OCPP request and the response to it | action, chargePointIdentity, id, initiator, messageId, protocol, protocolVersion, request, timestamp, type |
+| OcppRequestTimeoutDto |  | chargePointIdentity, protocol, protocolVersion |
+| OcppRequestTimeoutMessage | An OCPP request that got no response in time | chargePointIdentity, id, protocol, protocolVersion, timestamp, type |
 | OdometerReading |  | capturePhase, chargeId, confidence, confidenceLabel, editable, id, odometerKm, readingAt, source, sourceLabel |
 | OffsetBasedResponse |  | data, meta |
 | OffsetBasedResponse_1 |  | data, meta |
-| OffsetBasedResponse_10 |  | data, meta |
+| OffsetBasedResponse_101 |  | data, meta |
+| OffsetBasedResponse_102 |  | data, meta |
+| OffsetBasedResponse_103 |  | data, meta |
 | OffsetBasedResponse_11 |  | data, meta |
 | OffsetBasedResponse_12 |  | data, meta |
 | OffsetBasedResponse_13 |  | data, meta |
@@ -321,8 +394,6 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | OffsetBasedResponse_17 |  | data, meta |
 | OffsetBasedResponse_18 |  | data, meta |
 | OffsetBasedResponse_19 |  | data, meta |
-| OffsetBasedResponse_2 |  | data, meta |
-| OffsetBasedResponse_20 |  | data, meta |
 | OffsetBasedResponse_21 |  | data, meta |
 | OffsetBasedResponse_22 |  | data, meta |
 | OffsetBasedResponse_23 |  | data, meta |
@@ -332,7 +403,6 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | OffsetBasedResponse_27 |  | data, meta |
 | OffsetBasedResponse_28 |  | data, meta |
 | OffsetBasedResponse_29 |  | data, meta |
-| OffsetBasedResponse_3 |  | data, meta |
 | OffsetBasedResponse_30 |  | data, meta |
 | OffsetBasedResponse_31 |  | data, meta |
 | OffsetBasedResponse_32 |  | data, meta |
@@ -343,7 +413,6 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | OffsetBasedResponse_37 |  | data, meta |
 | OffsetBasedResponse_38 |  | data, meta |
 | OffsetBasedResponse_39 |  | data, meta |
-| OffsetBasedResponse_4 |  | data, meta |
 | OffsetBasedResponse_40 |  | data, meta |
 | OffsetBasedResponse_41 |  | data, meta |
 | OffsetBasedResponse_42 |  | data, meta |
@@ -369,7 +438,6 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | OffsetBasedResponse_60 |  | data, meta |
 | OffsetBasedResponse_61 |  | data, meta |
 | OffsetBasedResponse_62 |  | data, meta |
-| OffsetBasedResponse_63 |  | data, meta |
 | OffsetBasedResponse_64 |  | data, meta |
 | OffsetBasedResponse_65 |  | data, meta |
 | OffsetBasedResponse_66 |  | data, meta |
@@ -381,15 +449,39 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | OffsetBasedResponse_71 |  | data, meta |
 | OffsetBasedResponse_72 |  | data, meta |
 | OffsetBasedResponse_73 |  | data, meta |
+| OffsetBasedResponse_74 |  | data, meta |
+| OffsetBasedResponse_75 |  | data, meta |
 | OffsetBasedResponse_76 |  | data, meta |
+| OffsetBasedResponse_77 |  | data, meta |
+| OffsetBasedResponse_78 |  | data, meta |
+| OffsetBasedResponse_79 |  | data, meta |
 | OffsetBasedResponse_8 |  | data, meta |
+| OffsetBasedResponse_80 |  | data, meta |
+| OffsetBasedResponse_81 |  | data, meta |
+| OffsetBasedResponse_82 |  | data, meta |
+| OffsetBasedResponse_83 |  | data, meta |
+| OffsetBasedResponse_84 |  | data, meta |
+| OffsetBasedResponse_85 |  | data, meta |
+| OffsetBasedResponse_86 |  | data, meta |
+| OffsetBasedResponse_87 |  | data, meta |
+| OffsetBasedResponse_88 |  | data, meta |
+| OffsetBasedResponse_89 |  | data, meta |
 | OffsetBasedResponse_9 |  | data, meta |
+| OffsetBasedResponse_91 |  | data, meta |
+| OffsetBasedResponse_92 |  | data, meta |
+| OffsetBasedResponse_93 |  | data, meta |
+| OffsetBasedResponse_94 |  | data, meta |
+| OffsetBasedResponse_95 |  | data, meta |
+| OffsetBasedResponse_96 |  | data, meta |
+| OffsetBasedResponse_97 |  | data, meta |
+| OffsetBasedResponse_98 |  | data, meta |
+| OffsetBasedResponse_99 |  | data, meta |
 | OnboardingProfile |  | name, steps |
 | OnboardingStep |  | step |
 | OnboardingWelcomeSlot |  | mode |
-| OnboardingWelcomeText |  | enabled |
+| OnboardingWelcomeText | The team's app-onboarding welcome-screen text override. | enabled |
 | OnboardingWelcomeTextSlot |  | mode |
-| OnboardingWelcomeText_1 | The team's app-onboarding welcome-screen text override. | enabled |
+| OnboardingWelcomeText_1 |  | enabled |
 | Operator |  | identifier, name |
 | OperatorAdjustmentTransaction |  | fromWalletId, toWalletId |
 | OperatorList |  | id, itemCount, itemCounts, name, operatorId, source |
@@ -399,7 +491,9 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | OperatorListSyncRun |  | id, listId, status, trigger |
 | OperatorRole | Enumerate the possible filters for operator role |  |
 | OperatorTeamSetting |  | id |
-| Pageable |  | size, sort |
+| OutboundWebhookDto |  | entries, pending, timestamp |
+| Page_TariffRecurringPeriodDto_ |  | totalPages, totalSize |
+| Pageable |  | mode, number, size, sort |
 | Pair_String.BigDecimal_ |  | first, second |
 | ParticipationHistoryMessage |  | body, button_text, end_time, id, start_time, title |
 | ParticipationHistoryRecord |  | id, kwh, payout, payout_label, start_time |
@@ -410,10 +504,12 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | PatchPayterSettings | Only the fields sent are changed. |  |
 | PatchSponsoredChargePoint | Note: Only use Optional for fields that can bet set null. |  |
 | PayingTeam |  | publicName |
+| PaymentMethodChange |  | type |
 | PaymentTerminal |  | chargePointIds, createdAt, id, name, serial, type |
 | PaymentTerminalSession |  | committedAmount, createdAt, currency, reservedAmount, status |
 | PeakProtectionSettings |  | peakLimitPowerKw, peakProtectionEnabled, peakProtectionNotificationEnabled, peakSafetyMarginKw |
 | PeakProtectionState |  | peakProtectionOperationalState |
+| PendingCostChange |  | priceGroup |
 | Performance |  | duration, status, usagePercentage |
 | PerificMeterIntegration |  | meterIdentifier, timeoutSeconds |
 | Plan |  | active, applicableFor, applicationAudience, id, identifier, name, priceModel, prices, pricesWithVat, serviceConfig, serviceType, visibleInMarketPlace |
@@ -426,19 +522,22 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | Powerfox_1 |  | result |
 | Powerfox_2 |  | password, username |
 | Price |  | start |
-| PriceGroup |  | name |
+| PriceGroup |  | appliedTo, createdAt, id, masterPrice, name, tariffs, type |
 | PriceGroupAppliedTo |  | chargePoints, sites, teamMembers |
 | PriceGroupTag |  | createdAt, name |
-| PriceGroup_1 |  | appliedTo, createdAt, id, masterPrice, name, tariffs, type |
+| PriceGroup_1 |  | name |
 | PriceItem |  | currencyId, endTime, pricePerKWh, startTime |
 | PriceSpecification |  | specifications |
 | PricesForecast |  | currency, forecasts, operator, priceGroup |
 | PricesForecastEntry |  | name, pricePerKwh, time |
 | Pricing |  | dynamicPricing, endAtFullyCharged, id, master, price, type, updatedAt, vat |
-| PromotionCode |  | promotionCodeId, status, userId |
+| PromotionCode |  | amount, amountFormatted, autoRedeemOnSignup, code, description, id, type |
+| PromotionCodeBalanceStatus | Where a redemption stands against its promotion code's money cap. |  |
 | PromotionCodeBulkResult |  | created, skippedExistingCodes |
-| PromotionCode_1 |  | amount, amountFormatted, autoRedeemOnSignup, code, description, id, type |
+| PromotionCodeCharge | A charge a promotion code discounted. | id |
+| PromotionCodeRedemption | A user's redemption of a promotion code, with the discount it has given and can still give | id, promotionCodeId, status, userId |
 | PublicChargePoint |  | chargePointOperatorName, evseId, location |
+| PublicHoliday |  | countryId, date, isHoliday, isPublicHoliday, operatorId |
 | PublicUser |  | displayName, id |
 | PushPricesRequest |  | overlay, prices |
 | ReasonDto |  | id, identifier, priority, reason, type |
@@ -446,13 +545,35 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | ReceiptEntry |  | amount, subAmount, title |
 | RedeemPromotionCodeDto |  | promotionCodeId, userId |
 | RegisterComplianceRequest | French tax compliance data for an existing team or operator. | fiscal_registration |
+| RegisterGermanyComplianceRequest |  | company, compliance_identifiers, fiscal_registration |
+| RegisterNorwayComplianceRequest | Norwegian tax compliance data for an existing team or operator: the organisation number that finds the company in Brønnøysundregistrene, and the company's declaration. | compliance_identifiers, fiscal_registration |
 | RegularHours |  | periodBegin, periodEnd |
 | RegularHoursRequest |  | periodBegin, periodEnd |
 | ReportDto |  | createdAt, id, imageUrls, operatorId, relationId, relationType, state |
+| ResendRoamingConnectionCdrs |  | periodFrom, periodTo |
 | RevenueShareAgreement |  | code, status |
 | RevenueShareCalculation |  | id |
 | RevenueSharePolicy |  | code, kind, moneyFlow, name, policyType, policyValue, seller, status |
 | RevenueShareSettlement |  | id, status |
+| RoamingCdrDelivery | Whether the CDR Monta sent for a roaming charge on your charge points reached each roaming partner. | chargeId, ocpiSessionId, partners |
+| RoamingCdrDeliveryBatch | CDR delivery for each charge asked for that has an OCPI CDR Monta sent. | data, missingChargeIds |
+| RoamingCdrDeliveryBatchRequest | The charges to read CDR delivery for, 1 to 200 at a time. | chargeIds |
+| RoamingCdrDeliveryEvent | What happened to a CDR Monta sent to a roaming partner on your behalf. | attempts, cdrId, partnerCountryCode, partnerPartyId |
+| RoamingCdrPartnerDelivery | The CDR's delivery to one roaming partner. |  |
+| RoamingCdrRepush | What came of asking to send a charge's CDR again. | chargeId, result |
+| RoamingCdrResendOutcome | Why a session's CDR was not queued. |  |
+| RoamingCdrResendSkip | A session in the period whose CDR was not queued. | outcome, sessionIdentification |
+| RoamingConnection | A self-managed OCPI connection between your operator and one roaming partner. | countryCode, createdAt, id, partyId, role, state |
+| RoamingConnectionLog | One OCPI message or event on a roaming connection. | id, occurredAt |
+| RoamingConnectionModuleAction |  | module |
+| RoamingConnectionRun | One pull, push, token import or CDR resend on a roaming connection, and what came of it. | id, status |
+| RoamingConnectionRunStarted | The run that started; read it with `GET /roaming-connection-runs/{runId}`. | runId |
+| RoamingExclusiveAgreement | An exclusive agreement of your operator: the accounts it covers have their roaming charge points published only to the agreement's eMSPs. | allAccounts, allEmsps, emspCount, id, status, teamIds |
+| RoamingExclusiveAgreementAccounts | The accounts an exclusive agreement covers, replacing its list. | teamIds |
+| RoamingParty | A roaming partner's OCPI party. | countryCode, partyId |
+| RoamingPublication | Where a charge point is published to roaming partners, and why. | chargePointId, countryFilteredPartners, exclusive, exclusiveAgreements, hubjectPublished, readyForRoaming, roaming |
+| RoamingPublicationAgreement | An exclusive agreement covering the charge point: only its eMSPs receive the charge point. | allEmsps, emsps, id |
+| RoamingTokenImport | A pull of a partner's tokens into a staged import. | connectionId, id, startedAt, status |
 | SavedPaymentMethod |  | type |
 | Saveeye |  | deviceId |
 | SaveeyeMqtt |  | deviceId |
@@ -464,6 +585,7 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | SendWelcomeEmail |  | items |
 | SendWelcomeEmailItem |  | userId |
 | SendWelcomeEmailResult |  | data, meta |
+| SetChargingProfile |  | connectorId, profile |
 | SetChargingProfileConfirmation |  | status |
 | SetDefaultTeam |  | teamId |
 | SetManualChargeIntentRequest |  | priority, type |
@@ -475,11 +597,16 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | Settings |  | circuitSettings, fuseProtectionSettings, peakProtectionSettings, solarChargingSettings |
 | SettingsChangeLogEntry |  | action, comment, createdAt, entityId, entityType, id, siteId |
 | ShellyMeterIntegration |  | timeoutSeconds, topicPrefix |
-| SignatureExplanation |  | receivedPayloadBytes, receivedPayloadString, signature, signatureAlgorithm, signatureWithPrefix, webhookSecret, webhookSecretBytes |
+| SignatureExplanation |  | receivedPayloadBytes, receivedPayloadString, signature, signature256, signature256Algorithm, signature256Header, signature256SignedPayload, signature256Timestamp, signatureAlgorithm, signatureHeaderSent, signatureWithPrefix, webhookSecret, webhookSecretBytes |
 | SignedData |  | endMeter, format |
 | SignedDataFormat | Enumerate the possible charge signed data formats |  |
+| SimCardMonthlyUsage | The data a SIM card used in one month (UTC). | dataUsedMb |
+| SimCardNetwork | The SIM card on the mobile network, as its app last sent it. |  |
+| SimCardNetworkStatus | The SIM card's state on the mobile network, as its provider last saw it. | status |
+| SimCardUpsert | What your app knows about a SIM card. |  |
+| SimCard_1 | A SIM card of one of your operators. | createdAt, iccid, id, source, updatedAt |
 | SimpleTeamMemberDto |  | id |
-| Site |  | comment, id, isActive, name, operatorId |
+| Site |  | connectors, createdAt, driverSupportVisibility, location, name, updatedAt, visibility |
 | SiteAmenities |  | data |
 | SiteAmenitiesUpdate |  | amenities |
 | SiteConfig |  | rampUpProtectionEnabled |
@@ -487,9 +614,10 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | SiteEnergyMix | Energy mix information for a site | energy_sources, environ_impact |
 | SiteImages |  | images |
 | SiteListItem |  | chargePointIds, comment, currentPowerW, id, isActive, name, numberOfEvses, numberOfSubgroups, operatorId |
+| SiteRoamingPublication | Where each charge point of a site is published to roaming partners. | data, siteId |
 | SiteStatisticsDto |  | fromDate, sessionSuccessRate, toDate, totalEnergyConsumed, totalSessions |
-| Site_1 |  | connectors, createdAt, driverSupportVisibility, location, name, updatedAt, visibility |
-| Slice_TariffRecurringPeriodDto_ |  | content, pageable |
+| Site_1 |  | comment, id, isActive, name, operatorId |
+| Slice_TariffRecurringPeriodDto_ |  | content, empty, numberOfElements, offset, pageNumber, pageable, size |
 | SnoozeAlert | Snoozes an alert. |  |
 | SolarChargingSettings |  | batteryProtectionEnabled, batteryProtectionLockTimeMinutes, minSurplusCurrentForChargingA, solarChargeByDefault, solarChargeGracePeriodSeconds, solarChargingEnabled |
 | SolarChargingState |  | solarChargeOperationalState |
@@ -498,12 +626,26 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | SolarForecastRequest |  | timeStart |
 | SolarForecastResponse |  | forecast |
 | SolarInverter |  | result |
-| SolarPanel |  | azimuth, declination, externalId, id, latitude, longitude, nodeId, peakProductionKw |
-| SolarPanel_1 |  | azimuth, declination, integrationUuid, latitude, longitude, peakProductionKw, productionModifier |
-| SolarPanel_2 |  | result |
-| SolarPanel_3 |  | azimuth, declination, peakProductionKw, productionModifier |
+| SolarPanel |  | azimuth, declination, integrationUuid, latitude, longitude, peakProductionKw, productionModifier |
+| SolarPanel_1 |  | result |
+| SolarPanel_2 |  | azimuth, declination, peakProductionKw, productionModifier |
+| SolarPanel_3 |  | azimuth, declination, externalId, id, latitude, longitude, nodeId, peakProductionKw |
 | Sort |  | orderBy |
-| Sort.Order |  | direction, ignoreCase, property |
+| Sort.Order |  | ascending, direction, ignoreCase, nullOrdering, property |
+| SpendCapUsage |  | limit, remaining, spendingLimitId, spendingLimitName, used |
+| SpendingLimit |  | id, name, operatorId, spendCaps, spendCapsEnabled |
+| SpendingLimitAssignment |  | id, spendingLimitId, subjectId |
+| SpendingLimitAssignmentCharge | A charge the subject completed, or one a spending limit refused. | energyKwh, startedAt |
+| SpendingLimitCapUsage |  | limit, remaining, used |
+| SpendingLimitCappedCharge |  | chargeId, evaluatedAt, id |
+| SpendingLimitChargeCountUsage |  | limit, resetsAt, used |
+| SpendingLimitConcurrentChargesUsage |  | active, limit |
+| SpendingLimitRejection |  | id, message, occurredAt, reason, spendingLimitId, spendingLimitName, subjectId |
+| SpendingLimitSpendCap |  | amount, rolloverPeriods |
+| SpendingLimitSpendCapInput | One spend cap of a spending limit being written, its amounts in minor units of the spending limit's currency. | amountMinor, period |
+| SpendingLimitSubjectPressure |  | assignmentId, limit, spendingLimitId, subjectId, used |
+| SpendingLimitSummary |  | blockedCount, governedCount, healthyCount, measuredCount, measurementComplete, overCount, topPressure, warningCount |
+| SpendingLimitUsage |  | spendCaps |
 | SplitBillingItem |  | id, processed, teamId, userId |
 | SplitBillingSettlement |  | amount, status, total |
 | SponsorTeam |  | publicName |
@@ -534,10 +676,12 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | SubscriptionPurchasePaymentFailureCode | Why a payment attempt failed. |  |
 | SubscriptionPurchasePaymentStatus | Where the purchase's payment stands. |  |
 | SubscriptionPurchaseTypeDto | Enumerate the possible purchase types for subscription purchases |  |
+| SubscriptionPurchaseUnit |  | resourceType |
+| SubscriptionPurchaseUnitResourceType | What a subscription purchase billed for. |  |
 | SubscriptionReconciliation | Refund or final purchase preview attached to a cancellation. | currentBillingPeriod, reconciliationPeriod, type |
 | SubscriptionServiceConfigCustom |  | additionalFeeAbsolute, additionalFeePercentage, additionalStartingFee, serviceType, subscriptionAdditionalFeeApplicationScope |
 | SubscriptionServiceConfigTaxRefund |  | additionalFeeAbsolute, payoutPerKwh, priceIncludesVat, serviceType |
-| SubscriptionStateReason | Why a subscription is paused. |  |
+| SubscriptionStateReason | Why a subscription is not live: why it is paused, or what a pending subscription waits for. |  |
 | SubscriptionStatsDto |  | active_count, cancelling_count, paused_count, pending_count, total_unpaid_amount, unpaid_count |
 | SubscriptionValidityPeriod | The validity period of the subscription, with optional from (start) and to (end) dates. |  |
 | TariffComponentMetadata |  | type |
@@ -548,7 +692,6 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | TariffPriceSource | Origin of a dynamic price entry. |  |
 | TariffRecurringPeriod |  | dayOfWeek, price |
 | TariffRecurringPeriodCreateRequestDto |  | dayOfWeek, endHour, groupId, price, startHour, tariffId |
-| TaxRefundMetadata |  | type |
 | Team |  | address, createdAt, currency, id, isFrozen, joinCode, name, paymentMethod, type, updatedAt, userId |
 | TeamAutoWithdrawalOutcome | What happened to one team: |  |
 | TeamAutoWithdrawalReason | Why a team got its result: |  |
@@ -561,19 +704,22 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | TeamGridBulkResult |  | failed, succeeded |
 | TeamGridStatusV2Response |  | description, isSubscribed, name, subscribeCta, subscribedCount, subscribedCountText, title, totalCount, unsubscribeCta, unsubscribeDialogBody, unsubscribeDialogConfirm, unsubscribeDialogTitle |
 | TeamMember |  | access, canPayForChargesCountryIds, chargePointIds, id, role, state, teamWalletChargePaymentType |
-| TeamMemberAccess_1 | definitions: |  |
+| TeamMemberAccess | definitions: |  |
 | TeamMemberFeeDto |  | monthlyPrice, name |
 | TeamMemberProfile |  | id, name, role, teamWalletChargePaymentType |
+| TeamMemberSpending |  | spendCaps, teamId, teamMemberId |
 | TeamOnboardingResult |  | status |
 | TeamSettings |  | autoAcceptInvitationRequests, autoGenerateChargePointGroups, invoiceWithdraw, joinCode, selfRegisterChargeKeys, showMembersOnApp, teamId |
+| TeamSubscriptionStateCount |  | count, state, stateReason |
 | TeamWalletChargePaymentType | On which chargers is the team member allowed to pay with Team Wallet? |  |
-| ThemeCreate |  | app_image, app_primary_color, app_secondary_color, name, portal_fav_icon, portal_image, portal_primary_color, portal_secondary_color |
-| ThemeDto |  | favIconUrl, logoUrl, name, operator, primaryColor, secondaryColor, title |
+| ThemeCreate |  | app_image, app_primary_color, app_secondary_color, name, portal_image, portal_primary_color, portal_secondary_color |
+| ThemeDto |  | logoUrl, name, operator, primaryColor, secondaryColor, title |
 | ThemeOperatorDto |  | identifier |
 | ThirdPartyIntegrationStatusDto | Status of a single third-party integration |  |
 | ThirdPartyIntegrationsDto | Status of third-party integrations for the calling operator | allStar |
 | TimePeriod |  | dailyPerformance, date |
 | Token |  | accessToken, accessTokenExpirationDate, refreshToken, refreshTokenExpirationDate |
+| UpdateAdvenirPublishSettings | Enrol this charge point in the French ADVENIR programme, or withdraw it. |  |
 | UpdateAutoStart | Request body for changing auto-start state | state |
 | UpdateBankAccount |  | type |
 | UpdateChangeLogComment |  | comment |
@@ -590,17 +736,18 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | UpdateProfileMembersDto |  | action |
 | UpdateRfidChargeIntentRequest |  | scheduleOverrides |
 | UpdateScheduleEntry |  | day_of_week, from, to |
-| UpdateSubscription |  | discountAbsolute, discountPercentage, nextPurchaseAt |
+| UpdateSpendingLimit | A change to a spending limit: only the fields sent change. |  |
+| UpdateSubscription |  | discountAbsolute, discountPercentage |
 | UpdateTariffRequest |  | active, area, countryId, currencyId, description, externalId, name, pricesWithVat, timeZone |
 | UpdateTeamMemberFeeDto |  | monthly_price, name |
 | UpsertChargePointTicket | Creates or updates the reference to an external ticket on a charge point. | status, title |
 | User |  | id |
 | ValidateCodeRequestDto |  | code |
-| Vehicle |  | chargeIntent, vehicleIdTag |
 | VehicleBrand |  | name |
 | VehicleConnector |  | name, slug |
 | VehicleModel |  | brand, connectors, displayName, model |
-| Vehicle_2 |  | id |
+| Vehicle_1 |  | id |
+| Vehicle_2 |  | chargeIntent, vehicleIdTag |
 | VerificationOutcome | Whole-charge verification verdict, ordered by how much attention it demands: `flagged` > `inconclusive` > `noted` > `verified`. |  |
 | VerificationResult |  | category, details, detectedAt, id, outcome, outcomeLabel, resultKey, resultType, resultVersion, severity |
 | VioconMeterIntegration |  | meterIdentifier, timeoutSeconds |
@@ -619,9 +766,15 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | AddVehicleUser |  | userId |
 | AdditionalPricing |  | type, value |
 | Address |  | address1, city, zip |
+| AdvenirPublishSettings | Enrolment of this charge point in the French ADVENIR programme. |  |
 | AfirChargePointDto |  | connectors, evseId, id, isAvailable, isOperational, location, openingHours |
 | AfirChargePointDto.OpeningHours |  | openTwentyFourSeven |
 | AfirChargePointDto.OpeningHours.Schedule.OpeningHourEntry |  | from, to |
+| AiDiagnosticsBasedOn |  | chargeIds, chargePointIds, siteIds |
+| AiDiagnosticsFindings |  | issues, summary, undetermined |
+| AiDiagnosticsIssue |  | description, evidence |
+| AiDiagnosticsJob |  | createdAt, jobId, status |
+| AiDiagnosticsRequest |  | question |
 | Alert | An operational alert aggregating one or more issues for your operator. | id, scope, status, type |
 | AlertComment | A comment left on an alert or an issue. | authorName, body, createdAt, id |
 | AlertDetail | An alert with its member issues, delivery notifications and event-source breakdown. | chargePointCount, eventCount, id, isManual, issueCount, issues, notifications, operatorId, scope, sources, status, type |
@@ -635,7 +788,7 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | AmenityUpdate |  | attribute |
 | AppliedPriceGroupTeam |  | appliedChargePointCount, appliedCostCount, appliedMemberCount, appliedRoamingCount, teamId, teamName, totalChargePointCount, totalMemberCount |
 | ApplyChargePoints |  | charge_point_ids |
-| ApplyRevenueShareAgreement |  | policyCode, recipientTeamId, sourceTeamId |
+| ApplyRevenueShareAgreement |  | policyCode, recipientTeamId |
 | ApplyTeamMemberFeeDto |  | team_member_ids |
 | AttachEvseRequest |  | chargingStationIdentity, connectorId, loadManagementDisabled, phaseSetup, zeroAllowed |
 | AuditEvent | An event describing a single action taken within the system by a user | action, entityId, entityType, id, metadata, operatorId, timestamp, user |
@@ -647,6 +800,8 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | AvailableEvse |  | chargingStationIdentity, connectorId |
 | AvailableEvseList |  | evses |
 | BankAccount |  | createdAt, name |
+| BilateralAgreementAdjustmentType | The type of pricing adjustment applied by a managed bilateral agreement |  |
+| BilateralAgreementComponentMetadata |  | adjustmentType, type |
 | Breakdown |  | components, subTotalMasterPrice, subTotalPrice, subTotalSecondaryPrice |
 | BreakdownSummary |  | totalAdjustments, totalFees, totalMasterPrice, totalPrice, totalSecondaryPrice |
 | BulkCreatePromotionCode |  | amount, codes, name |
@@ -656,6 +811,12 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | BulkInviteTeamMemberItem |  | role |
 | BulkInviteTeamMemberResult |  | status |
 | BulkRebootChargePointDto |  | chargePointIds |
+| BulkRoamingConnectionRunError |  | errorCode |
+| BulkRoamingConnectionRunItem |  | action, connectionId |
+| BulkRoamingConnectionRunResult |  | connectionId, index, status |
+| BulkRoamingConnectionRuns |  | items |
+| BulkRoamingConnectionRunsMeta |  | failureCount, successCount |
+| BulkRoamingConnectionRunsResponse |  | data, meta |
 | BulkTeamAutoWithdrawal |  | enabled, teamIds |
 | BulkTeamAutoWithdrawalResult |  | results, summary |
 | BulkTeamOnboarding |  | onboardingSteps, teamIds |
@@ -665,10 +826,13 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | CdrExportAccepted |  | message, status |
 | CdrExportRequest |  | email, from, to |
 | ChangeLogCount |  | total |
-| Charge |  | costBreakdown, createdAt, emaidProviderId, humanReadableId, kwhPerHour, kwhPerMaxResolution, priceBreakdown, protocolData, publicChargePoint, rawState, state, type, updatedAt, user |
+| Charge |  | costBreakdown, createdAt, emaidProviderId, humanReadableId, kwhPerHour, kwhPerMaxResolution, priceBreakdown, protocolData, publicChargePoint, rawState, state, transactionIds, type, updatedAt, user |
 | ChargeAuthToken |  | createdAt, identifier, type, updatedAt |
+| ChargeAuthTokenScanned |  | type, user |
+| ChargeAuthTokenScannedDto.User |  | email, firstName, id, lastName |
 | ChargeAuthentication |  | id, type |
 | ChargeBreakdown |  | chargeId, costBreakdown, priceBreakdown |
+| ChargeCdr | The OCPI CDR Monta sent or received for a roaming charge. | chargeId, direction |
 | ChargeCost |  | time |
 | ChargeEmissionFactorDto | One emission factor, with the published set it came from. |  |
 | ChargeHistoryItem |  | chargePointIdentity, connectorId, internalChargeId, nodeId, nodeName, ocppChargeId, startTime, status |
@@ -681,18 +845,37 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | ChargeKeyBulkImportError |  | message |
 | ChargeKeyBulkImportResult |  | created, errors |
 | ChargeKeyBulkResult |  | results |
+| ChargeKeyBulkRoamingPush | The charge keys queued for a push, and the ones left out, counted by reason. | pushedChargeKeyIds, skipped |
+| ChargeKeyBulkRoamingPushRequest | The charge keys to push to roaming partners. | chargeKeyIds |
+| ChargeKeyBulkRoamingPushSkipped | Requested charge keys left out of a bulk push, counted by reason. | blocked, heldByOtherEmsp, notFound, roamingDisabled |
 | ChargeKeyBulkUpdate |  | chargeKeys |
 | ChargeKeyBulkUpdateRow |  | id |
+| ChargeKeyContractId | The OCPI contract id roaming partners receive for a charge key. |  |
+| ChargeKeyDefaultLimits | The usage limits a new charge key on the team starts with, and in `max` the highest each may be set to. | max |
 | ChargeKeyLimitCap | A set of charge key usage limit caps: the highest usage limits a charge key may be given. | max, recommended |
-| ChargeMetadata |  | type |
+| ChargeKeyLimitUsage | A charge key's usage limits and what it has used of each. |  |
+| ChargeKeyRoamingConflict | A charge key's identifier that another eMSP also uses at the roaming partners, as the Hub shows it. | chargeKeyId |
+| ChargeKeyRoamingConflictParty | An OCPI party in a conflict, with the token it holds or claims. |  |
+| ChargeKeyRoamingDeliveryStatus | Whether a charge key reached each roaming partner. | chargeKeyId, delivered, gaveUp, partners, pending |
+| ChargeKeyRoamingIdsRequest | The charge keys to read. | chargeKeyIds |
+| ChargeKeyRoamingPartnerDelivery | A charge key's delivery to one roaming partner. |  |
+| ChargeKeyRoamingRecipient | A roaming partner every charge key push goes to. |  |
+| ChargeKeyTransferToUser |  | userId |
+| ChargeKeyUsage | What a charge key has used of its limits. |  |
+| ChargePaymentEvent | One step of the payment of a charge. | eventCode |
+| ChargePaymentEventCode | What happened to a charge's payment. |  |
 | ChargePoint |  | cablePluggedIn, connectors, createdAt, deeplinks, evseId, id, isActive, location, protocolData, reservable, roaming, showOnMap, teamId, updatedAt, visibility |
 | ChargePointBrand |  | identifier, name |
 | ChargePointCTClamps |  | chargePointIdentity |
 | ChargePointCTClamps_1 |  | result |
 | ChargePointCTClamps_2 |  | chargePointIdentity |
+| ChargePointConnectedDto |  | chargePointIdentity, protocol, protocolVersion |
+| ChargePointConnectedMessage | The charge point opened its connection to Monta | chargePointIdentity, id, protocol, protocolVersion, timestamp, type |
 | ChargePointConnector |  | identifier, name |
 | ChargePointDataConsumption | Network (SIM) data consumption for a charge point over a period | consumptions, totalConsumption |
 | ChargePointDeeplinks |  | app, web |
+| ChargePointDisconnectedDto |  | chargePointIdentity, protocol, protocolVersion |
+| ChargePointDisconnectedMessage | The charge point's connection to Monta closed | chargePointIdentity, id, protocol, protocolVersion, timestamp, type |
 | ChargePointGridV2Response |  | name, subscription |
 | ChargePointIntegrationStateDto | Enumerate the possible states for a charge point integration |  |
 | ChargePointIntegrationType | definitions: |  |
@@ -705,6 +888,7 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | ChargePointModel |  | brand, features, identifier, name |
 | ChargePointModelDto.ChargePointBrandDto |  | name |
 | ChargePointModelFeature |  | key |
+| ChargePointOcppMessage | One OCPP message event of a charge point, with the fields of the matching `ocpp-messages` webhook payload. | chargePointIdentity, id, protocol, protocolVersion, timestamp, type |
 | ChargePointOcppStatus | Various types of Charge Point OCPP protocol statuses |  |
 | ChargePointPublishSettings | Settings that control whether a charge point exposes a public web link showing live charge data. |  |
 | ChargePointSensor |  | createdAt, type, updatedAt |
@@ -714,6 +898,7 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | ChargePointTicket | Reference to a ticket in an external maintenance or ticketing system, linked to a charge point. | createdAt, externalId, status, system, title, updatedAt |
 | ChargePoint_v2 |  | createdAt, deeplinks, evseId, location, operatorName, protocolData, state, supportedConnectors, updatedAt, visibility |
 | ChargePrice |  | time |
+| ChargeRating | A driver's rating of one charge session | chargeFailed, chargeId, chargePointId, createdAt, id, rating |
 | ChargeScheduleItem |  | currentA, end, numberOfPhases, powerW, start |
 | ChargeStateDto | Enumerate the various types of charge state |  |
 | ChargeVerification |  | confirmations, flags, inconclusive, notApplicable, outcome, results, unresolvedFlags |
@@ -739,12 +924,16 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | ChargingRuleType | Types of Charge Point Charging Rules |  |
 | CircuitSettings |  | numPhases, voltageLevelVLN |
 | ClearChargingProfileConfirmation |  | status |
+| CompanyAddressRequest |  | address1, city, zip |
+| CompanyDto |  | legal_name |
+| CompanyRequest |  | address, legal_name |
 | CompleteTariff |  | periodGroups, tariff |
 | Component |  | description, masterPricing, price, type |
 | ComponentMetadataDto |  | type |
 | ComponentMetadataTypeDto | Enumerate the various types of metadata.The content of metadata payloads may differ depending on the typefor example, a tariff payload is different from a spot-price payload. |  |
 | ComponentTypeDto | Enumerate the various component types.component types identify the component inside a break down |  |
 | ConnectThirdPartyIntegrationDto | Request body for connecting a third-party integration | name |
+| Consent |  | consentType |
 | ConsentRequest |  | consent_type |
 | Consumer |  | clientId, createdAt, name, operatorIds, scopes, teamIds |
 | CostCenter |  | createdAt, externalId, name, updatedAt |
@@ -761,6 +950,7 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | CreateChargePointSensor |  | type |
 | CreateChargingRule |  | creatorUserId, isActive, isSponsored, name, settings, type |
 | CreateCostCenter |  | externalId, name |
+| CreateCustomFieldDefinition |  | entityType, key, label, type |
 | CreateDeeplink |  | destination, destinationType |
 | CreateFeatureGroup |  | ids, relationType |
 | CreateInstallerJobDto |  | siteId |
@@ -776,13 +966,16 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | CreateOrUpdatePricingDto |  | endAtFullyCharged, price, type, vat |
 | CreatePriceGroupTag |  | name |
 | CreatePromotionCode |  | amount, code, name |
+| CreatePublicHoliday |  | countryId, date, isHoliday |
 | CreateRevenueSharePolicy |  | kind, moneyFlow, name, policyType, policyValue, seller, validFrom |
 | CreateRfidChargeIntent |  | rfid, scheduleOverrides, type |
 | CreateScheduleDto |  | name, teamId, timezone |
 | CreateScheduleEntryDto |  | dayOfWeek, from, to |
 | CreateSite |  | address, name, teamId, visibility |
 | CreateSolarPanelRequest |  | azimuth, declination, latitude, longitude, peakProductionKw |
-| CreateSponsoredChargePointDto |  | payoutSchedule |
+| CreateSpendingLimit | A new spending limit. | currencyCode, name, onBreachAction, spendCapsEnabled |
+| CreateSpendingLimitAssignment | A spending limit to apply to one subject. | spendingLimitId, subjectId, subjectType |
+| CreateSponsoredChargePointDto |  | chargePointId, payoutSchedule, sponsoringTeamId, userId |
 | CreateSubscription |  | customerType |
 | CreateTeamDto |  | address, contactEmail, name, type |
 | CreateTeamMember |  | role |
@@ -803,6 +996,10 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | CursorBasedResponse |  | data, meta |
 | CursorBasedResponse_1 |  | data, meta |
 | CursorBasedResponse_10 |  | data, meta |
+| CursorBasedResponse_11 |  | data, meta |
+| CursorBasedResponse_12 |  | data, meta |
+| CursorBasedResponse_13 |  | data, meta |
+| CursorBasedResponse_14 |  | data, meta |
 | CursorBasedResponse_2 |  | data, meta |
 | CursorBasedResponse_4 |  | data, meta |
 | CursorBasedResponse_5 |  | data, meta |
@@ -811,15 +1008,25 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | CursorBasedResponse_8 |  | data, meta |
 | CursorBasedResponse_9 |  | data, meta |
 | CursorPage_ChargeHistoryItem_ |  | content, currentSize, perPage, totalSize |
+| CustomFieldDefinition |  | entityType, key, label, type |
+| CustomFieldEntityType | The entity a definition applies to, named by a stable token rather than a class name: the values it governs live in more than one store, and the registry is the one place the two have to agree. |  |
+| CustomFieldOption |  | label, value |
+| CustomFieldType | The shape a defined field's value takes. |  |
+| CustomFields | The custom fields your operator has stored on a resource. | customFields |
 | CustomHeaders |  | headers |
 | DailyDataConsumption |  | date |
 | DashboardNetworkOverviewDto |  | disconnectedCount, errorCount, maintenanceCount, totalChargePointCount |
 | DataTransferMeterIntegration |  | chargePointIdentity, timeoutSeconds |
+| DeeplinkAppScreen | App screen an `app-screen` deeplink opens, in the app of the deeplink's operator |  |
 | DeeplinkDto |  | createdAt, destinationType, updatedAt |
 | DefaultComponentMetadata |  | type |
 | DeleteMontaMqttMeter |  | meterUuid |
 | DeleteTariffConfirmationDto |  | confirm |
+| DestinationAppScreen |  | screen |
 | DetailedBreakdown |  | adjustments, breakdown, currency, fees, summary |
+| DriverSupportConversation | One driver support contact (a call handled by the Voice AI agent or a person), without its transcript. | context, createdAt |
+| DriverSupportConversationDetail | One driver support conversation with its transcript. | context, createdAt, id, transcript |
+| DriverSupportTranscriptTurn | One turn of a conversation's transcript. | sender, speaker, text |
 | DurationFeeComponentMetadata |  | type |
 | EInvoice |  | currencyCode, documentType, grossAmount, id, invoiceNumber, issueDate, netAmount, periodFrom, periodTo, vatAmount, walletId |
 | EInvoiceDetail |  | currencyCode, documentType, id, invoiceNumber, issueDate, lines, periodFrom, periodTo, taxSubtotals, totals, walletId |
@@ -841,6 +1048,9 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | EReportIdentifier |  | id, scheme |
 | EReportOwnerType | Whether a declarant is a team or an operator |  |
 | EReportTypeCode | `IN` for an initial declaration, `RE` for a rectificative that restates it in full |  |
+| EffectivePrice |  | breakdown, chargePointId, currency, estimatedEnd, isPublicPrice, kwh, kwhPrice, notIncluded, priceGroup, start, total, totalWithoutFees |
+| EffectivePricePriceGroup |  | id |
+| EffectivePricePromotionCode |  | id |
 | ElectricCurrentType | definitions: |  |
 | EnergyMeterValues |  | measuredAt |
 | EnergySource |  | source |
@@ -870,11 +1080,14 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | FilterMatchCount |  | count |
 | FilterMatchCountRequest |  | filterDefinition |
 | FiscalDeclarationRequest |  | issuanceScope |
-| FiscalRegistrationRequest |  | declaration |
+| FiscalRegistrationRequest |  | declaration, routingIdentifier |
 | ForecastItem |  | forecastPowerKw, isPowerEnoughForCharging, timestamp |
 | FuseProtectionSettings |  | fuseLimitCurrentA, fuseProtectionEnabled, fuseProtectionNotificationEnabled, fuseSafetyMarginCurrentA |
 | FuseProtectionState |  | fuseProtectionOperationalState |
 | GenericPaymentSession |  | externalId, provider |
+| GermanyComplianceDto | What was stored for the company. | compliance_identifiers, fiscal_registration |
+| GermanyComplianceIdentifierDto |  | value |
+| GermanyFiscalRegistrationRequest |  | above_turnover_threshold, established_in_germany, kleinunternehmer |
 | GracePeriod |  | endTime, startTime |
 | GridServiceProviderFeedbackMessages |  | configurationSaved, meterIdUpdated, subscribeSuccess, unsubscribeSuccess |
 | GridServiceProviderMeterId |  | label, status |
@@ -893,18 +1106,28 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | IssueSourceBreakdown | One dimension's top entries, e.g. | dimension, entries, title |
 | IssueSourceEntry | One breakdown row. | label |
 | IssueSources | Sentry-style tag breakdowns aggregated over an issue's events. | breakdowns |
+| KwhAllowance |  | amountKwh, consumedKwh, period, remainingKwh |
+| KwhAllowancePeriod |  | amountKwh, consumedKwh, period, remainingKwh |
 | KwhConsumption |  | time |
 | KwhPerTime |  | time |
 | LocationDto |  | latitude, longitude |
 | LockCableDto |  | lock |
+| ManagedRoamingCdr | A charge through managed roaming: a partner's driver at your EVSE (`cpo`), or your driver at a partner's EVSE (`emsp`). | chargeId, direction |
+| ManagedRoamingCdrDelivery | Whether the CDR reached the partner. |  |
+| ManagedRoamingLocation | A location (site) of a roaming partner, as the partner sent it to Monta. | evsesAc, evsesDc, evsesTotal, id |
+| ManagedRoamingPartner | The roaming partner on the other side of a CDR. |  |
+| ManagedRoamingParty | A roaming partner Monta reaches for you through managed roaming. | direction, id, name, role, source |
+| ManagedRoamingTariff | A price group a roaming partner's EVSEs charge with. | chargePointCount, fees, id, name, tariffs, type |
 | MapResultChargePoint_v2 | Reduced model of Charge Point | connectors, deeplinks, location, visibility |
 | MapResultCluster_v2 | Cluster model | coordinates |
 | MapResultSite_v2 | Reduced model of Site | connectors, location, name, visibility |
 | MapResult_v2 |  | chargePoints, cluster, sites |
+| MarketingConsentReason | Why the user's marketing consent changed, recorded with the change in their consent history: |  |
 | Message | A message your operator sent to a user. | body, channels, createdAt, deliveryResults, id |
 | MessageChannels | The channels a message is delivered on. |  |
 | MessageDeliveryResults | Per-channel delivery outcome. |  |
 | MessageDeliveryStatus | Delivery outcome for a single channel. | at, status |
+| MessageStatus |  | channel, messageId, status |
 | Meter |  | properties, type |
 | MeterMove |  | targetNodeId |
 | MeterValues |  | measuredAt |
@@ -919,9 +1142,28 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | NestedTeamInvite |  | access, nestedTeamId, parentTeamId, priceGroupId |
 | Node |  | id, name |
 | NodeThresholds |  | bufferA, fuseLimitA, powerLimitSchedule, powerLimitW, time |
+| NorwayComplianceDto | What was stored for the company: its details as found in Brønnøysundregistrene, and when its declaration was recorded. | compliance_identifiers, fiscal_registration |
+| NorwayComplianceIdentifiersRequest |  | NO_ORG |
+| NorwayDeclarationRequest |  | confirmed |
+| NorwayFiscalRegistrationRequest |  | declaration |
+| OcppChargingProfile | An OCPP 1.6 charging profile (`csChargingProfiles` in OCPP's SetChargingProfile). | chargingProfileId, chargingProfileKind, chargingProfilePurpose, chargingSchedule, stackLevel |
+| OcppChargingSchedule | An OCPP 1.6 charging schedule: the limits over time. | chargingRateUnit, chargingSchedulePeriod |
+| OcppChargingSchedulePeriod | One period of an OCPP 1.6 charging schedule. | limit, startPeriod |
+| OcppMessageType | The kind of OCPP message event, with the \`monta:ocpp:\*\` names the \`ocpp-messages\` webhook sends as its event type. |  |
+| OcppProtocolErrorDto |  | chargePointIdentity, error, initiator, protocol, protocolVersion |
+| OcppProtocolErrorMessage | A message that broke the OCPP protocol | chargePointIdentity, error, id, initiator, protocol, protocolVersion, timestamp, type |
+| OcppRequestResponseDto |  | action, chargePointIdentity, initiator, messageId, protocol, protocolVersion, request |
+| OcppRequestResponseMessage | An OCPP request and the response to it | action, chargePointIdentity, id, initiator, messageId, protocol, protocolVersion, request, timestamp, type |
+| OcppRequestTimeoutDto |  | chargePointIdentity, protocol, protocolVersion |
+| OcppRequestTimeoutMessage | An OCPP request that got no response in time | chargePointIdentity, id, protocol, protocolVersion, timestamp, type |
 | OdometerReading |  | capturePhase, chargeId, confidence, confidenceLabel, editable, id, odometerKm, readingAt, source, sourceLabel |
 | OffsetBasedResponse |  | data, meta |
 | OffsetBasedResponse_1 |  | data, meta |
+| OffsetBasedResponse_10 |  | data, meta |
+| OffsetBasedResponse_100 |  | data, meta |
+| OffsetBasedResponse_101 |  | data, meta |
+| OffsetBasedResponse_102 |  | data, meta |
+| OffsetBasedResponse_103 |  | data, meta |
 | OffsetBasedResponse_11 |  | data, meta |
 | OffsetBasedResponse_12 |  | data, meta |
 | OffsetBasedResponse_13 |  | data, meta |
@@ -950,7 +1192,6 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | OffsetBasedResponse_34 |  | data, meta |
 | OffsetBasedResponse_35 |  | data, meta |
 | OffsetBasedResponse_36 |  | data, meta |
-| OffsetBasedResponse_37 |  | data, meta |
 | OffsetBasedResponse_38 |  | data, meta |
 | OffsetBasedResponse_39 |  | data, meta |
 | OffsetBasedResponse_4 |  | data, meta |
@@ -964,18 +1205,19 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | OffsetBasedResponse_47 |  | data, meta |
 | OffsetBasedResponse_48 |  | data, meta |
 | OffsetBasedResponse_49 |  | data, meta |
-| OffsetBasedResponse_5 |  | data, meta |
 | OffsetBasedResponse_50 |  | data, meta |
 | OffsetBasedResponse_51 |  | data, meta |
 | OffsetBasedResponse_52 |  | data, meta |
+| OffsetBasedResponse_53 |  | data, meta |
 | OffsetBasedResponse_54 |  | data, meta |
 | OffsetBasedResponse_55 |  | data, meta |
 | OffsetBasedResponse_56 |  | data, meta |
 | OffsetBasedResponse_57 |  | data, meta |
 | OffsetBasedResponse_58 |  | data, meta |
+| OffsetBasedResponse_59 |  | data, meta |
+| OffsetBasedResponse_6 |  | data, meta |
 | OffsetBasedResponse_60 |  | data, meta |
 | OffsetBasedResponse_61 |  | data, meta |
-| OffsetBasedResponse_62 |  | data, meta |
 | OffsetBasedResponse_63 |  | data, meta |
 | OffsetBasedResponse_64 |  | data, meta |
 | OffsetBasedResponse_65 |  | data, meta |
@@ -989,17 +1231,37 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | OffsetBasedResponse_72 |  | data, meta |
 | OffsetBasedResponse_73 |  | data, meta |
 | OffsetBasedResponse_74 |  | data, meta |
-| OffsetBasedResponse_75 |  | data, meta |
+| OffsetBasedResponse_76 |  | data, meta |
 | OffsetBasedResponse_77 |  | data, meta |
 | OffsetBasedResponse_78 |  | data, meta |
+| OffsetBasedResponse_79 |  | data, meta |
 | OffsetBasedResponse_8 |  | data, meta |
+| OffsetBasedResponse_80 |  | data, meta |
+| OffsetBasedResponse_81 |  | data, meta |
+| OffsetBasedResponse_82 |  | data, meta |
+| OffsetBasedResponse_83 |  | data, meta |
+| OffsetBasedResponse_84 |  | data, meta |
+| OffsetBasedResponse_85 |  | data, meta |
+| OffsetBasedResponse_86 |  | data, meta |
+| OffsetBasedResponse_87 |  | data, meta |
+| OffsetBasedResponse_88 |  | data, meta |
+| OffsetBasedResponse_89 |  | data, meta |
 | OffsetBasedResponse_9 |  | data, meta |
+| OffsetBasedResponse_90 |  | data, meta |
+| OffsetBasedResponse_91 |  | data, meta |
+| OffsetBasedResponse_92 |  | data, meta |
+| OffsetBasedResponse_93 |  | data, meta |
+| OffsetBasedResponse_94 |  | data, meta |
+| OffsetBasedResponse_95 |  | data, meta |
+| OffsetBasedResponse_96 |  | data, meta |
+| OffsetBasedResponse_97 |  | data, meta |
+| OffsetBasedResponse_98 |  | data, meta |
 | OnboardingProfile |  | name, steps |
 | OnboardingStep |  | step |
 | OnboardingWelcomeSlot |  | mode |
-| OnboardingWelcomeText |  | enabled |
+| OnboardingWelcomeText | The team's app-onboarding welcome-screen text override. | enabled |
 | OnboardingWelcomeTextSlot |  | mode |
-| OnboardingWelcomeText_1 | The team's app-onboarding welcome-screen text override. | enabled |
+| OnboardingWelcomeText_1 |  | enabled |
 | Operator |  | identifier, name |
 | OperatorAdjustmentTransaction |  | fromWalletId, toWalletId |
 | OperatorList |  | id, itemCount, itemCounts, name, operatorId, source |
@@ -1009,19 +1271,24 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | OperatorListSyncRun |  | id, listId, status, trigger |
 | OperatorRole | Enumerate the possible filters for operator role |  |
 | OperatorTeamSetting |  | id |
-| Pageable |  | size, sort |
+| OutboundWebhookDto |  | entries, pending, timestamp |
+| Page_TariffRecurringPeriodDto_ |  | totalPages, totalSize |
+| Pageable |  | mode, number, size, sort |
 | ParticipationHistoryMessage |  | body, button_text, end_time, id, start_time, title |
 | ParticipationHistoryRecord |  | id, kwh, payout, payout_label, start_time |
 | ParticipationHistoryReport |  | currency, subtitle, total_kwh, total_kwh_label, total_payout, total_payout_label |
 | PatchChargePointMetadata | Writable subset of \[com.monta.partnerapi.chargepoint.dto.ChargePointMetadataDto\]. |  |
+| PatchCustomFields | The custom fields to merge into the ones already stored on this resource. | customFields |
 | PatchGenericPaymentSession |  | externalId, provider |
 | PatchPayterSettings | Only the fields sent are changed. |  |
 | PatchSponsoredChargePoint | Note: Only use Optional for fields that can bet set null. |  |
 | PayingTeam |  | publicName |
+| PaymentMethodChange |  | type |
 | PaymentTerminal |  | chargePointIds, createdAt, id, name, serial, type |
 | PaymentTerminalSession |  | committedAmount, createdAt, currency, reservedAmount, status |
 | PeakProtectionSettings |  | peakLimitPowerKw, peakProtectionEnabled, peakProtectionNotificationEnabled, peakSafetyMarginKw |
 | PeakProtectionState |  | peakProtectionOperationalState |
+| PendingCostChange |  | priceGroup |
 | Performance |  | duration, status, usagePercentage |
 | PerificMeterIntegration |  | meterIdentifier, timeoutSeconds |
 | PeriodGroup |  | activeFrom, activeTo, description, id, recurringPeriods, tariffId |
@@ -1034,18 +1301,21 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | Powerfox |  | deviceId |
 | Powerfox_1 |  | result |
 | Powerfox_2 |  | password, username |
-| PriceGroup |  | name |
+| PriceGroup |  | appliedTo, createdAt, id, masterPrice, name, tariffs, type |
 | PriceGroupAppliedTo |  | chargePoints, sites, teamMembers |
 | PriceGroupTag |  | createdAt, name |
-| PriceGroup_1 |  | appliedTo, createdAt, id, masterPrice, name, tariffs, type |
+| PriceGroup_1 |  | name |
 | PriceItem |  | currencyId, endTime, pricePerKWh, startTime |
 | PricesForecast |  | currency, forecasts, operator, priceGroup |
 | PricesForecastEntry |  | name, pricePerKwh, time |
 | Pricing |  | dynamicPricing, endAtFullyCharged, id, master, price, type, updatedAt, vat |
-| PromotionCode |  | promotionCodeId, status, userId |
+| PromotionCode |  | amount, amountFormatted, autoRedeemOnSignup, code, description, id, type |
+| PromotionCodeBalanceStatus | Where a redemption stands against its promotion code's money cap. |  |
 | PromotionCodeBulkResult |  | created, skippedExistingCodes |
-| PromotionCode_1 |  | amount, amountFormatted, autoRedeemOnSignup, code, description, id, type |
+| PromotionCodeCharge | A charge a promotion code discounted. | id |
+| PromotionCodeRedemption | A user's redemption of a promotion code, with the discount it has given and can still give | id, promotionCodeId, status, userId |
 | PublicChargePoint |  | chargePointOperatorName, evseId, location |
+| PublicHoliday |  | countryId, date, isHoliday, isPublicHoliday, operatorId |
 | PublicUser |  | displayName, id |
 | PushPricesRequest |  | overlay, prices |
 | ReasonDto |  | id, identifier, priority, reason, type |
@@ -1054,13 +1324,35 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | RecurringPeriod |  | dayOfWeek, endHour, endMinute, groupId, id, isHoliday, price, startHour, startMinute, tariffId |
 | RedeemPromotionCodeDto |  | promotionCodeId, userId |
 | RegisterComplianceRequest | French tax compliance data for an existing team or operator. | fiscal_registration |
+| RegisterGermanyComplianceRequest |  | company, compliance_identifiers, fiscal_registration |
+| RegisterNorwayComplianceRequest | Norwegian tax compliance data for an existing team or operator: the organisation number that finds the company in Brønnøysundregistrene, and the company's declaration. | compliance_identifiers, fiscal_registration |
 | RegularHours |  | periodBegin, periodEnd |
 | RegularHoursRequest |  | periodBegin, periodEnd |
 | ReportDto |  | createdAt, id, imageUrls, operatorId, relationId, relationType, state |
+| ResendRoamingConnectionCdrs |  | periodFrom, periodTo |
 | RevenueShareAgreement |  | code, status |
 | RevenueShareCalculation |  | id |
 | RevenueSharePolicy |  | code, kind, moneyFlow, name, policyType, policyValue, seller, status |
 | RevenueShareSettlement |  | id, status |
+| RoamingCdrDelivery | Whether the CDR Monta sent for a roaming charge on your charge points reached each roaming partner. | chargeId, ocpiSessionId, partners |
+| RoamingCdrDeliveryBatch | CDR delivery for each charge asked for that has an OCPI CDR Monta sent. | data, missingChargeIds |
+| RoamingCdrDeliveryBatchRequest | The charges to read CDR delivery for, 1 to 200 at a time. | chargeIds |
+| RoamingCdrDeliveryEvent | What happened to a CDR Monta sent to a roaming partner on your behalf. | attempts, cdrId, partnerCountryCode, partnerPartyId |
+| RoamingCdrPartnerDelivery | The CDR's delivery to one roaming partner. |  |
+| RoamingCdrRepush | What came of asking to send a charge's CDR again. | chargeId, result |
+| RoamingCdrResendOutcome | Why a session's CDR was not queued. |  |
+| RoamingCdrResendSkip | A session in the period whose CDR was not queued. | outcome, sessionIdentification |
+| RoamingConnection | A self-managed OCPI connection between your operator and one roaming partner. | countryCode, createdAt, id, partyId, role, state |
+| RoamingConnectionLog | One OCPI message or event on a roaming connection. | id, occurredAt |
+| RoamingConnectionModuleAction |  | module |
+| RoamingConnectionRun | One pull, push, token import or CDR resend on a roaming connection, and what came of it. | id, status |
+| RoamingConnectionRunStarted | The run that started; read it with `GET /roaming-connection-runs/{runId}`. | runId |
+| RoamingExclusiveAgreement | An exclusive agreement of your operator: the accounts it covers have their roaming charge points published only to the agreement's eMSPs. | allAccounts, allEmsps, emspCount, id, status, teamIds |
+| RoamingExclusiveAgreementAccounts | The accounts an exclusive agreement covers, replacing its list. | teamIds |
+| RoamingParty | A roaming partner's OCPI party. | countryCode, partyId |
+| RoamingPublication | Where a charge point is published to roaming partners, and why. | chargePointId, countryFilteredPartners, exclusive, exclusiveAgreements, hubjectPublished, readyForRoaming, roaming |
+| RoamingPublicationAgreement | An exclusive agreement covering the charge point: only its eMSPs receive the charge point. | allEmsps, emsps, id |
+| RoamingTokenImport | A pull of a partner's tokens into a staged import. | connectionId, id, startedAt, status |
 | SavedPaymentMethod |  | type |
 | Saveeye |  | deviceId |
 | SaveeyeMqtt |  | deviceId |
@@ -1072,6 +1364,7 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | SendWelcomeEmail |  | items |
 | SendWelcomeEmailItem |  | userId |
 | SendWelcomeEmailResult |  | data, meta |
+| SetChargingProfile |  | connectorId, profile |
 | SetChargingProfileConfirmation |  | status |
 | SetDefaultTeam |  | teamId |
 | SetManualChargeIntentRequest |  | priority, type |
@@ -1083,11 +1376,16 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | Settings |  | circuitSettings, fuseProtectionSettings, peakProtectionSettings, solarChargingSettings |
 | SettingsChangeLogEntry |  | action, comment, createdAt, entityId, entityType, id, siteId |
 | ShellyMeterIntegration |  | timeoutSeconds, topicPrefix |
-| SignatureExplanation |  | receivedPayloadBytes, receivedPayloadString, signature, signatureAlgorithm, signatureWithPrefix, webhookSecret, webhookSecretBytes |
+| SignatureExplanation |  | receivedPayloadBytes, receivedPayloadString, signature, signature256, signature256Algorithm, signature256Header, signature256SignedPayload, signature256Timestamp, signatureAlgorithm, signatureHeaderSent, signatureWithPrefix, webhookSecret, webhookSecretBytes |
 | SignedData |  | endMeter, format |
 | SignedDataFormat | Enumerate the possible charge signed data formats |  |
+| SimCardMonthlyUsage | The data a SIM card used in one month (UTC). | dataUsedMb |
+| SimCardNetwork | The SIM card on the mobile network, as its app last sent it. |  |
+| SimCardNetworkStatus | The SIM card's state on the mobile network, as its provider last saw it. | status |
+| SimCardUpsert | What your app knows about a SIM card. |  |
+| SimCard_1 | A SIM card of one of your operators. | createdAt, iccid, id, source, updatedAt |
 | SimpleTeamMemberDto |  | id |
-| Site |  | comment, id, isActive, name, operatorId |
+| Site |  | connectors, createdAt, driverSupportVisibility, location, name, updatedAt, visibility |
 | SiteAmenities |  | data |
 | SiteAmenitiesUpdate |  | amenities |
 | SiteConfig |  | rampUpProtectionEnabled |
@@ -1096,9 +1394,11 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | SiteEnergyMix | Energy mix information for a site | energy_sources, environ_impact |
 | SiteImages |  | images |
 | SiteListItem |  | chargePointIds, comment, currentPowerW, id, isActive, name, numberOfEvses, numberOfSubgroups, operatorId |
+| SiteRoamingPublication | Where each charge point of a site is published to roaming partners. | data, siteId |
 | SiteStatisticsDto |  | fromDate, sessionSuccessRate, toDate, totalEnergyConsumed, totalSessions |
+| Site_1 |  | comment, id, isActive, name, operatorId |
 | Site_v2 |  | connectors, createdAt, location, name, operatorName, updatedAt |
-| Slice_TariffRecurringPeriodDto_ |  | content, pageable |
+| Slice_TariffRecurringPeriodDto_ |  | content, empty, numberOfElements, offset, pageNumber, pageable, size |
 | SnoozeAlert | Snoozes an alert. |  |
 | SolarChargingSettings |  | batteryProtectionEnabled, batteryProtectionLockTimeMinutes, minSurplusCurrentForChargingA, solarChargeByDefault, solarChargeGracePeriodSeconds, solarChargingEnabled |
 | SolarChargingState |  | solarChargeOperationalState |
@@ -1107,12 +1407,26 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | SolarForecastRequest |  | timeStart |
 | SolarForecastResponse |  | forecast |
 | SolarInverter |  | result |
-| SolarPanel |  | azimuth, declination, externalId, id, latitude, longitude, nodeId, peakProductionKw |
-| SolarPanel_1 |  | azimuth, declination, integrationUuid, latitude, longitude, peakProductionKw, productionModifier |
-| SolarPanel_2 |  | result |
-| SolarPanel_3 |  | azimuth, declination, peakProductionKw, productionModifier |
+| SolarPanel |  | azimuth, declination, integrationUuid, latitude, longitude, peakProductionKw, productionModifier |
+| SolarPanel_1 |  | result |
+| SolarPanel_2 |  | azimuth, declination, peakProductionKw, productionModifier |
+| SolarPanel_3 |  | azimuth, declination, externalId, id, latitude, longitude, nodeId, peakProductionKw |
 | Sort |  | orderBy |
-| Sort.Order |  | direction, ignoreCase, property |
+| Sort.Order |  | ascending, direction, ignoreCase, nullOrdering, property |
+| SpendCapUsage |  | limit, remaining, spendingLimitId, spendingLimitName, used |
+| SpendingLimit |  | id, name, operatorId, spendCaps, spendCapsEnabled |
+| SpendingLimitAssignment |  | id, spendingLimitId, subjectId |
+| SpendingLimitAssignmentCharge | A charge the subject completed, or one a spending limit refused. | energyKwh, startedAt |
+| SpendingLimitCapUsage |  | limit, remaining, used |
+| SpendingLimitCappedCharge |  | chargeId, evaluatedAt, id |
+| SpendingLimitChargeCountUsage |  | limit, resetsAt, used |
+| SpendingLimitConcurrentChargesUsage |  | active, limit |
+| SpendingLimitRejection |  | id, message, occurredAt, reason, spendingLimitId, spendingLimitName, subjectId |
+| SpendingLimitSpendCap |  | amount, rolloverPeriods |
+| SpendingLimitSpendCapInput | One spend cap of a spending limit being written, its amounts in minor units of the spending limit's currency. | amountMinor, period |
+| SpendingLimitSubjectPressure |  | assignmentId, limit, spendingLimitId, subjectId, used |
+| SpendingLimitSummary |  | blockedCount, governedCount, healthyCount, measuredCount, measurementComplete, overCount, topPressure, warningCount |
+| SpendingLimitUsage |  | spendCaps |
 | SplitBillingItem |  | id, processed, teamId, userId |
 | SplitBillingSettlement |  | amount, status, total |
 | SponsorTeam |  | publicName |
@@ -1144,10 +1458,12 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | SubscriptionPurchasePaymentFailureCode | Why a payment attempt failed. |  |
 | SubscriptionPurchasePaymentStatus | Where the purchase's payment stands. |  |
 | SubscriptionPurchaseTypeDto | Enumerate the possible purchase types for subscription purchases |  |
+| SubscriptionPurchaseUnit |  | resourceType |
+| SubscriptionPurchaseUnitResourceType | What a subscription purchase billed for. |  |
 | SubscriptionReconciliation | Refund or final purchase preview attached to a cancellation. | currentBillingPeriod, reconciliationPeriod, type |
 | SubscriptionServiceConfigCustom |  | additionalFeeAbsolute, additionalFeePercentage, additionalStartingFee, serviceType, subscriptionAdditionalFeeApplicationScope |
 | SubscriptionServiceConfigTaxRefund |  | additionalFeeAbsolute, payoutPerKwh, priceIncludesVat, serviceType |
-| SubscriptionStateReason | Why a subscription is paused. |  |
+| SubscriptionStateReason | Why a subscription is not live: why it is paused, or what a pending subscription waits for. |  |
 | SubscriptionStatsDto |  | active_count, cancelling_count, paused_count, pending_count, total_unpaid_amount, unpaid_count |
 | SubscriptionValidityPeriod | The validity period of the subscription, with optional from (start) and to (end) dates. |  |
 | TariffComplete |  | active, area, countryAreaId, countryId, createdAt, currencyId, description, externalId, id, name, pricesWithVat, tariffType, timeZone, zipCodes |
@@ -1156,12 +1472,12 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | TariffPeriodGroup_1 |  | activeFrom, activeTo, description |
 | TariffRecurringPeriod |  | dayOfWeek, price |
 | TariffRecurringPeriodCreateRequestDto |  | dayOfWeek, endHour, groupId, price, startHour, tariffId |
-| TaxRefundMetadata |  | type |
 | Team |  | address, createdAt, currency, id, isFrozen, joinCode, name, paymentMethod, type, updatedAt, userId |
 | TeamAutoWithdrawalOutcome | What happened to one team: |  |
 | TeamAutoWithdrawalReason | Why a team got its result: |  |
 | TeamAutoWithdrawalResult |  | autoWithdrawNextAt, reason, result, teamId |
 | TeamAutoWithdrawalSummary |  | alreadyOff, alreadyOn, disabled, enabled, failed, ineligible, invoiceWithdrawConflict, noBankAccount, notYours, requested |
+| TeamChargeKeyLimitCaps | A team's own charge key usage limit caps: the highest limits its charge keys may be given. | max |
 | TeamDto.TeamCategoryDto |  | identifier, name |
 | TeamDto.TeamTagDto |  | name |
 | TeamEvseGridStatusV2Response |  | id, isSubscribed, name, status |
@@ -1169,24 +1485,28 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | TeamGridBulkResult |  | failed, succeeded |
 | TeamGridStatusV2Response |  | description, isSubscribed, name, subscribeCta, subscribedCount, subscribedCountText, title, totalCount, unsubscribeCta, unsubscribeDialogBody, unsubscribeDialogConfirm, unsubscribeDialogTitle |
 | TeamMember |  | access, canPayForChargesCountryIds, chargePointIds, id, role, state, teamWalletChargePaymentType |
-| TeamMemberAccess_1 | definitions: |  |
+| TeamMemberAccess | definitions: |  |
 | TeamMemberFeeDto |  | monthlyPrice, name |
 | TeamMemberProfile |  | id, name, role, teamWalletChargePaymentType |
+| TeamMemberSpending |  | spendCaps, teamId, teamMemberId |
 | TeamOnboardingResult |  | status |
 | TeamSettings |  | autoAcceptInvitationRequests, autoGenerateChargePointGroups, invoiceWithdraw, joinCode, selfRegisterChargeKeys, showMembersOnApp, teamId |
+| TeamSubscriptionStateCount |  | count, state, stateReason |
 | TeamWalletChargePaymentType | On which chargers is the team member allowed to pay with Team Wallet? |  |
-| ThemeCreate |  | app_image, app_primary_color, app_secondary_color, name, portal_fav_icon, portal_image, portal_primary_color, portal_secondary_color |
-| ThemeDto |  | favIconUrl, logoUrl, name, operator, primaryColor, secondaryColor, title |
+| ThemeCreate |  | app_image, app_primary_color, app_secondary_color, name, portal_image, portal_primary_color, portal_secondary_color |
+| ThemeDto |  | logoUrl, name, operator, primaryColor, secondaryColor, title |
 | ThemeOperatorDto |  | identifier |
 | ThirdPartyIntegrationStatusDto | Status of a single third-party integration |  |
 | ThirdPartyIntegrationsDto | Status of third-party integrations for the calling operator | allStar |
 | TimePeriod |  | dailyPerformance, date |
 | Token |  | accessToken, accessTokenExpirationDate, refreshToken, refreshTokenExpirationDate |
+| UpdateAdvenirPublishSettings | Enrol this charge point in the French ADVENIR programme, or withdraw it. |  |
 | UpdateAutoStart | Request body for changing auto-start state | state |
 | UpdateBankAccount |  | type |
 | UpdateChangeLogComment |  | comment |
 | UpdateChargePointPublishSettings | Update payload for charge point publish settings. |  |
 | UpdateChargingRule |  | isActive, isSponsored, name, settings, type |
+| UpdateCustomFieldDefinition | A field's `type` is fixed when the definition is created, because the values already stored under it are never rewritten. |  |
 | UpdateEvseRequest |  | updateExternalPowerLimit |
 | UpdateFirmware |  | location |
 | UpdateLocalPaymentTerminalDto |  | idTag, idTagPrefix, name, payingTeamId |
@@ -1198,7 +1518,8 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | UpdateProfileMembersDto |  | action |
 | UpdateRfidChargeIntentRequest |  | scheduleOverrides |
 | UpdateScheduleEntry |  | day_of_week, from, to |
-| UpdateSubscription |  | discountAbsolute, discountPercentage, nextPurchaseAt |
+| UpdateSpendingLimit | A change to a spending limit: only the fields sent change. |  |
+| UpdateSubscription |  | discountAbsolute, discountPercentage |
 | UpdateTeamMemberFeeDto |  | monthly_price, name |
 | UpdateTeamTariff |  | active, area, countryId, currencyId, description, externalId, name, pricesWithVat, tariffType, timeZone |
 | UpdateTeamTariffPeriodGroup |  | activeFrom, activeTo, description, recurringPeriods |
@@ -1207,11 +1528,11 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | UpsertChargePointTicket | Creates or updates the reference to an external ticket on a charge point. | status, title |
 | User |  | id |
 | ValidateCodeRequestDto |  | code |
-| Vehicle |  | chargeIntent, vehicleIdTag |
 | VehicleBrand |  | name |
 | VehicleConnector |  | name, slug |
 | VehicleModel |  | brand, connectors, displayName, model |
-| Vehicle_2 |  | id |
+| Vehicle_1 |  | id |
+| Vehicle_2 |  | chargeIntent, vehicleIdTag |
 | VerificationOutcome | Whole-charge verification verdict, ordered by how much attention it demands: `flagged` > `inconclusive` > `noted` > `verified`. |  |
 | VerificationResult |  | category, details, detectedAt, id, outcome, outcomeLabel, resultKey, resultType, resultVersion, severity |
 | Version |  | createdAt, identifier |

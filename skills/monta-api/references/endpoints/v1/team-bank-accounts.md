@@ -6,6 +6,6 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 
 | Tool | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-team-bank-accounts | GET /api/v1/teams/{teamId}/bank-accounts | List a team's bank accounts |  | R | [docs](https://developer.monta.com/api/v1/list-a-teams-bank-accounts) |
-| create-team-bank-account | POST /api/v1/teams/{teamId}/bank-accounts | Add a bank account to a team |  | M | [docs](https://developer.monta.com/api/v1/add-a-bank-account-to-a-team) |
-| update-team-bank-account | PATCH /api/v1/teams/{teamId}/bank-accounts/{bankAccountId} | Update a team's bank account |  | M | [docs](https://developer.monta.com/api/v1/update-a-teams-bank-account) |
+| get-team-bank-accounts | GET /api/v1/teams/{teamId}/bank-accounts | List a team's bank accounts |  | R | [docs](https://developer.monta.com/api/v1/teams/teamId/bank-accounts/get) |
+| create-team-bank-account | POST /api/v1/teams/{teamId}/bank-accounts | Add a bank account to a team |  | M | [docs](https://developer.monta.com/api/v1/teams/teamId/bank-accounts/post) |
+| update-team-bank-account | PATCH /api/v1/teams/{teamId}/bank-accounts/{bankAccountId} | Update a team's bank account |  | M | [docs](https://developer.monta.com/api/v1/teams/teamId/bank-accounts/bankAccountId) |

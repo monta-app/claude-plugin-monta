@@ -6,13 +6,14 @@ HTTP only with the `Monta-Version: v2` header, none of these is an MCP tool, see
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| getTeamMembers | GET /api/v1/team-members | Retrieve a list of team members. | page, perPage, teamId, includeDeleted, role, state, userId, email, phone, partnerExternalTeamId, partnerExternalId | R | [docs](https://developer.monta.com/api/v2/retrieve-a-list-of-team-members) |
-| post-team-member | POST /api/v1/team-members | Create (invite) a team member |  | M | [docs](https://developer.monta.com/api/v2/create-invite-a-team-member) |
-| bulk-invite-team-members | POST /api/v1/team-members/bulk | Bulk invite team members |  | M | [docs](https://developer.monta.com/api/v2/bulk-invite-team-members) |
-| getTeamMember | GET /api/v1/team-members/{id} | Retrieve a team member. |  | R | [docs](https://developer.monta.com/api/v2/retrieve-a-team-member) |
-| patchTeamMember | PATCH /api/v1/team-members/{id} | Patch a team member. |  | M | [docs](https://developer.monta.com/api/v2/patch-a-team-member) |
-| delete-team-member | DELETE /api/v1/team-members/{id} | Delete an existing team member |  | D | [docs](https://developer.monta.com/api/v2/delete-an-existing-team-member) |
-| acceptTeamMemberJoinRequest | POST /api/v1/team-members/{id}/accept | Approve a team member who requested to join a team |  | M | [docs](https://developer.monta.com/api/v2/approve-a-team-member-who-requested-to-join-a-team) |
-| rejectTeamMemberJoinRequest | POST /api/v1/team-members/{id}/reject | Reject a team member who requested to join a team or was invited |  | M | [docs](https://developer.monta.com/api/v2/reject-a-team-member-who-requested-to-join-a-team-or-was-invited) |
-| resendTeamMemberInvite | POST /api/v1/team-members/{id}/resend-invite | Resend an invite to a team member and reset expiry date. |  | M | [docs](https://developer.monta.com/api/v2/resend-an-invite-to-a-team-member-and-reset-expiry-date) |
-| transferTeamOwnership | PATCH /api/v1/team-members/{id}/transfer-ownership | Transfer team ownership to another team member |  | D | [docs](https://developer.monta.com/api/v2/transfer-team-ownership-to-another-team-member) |
+| getTeamMembers | GET /api/v1/team-members | Retrieve a list of team members. | page, perPage, teamId, includeDeleted, role, state, userId, email, phone, partnerExternalTeamId, partnerExternalId | R | [docs](https://developer.monta.com/api/v2/team-members/get) |
+| post-team-member | POST /api/v1/team-members | Create (invite) a team member |  | M | [docs](https://developer.monta.com/api/v2/team-members/post) |
+| bulk-invite-team-members | POST /api/v1/team-members/bulk | Bulk invite team members |  | M | [docs](https://developer.monta.com/api/v2/team-members/bulk) |
+| getTeamMember | GET /api/v1/team-members/{id} | Retrieve a team member. |  | R | [docs](https://developer.monta.com/api/v2/team-members/id/get) |
+| patchTeamMember | PATCH /api/v1/team-members/{id} | Patch a team member. |  | M | [docs](https://developer.monta.com/api/v2/team-members/id/patch) |
+| delete-team-member | DELETE /api/v1/team-members/{id} | Delete an existing team member |  | D | [docs](https://developer.monta.com/api/v2/team-members/id/delete) |
+| acceptTeamMemberJoinRequest | POST /api/v1/team-members/{id}/accept | Approve a team member who requested to join a team |  | M | [docs](https://developer.monta.com/api/v2/team-members/id/accept) |
+| rejectTeamMemberJoinRequest | POST /api/v1/team-members/{id}/reject | Reject a team member who requested to join a team or was invited |  | M | [docs](https://developer.monta.com/api/v2/team-members/id/reject) |
+| resendTeamMemberInvite | POST /api/v1/team-members/{id}/resend-invite | Resend an invite to a team member and reset expiry date. |  | M | [docs](https://developer.monta.com/api/v2/team-members/id/resend-invite) |
+| transferTeamOwnership | PATCH /api/v1/team-members/{id}/transfer-ownership | Transfer team ownership to another team member |  | D | [docs](https://developer.monta.com/api/v2/team-members/id/transfer-ownership) |
+| get-team-member-spending | GET /api/v1/teams/{teamId}/member-spending | List a team's members with what each has used of their spending limits | page, perPage, teamMemberIds | R | [docs](https://developer.monta.com/api/v2/teams/teamId/member-spending) |

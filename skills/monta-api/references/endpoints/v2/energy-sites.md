@@ -6,34 +6,34 @@ HTTP only with the `Monta-Version: v2` header, none of these is an MCP tool, see
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| getSites | GET /api/v1/energy/sites | Get all sites | includeDeleted | R | [docs](https://developer.monta.com/api/v2/get-all-sites) |
-| createSite | POST /api/v1/energy/sites | Create a new site |  | M | [docs](https://developer.monta.com/api/v2/create-a-new-site) |
-| search-energy-sites | GET /api/v1/energy/sites/search | Search sites | search, page, perPage | R | [docs](https://developer.monta.com/api/v2/search-sites) |
-| getSite | GET /api/v1/energy/sites/{siteId} | Get a site by ID |  | R | [docs](https://developer.monta.com/api/v2/get-a-site-by-id) |
-| updateSite | PATCH /api/v1/energy/sites/{siteId} | Update a site |  | M | [docs](https://developer.monta.com/api/v2/update-a-site) |
-| deleteSite | DELETE /api/v1/energy/sites/{siteId} | Delete a site |  | D | [docs](https://developer.monta.com/api/v2/delete-a-site) |
-| setSiteActive | PATCH /api/v1/energy/sites/{siteId}/active | Set site active status |  | M | [docs](https://developer.monta.com/api/v2/set-site-active-status) |
-| searchAvailableEvses | GET /api/v1/energy/sites/{siteId}/evses/search | Search available EVSEs for a site | searchQuery, operatorId | R | [docs](https://developer.monta.com/api/v2/search-available-evses-for-a-site) |
-| createNode | POST /api/v1/energy/sites/{siteId}/nodes | Create a node in a site |  | M | [docs](https://developer.monta.com/api/v2/create-a-node-in-a-site) |
-| updateNode | PATCH /api/v1/energy/sites/{siteId}/nodes/{nodeId} | Update a node |  | M | [docs](https://developer.monta.com/api/v2/update-a-node) |
-| deleteNode | DELETE /api/v1/energy/sites/{siteId}/nodes/{nodeId} | Delete a node |  | D | [docs](https://developer.monta.com/api/v2/delete-a-node) |
-| attachEvse | POST /api/v1/energy/sites/{siteId}/nodes/{nodeId}/evses | Attach an EVSE to a node |  | M | [docs](https://developer.monta.com/api/v2/attach-an-evse-to-a-node) |
-| updateEvse | PATCH /api/v1/energy/sites/{siteId}/nodes/{nodeId}/evses/{chargingStationIdentity}/{connectorId} | Update an EVSE |  | M | [docs](https://developer.monta.com/api/v2/update-an-evse) |
-| removeEvse | DELETE /api/v1/energy/sites/{siteId}/nodes/{nodeId}/evses/{chargingStationIdentity}/{connectorId} | Remove an EVSE from a node |  | D | [docs](https://developer.monta.com/api/v2/remove-an-evse-from-a-node) |
-| moveEvse | POST /api/v1/energy/sites/{siteId}/nodes/{nodeId}/evses/{chargingStationIdentity}/{connectorId}/move | Move an EVSE to another node |  | M | [docs](https://developer.monta.com/api/v2/move-an-evse-to-another-node) |
-| setNodeExternalPowerLimit | PUT /api/v1/energy/sites/{siteId}/nodes/{nodeId}/external-power-limit | Set a temporary power limit on a node |  | M | [docs](https://developer.monta.com/api/v2/set-a-temporary-power-limit-on-a-node) |
-| clearNodeExternalPowerLimit | DELETE /api/v1/energy/sites/{siteId}/nodes/{nodeId}/external-power-limit | Clear the temporary power limit on a node |  | D | [docs](https://developer.monta.com/api/v2/clear-the-temporary-power-limit-on-a-node) |
-| integrateDataTransferMeter | POST /api/v1/energy/sites/{siteId}/nodes/{nodeId}/meters/data-transfer | Integrate a data transfer meter |  | M | [docs](https://developer.monta.com/api/v2/integrate-a-data-transfer-meter) |
-| deleteDataTransferMeter | DELETE /api/v1/energy/sites/{siteId}/nodes/{nodeId}/meters/data-transfer | Delete a data transfer meter integration |  | D | [docs](https://developer.monta.com/api/v2/delete-a-data-transfer-meter-integration) |
-| integrateMontaMqttMeter | POST /api/v1/energy/sites/{siteId}/nodes/{nodeId}/meters/monta-mqtt | Integrate a Monta MQTT meter |  | M | [docs](https://developer.monta.com/api/v2/integrate-a-monta-mqtt-meter) |
-| deleteMontaMqttMeter | DELETE /api/v1/energy/sites/{siteId}/nodes/{nodeId}/meters/monta-mqtt | Delete a Monta MQTT meter integration |  | D | [docs](https://developer.monta.com/api/v2/delete-a-monta-mqtt-meter-integration) |
-| moveMeter | POST /api/v1/energy/sites/{siteId}/nodes/{nodeId}/meters/move | Move a node's meter to another node |  | M | [docs](https://developer.monta.com/api/v2/move-a-nodes-meter-to-another-node) |
-| integratePerificMeter | POST /api/v1/energy/sites/{siteId}/nodes/{nodeId}/meters/perific | Integrate a Perific meter |  | M | [docs](https://developer.monta.com/api/v2/integrate-a-perific-meter) |
-| deletePerificMeter | DELETE /api/v1/energy/sites/{siteId}/nodes/{nodeId}/meters/perific | Delete a Perific meter integration |  | D | [docs](https://developer.monta.com/api/v2/delete-a-perific-meter-integration) |
-| integrateShellyMeter | POST /api/v1/energy/sites/{siteId}/nodes/{nodeId}/meters/shelly | Integrate a Shelly meter |  | M | [docs](https://developer.monta.com/api/v2/integrate-a-shelly-meter) |
-| deleteShellyMeter | DELETE /api/v1/energy/sites/{siteId}/nodes/{nodeId}/meters/shelly | Delete a Shelly meter integration |  | D | [docs](https://developer.monta.com/api/v2/delete-a-shelly-meter-integration) |
-| integrateVioconMeter | POST /api/v1/energy/sites/{siteId}/nodes/{nodeId}/meters/viocon | Integrate a Viocon meter |  | M | [docs](https://developer.monta.com/api/v2/integrate-a-viocon-meter) |
-| deleteVioconMeter | DELETE /api/v1/energy/sites/{siteId}/nodes/{nodeId}/meters/viocon | Delete a Viocon meter integration |  | D | [docs](https://developer.monta.com/api/v2/delete-a-viocon-meter-integration) |
-| updatePowerLimitSchedule | PUT /api/v1/energy/sites/{siteId}/nodes/{nodeId}/power-limit-schedule | Set a node's weekly power-limit schedule |  | M | [docs](https://developer.monta.com/api/v2/set-a-nodes-weekly-power-limit-schedule) |
-| pushPrices | PUT /api/v1/energy/sites/{siteId}/prices | Push prices for a site |  | M | [docs](https://developer.monta.com/api/v2/push-prices-for-a-site) |
-| rebalanceSite | POST /api/v1/energy/sites/{siteId}/rebalance | Trigger rebalance for a site |  | M | [docs](https://developer.monta.com/api/v2/trigger-rebalance-for-a-site) |
+| getSites | GET /api/v1/energy/sites | Get all sites | includeDeleted | R | [docs](https://developer.monta.com/api/v2/energy/sites/get) |
+| createSite | POST /api/v1/energy/sites | Create a new site |  | M | [docs](https://developer.monta.com/api/v2/energy/sites/post) |
+| search-energy-sites | GET /api/v1/energy/sites/search | Search sites | search, page, perPage | R | [docs](https://developer.monta.com/api/v2/energy/sites/search) |
+| getSite | GET /api/v1/energy/sites/{siteId} | Get a site by ID |  | R | [docs](https://developer.monta.com/api/v2/energy/sites/siteId/get) |
+| updateSite | PATCH /api/v1/energy/sites/{siteId} | Update a site |  | M | [docs](https://developer.monta.com/api/v2/energy/sites/siteId/patch) |
+| deleteSite | DELETE /api/v1/energy/sites/{siteId} | Delete a site |  | D | [docs](https://developer.monta.com/api/v2/energy/sites/siteId/delete) |
+| setSiteActive | PATCH /api/v1/energy/sites/{siteId}/active | Set site active status |  | M | [docs](https://developer.monta.com/api/v2/energy/sites/siteId/active) |
+| searchAvailableEvses | GET /api/v1/energy/sites/{siteId}/evses/search | Search available EVSEs for a site | searchQuery, operatorId | R | [docs](https://developer.monta.com/api/v2/energy/sites/siteId/evses/search) |
+| createNode | POST /api/v1/energy/sites/{siteId}/nodes | Create a node in a site |  | M | [docs](https://developer.monta.com/api/v2/energy/sites/siteId/nodes) |
+| updateNode | PATCH /api/v1/energy/sites/{siteId}/nodes/{nodeId} | Update a node |  | M | [docs](https://developer.monta.com/api/v2/energy/sites/siteId/nodes/nodeId/patch) |
+| deleteNode | DELETE /api/v1/energy/sites/{siteId}/nodes/{nodeId} | Delete a node |  | D | [docs](https://developer.monta.com/api/v2/energy/sites/siteId/nodes/nodeId/delete) |
+| attachEvse | POST /api/v1/energy/sites/{siteId}/nodes/{nodeId}/evses | Attach an EVSE to a node |  | M | [docs](https://developer.monta.com/api/v2/energy/sites/siteId/nodes/nodeId/evses) |
+| updateEvse | PATCH /api/v1/energy/sites/{siteId}/nodes/{nodeId}/evses/{chargingStationIdentity}/{connectorId} | Update an EVSE |  | M | [docs](https://developer.monta.com/api/v2/energy/sites/siteId/nodes/nodeId/evses/chargingStationIdentity/connectorId/patch) |
+| removeEvse | DELETE /api/v1/energy/sites/{siteId}/nodes/{nodeId}/evses/{chargingStationIdentity}/{connectorId} | Remove an EVSE from a node |  | D | [docs](https://developer.monta.com/api/v2/energy/sites/siteId/nodes/nodeId/evses/chargingStationIdentity/connectorId/delete) |
+| moveEvse | POST /api/v1/energy/sites/{siteId}/nodes/{nodeId}/evses/{chargingStationIdentity}/{connectorId}/move | Move an EVSE to another node |  | M | [docs](https://developer.monta.com/api/v2/energy/sites/siteId/nodes/nodeId/evses/chargingStationIdentity/connectorId/move) |
+| setNodeExternalPowerLimit | PUT /api/v1/energy/sites/{siteId}/nodes/{nodeId}/external-power-limit | Set a temporary power limit on a node |  | M | [docs](https://developer.monta.com/api/v2/energy/sites/siteId/nodes/nodeId/external-power-limit/put) |
+| clearNodeExternalPowerLimit | DELETE /api/v1/energy/sites/{siteId}/nodes/{nodeId}/external-power-limit | Clear the temporary power limit on a node |  | D | [docs](https://developer.monta.com/api/v2/energy/sites/siteId/nodes/nodeId/external-power-limit/delete) |
+| integrateDataTransferMeter | POST /api/v1/energy/sites/{siteId}/nodes/{nodeId}/meters/data-transfer | Integrate a data transfer meter |  | M | [docs](https://developer.monta.com/api/v2/energy/sites/siteId/nodes/nodeId/meters/data-transfer/post) |
+| deleteDataTransferMeter | DELETE /api/v1/energy/sites/{siteId}/nodes/{nodeId}/meters/data-transfer | Delete a data transfer meter integration |  | D | [docs](https://developer.monta.com/api/v2/energy/sites/siteId/nodes/nodeId/meters/data-transfer/delete) |
+| integrateMontaMqttMeter | POST /api/v1/energy/sites/{siteId}/nodes/{nodeId}/meters/monta-mqtt | Integrate a Monta MQTT meter |  | M | [docs](https://developer.monta.com/api/v2/energy/sites/siteId/nodes/nodeId/meters/monta-mqtt/post) |
+| deleteMontaMqttMeter | DELETE /api/v1/energy/sites/{siteId}/nodes/{nodeId}/meters/monta-mqtt | Delete a Monta MQTT meter integration |  | D | [docs](https://developer.monta.com/api/v2/energy/sites/siteId/nodes/nodeId/meters/monta-mqtt/delete) |
+| moveMeter | POST /api/v1/energy/sites/{siteId}/nodes/{nodeId}/meters/move | Move a node's meter to another node |  | M | [docs](https://developer.monta.com/api/v2/energy/sites/siteId/nodes/nodeId/meters/move) |
+| integratePerificMeter | POST /api/v1/energy/sites/{siteId}/nodes/{nodeId}/meters/perific | Integrate a Perific meter |  | M | [docs](https://developer.monta.com/api/v2/energy/sites/siteId/nodes/nodeId/meters/perific/post) |
+| deletePerificMeter | DELETE /api/v1/energy/sites/{siteId}/nodes/{nodeId}/meters/perific | Delete a Perific meter integration |  | D | [docs](https://developer.monta.com/api/v2/energy/sites/siteId/nodes/nodeId/meters/perific/delete) |
+| integrateShellyMeter | POST /api/v1/energy/sites/{siteId}/nodes/{nodeId}/meters/shelly | Integrate a Shelly meter |  | M | [docs](https://developer.monta.com/api/v2/energy/sites/siteId/nodes/nodeId/meters/shelly/post) |
+| deleteShellyMeter | DELETE /api/v1/energy/sites/{siteId}/nodes/{nodeId}/meters/shelly | Delete a Shelly meter integration |  | D | [docs](https://developer.monta.com/api/v2/energy/sites/siteId/nodes/nodeId/meters/shelly/delete) |
+| integrateVioconMeter | POST /api/v1/energy/sites/{siteId}/nodes/{nodeId}/meters/viocon | Integrate a Viocon meter |  | M | [docs](https://developer.monta.com/api/v2/energy/sites/siteId/nodes/nodeId/meters/viocon/post) |
+| deleteVioconMeter | DELETE /api/v1/energy/sites/{siteId}/nodes/{nodeId}/meters/viocon | Delete a Viocon meter integration |  | D | [docs](https://developer.monta.com/api/v2/energy/sites/siteId/nodes/nodeId/meters/viocon/delete) |
+| updatePowerLimitSchedule | PUT /api/v1/energy/sites/{siteId}/nodes/{nodeId}/power-limit-schedule | Set a node's weekly power-limit schedule |  | M | [docs](https://developer.monta.com/api/v2/energy/sites/siteId/nodes/nodeId/power-limit-schedule) |
+| pushPrices | PUT /api/v1/energy/sites/{siteId}/prices | Push prices for a site |  | M | [docs](https://developer.monta.com/api/v2/energy/sites/siteId/prices) |
+| rebalanceSite | POST /api/v1/energy/sites/{siteId}/rebalance | Trigger rebalance for a site |  | M | [docs](https://developer.monta.com/api/v2/energy/sites/siteId/rebalance) |
