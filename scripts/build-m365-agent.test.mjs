@@ -126,6 +126,13 @@ test("the package zips every file flat, with the admin's registration ID in plac
   assert.deepEqual(entries["color.png"], readFileSync(join(rootDir, APP_PACKAGE_DIR, "color.png")));
 });
 
+test("the release package keeps the placeholder, so an admin can put their registration ID in it", () => {
+  const entries = unzip(zip(appPackageFiles(rootDir, OAUTH_REGISTRATION_PLACEHOLDER)));
+  for (const [name, data] of Object.entries(entries)) {
+    assert.deepEqual(data, readFileSync(join(rootDir, APP_PACKAGE_DIR, name)), name);
+  }
+});
+
 test("the package refuses a registration ID that is missing or could break the JSON", () => {
   assert.throws(() => appPackageFiles(rootDir, undefined), /OAuth client registration ID/);
   assert.throws(() => appPackageFiles(rootDir, 'a"b'), /OAuth client registration ID/);

@@ -19,7 +19,7 @@ Then list the areas with one or two example prompts each:
 - **Webhooks**: current config, event types, delivery entries and failures, signature debugging. Example: "Did any webhook deliveries fail today?"
 - **Operations that change things**: start, stop, or restart a charge; reboot, unlock, activate, or put a charger in maintenance; create sites and charge points; apply price groups; freeze teams; wallet adjustments. Claude always asks before any of these and restates the exact target.
 
-- **Monta AI**: ask Monta AI why a charger is failing; it reads the charger's charges, logs and status and returns findings with recommendations. Needs the `ai-diagnostics` scope granted by name and the operator enabled by Monta. Example: "Why does charge point 4821 keep failing?"
+- **Monta AI**: ask Monta AI why a charger is failing; it reads the charger's charges, logs and status and returns findings with recommendations. Needs the `ai-diagnostics` scope granted by name on a credential for the whole operator. Example: "Why does charge point 4821 keep failing?"
 
 Then list the commands: `/monta:setup`, `/monta:help`, `/monta:sites`, `/monta:charge-points`, `/monta:charge-point`, `/monta:charges`, `/monta:charger-report`, `/monta:diagnose`, `/monta:teams`, `/monta:wallet`, `/monta:webhooks`.
 

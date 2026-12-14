@@ -1,0 +1,54 @@
+name: Release the Microsoft 365 Copilot agent
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .claude-plugin/plugin.json
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: release-m365-agent
+
+jobs:
+  release:
+    name: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: '22'
+      - run: npm ci
+      - name: Find the monta plugin's version and whether it has a release
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(node -p 'require("./.claude-plugin/plugin.json").version')
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if gh release view "v$version" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "released=true" >> "$GITHUB_OUTPUT"
+            echo "v$version is already released, nothing to publish." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "released=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Zip the committed app package with the registration ID placeholder left for the admin to fill in
+        if: steps.version.outputs.released == 'false'
+        run: node scripts/package-m365-agent.mjs MONTA_OAUTH_REGISTRATION_ID dist/monta-m365-copilot.zip
+      - name: Publish the release with the app package attached
+        if: steps.version.outputs.released == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          awk -v heading="## $VERSION" '$0 == heading { found = 1; next } found && /^## / { exit } found' CHANGELOG.md > dist/notes.md
+          gh release create "v$VERSION" dist/monta-m365-copilot.zip \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "monta $VERSION" --notes-file dist/notes.md

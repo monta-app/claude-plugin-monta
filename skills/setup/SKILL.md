@@ -27,7 +27,7 @@ The plugin ships a remote MCP server at `https://partner-api-mcp.monta.app/mcp`.
    - Go to **Account settings → Integrations → API** (newer accounts: **Applications → Create app → Custom**), create an API credential, choose its scopes, and copy the Client ID and Client Secret. The secret is shown once.
    - Help article: [Access and set up API keys in Monta Hub](https://monta.com/help/en_US/monta-hub-account-settings/access-and-set-up-api-keys-in-monta-hub). Monta API access requires a commercial agreement with Monta; see [Getting started](https://developer.monta.com/docs/getting-started).
    - For read-only work, recommend a credential with `all:read`. Only grant `write` or `delete` scopes when the user actually needs to change things.
-   - To ask Monta AI (`ask_monta_ai`, `/monta:diagnose`), the credential also needs the `ai-diagnostics` scope, granted by name: `all` and `all:read` do not include it. The credential must not be restricted to teams, and AI diagnostics must be enabled for the operator, which Monta does on request (ask your Monta contact).
+   - To ask Monta AI (`ask_monta_ai`, `/monta:diagnose`), the credential also needs the `ai-diagnostics` scope, granted by name: `all` and `all:read` do not include it. The credential must not be restricted to teams. Monta AI is available to every operator; there is nothing to request from Monta.
 2. Connect. Pick the path that matches the client:
    - **Claude Code:** run `/mcp`, select `monta-api`, and choose **Authenticate**. A browser page from `partner-api-mcp.monta.app` asks for the Monta Client ID and Client Secret. Credentials are sent to the MCP server only; it forwards them to the Monta API and does not store them.
    - **Claude Code, headless or shared config:** instead of the browser flow, set `MONTA_CLIENT_ID` and `MONTA_CLIENT_SECRET` in the environment and add the server with a header. Tell the user to run this in their own terminal (not through Claude):
@@ -49,10 +49,9 @@ The plugin ships a remote MCP server at `https://partner-api-mcp.monta.app/mcp`.
 
 - Each credential has scopes such as `charge-points:read` or `all:delete`. The MCP server hides tools the credential cannot call, so a "missing tool" is usually a missing scope, not a bug. Read `scopes` from `get-current-consumer`.
 - A credential can be restricted to specific teams (`teamIds` on `get-current-consumer`). Resources outside those teams return 403 or 404.
-- Monta AI (`ask_monta_ai`, `get_monta_ai_answer`) needs three things, and a 403 from it means one is missing:
+- Monta AI (`ask_monta_ai`, `get_monta_ai_answer`) is available to every operator and needs two things, and a 403 from it means one is missing:
   - the `ai-diagnostics` scope, granted by name on the credential. `all` does not include it, so a credential with only `all` or `all:read` does not see the tool.
   - a credential for the whole operator: team-restricted credentials get 403.
-  - AI diagnostics enabled for the operator. Monta enables it on request; until then every question returns 403 even with the scope. Ask your Monta contact.
 - Fix in Monta Hub by editing the credential's scopes or team restriction, then re-authenticate.
 
 ## Branch: Connected
@@ -66,7 +65,7 @@ The plugin ships a remote MCP server at `https://partner-api-mcp.monta.app/mcp`.
 ## Rate limits and other common failures
 
 - **429**: the credential's quota (default 1000 requests per 600 seconds) is used up. Wait for `RateLimit-ResetsIn` seconds, then retry with smaller page sizes and date filters.
-- **429 `AI_DIAGNOSTICS_RATE_LIMITED`**: Monta AI takes 10 questions per 10 minutes per credential. Wait the time the error gives; checking an answer with `get_monta_ai_answer` does not count.
+- **429 `AI_DIAGNOSTICS_RATE_LIMITED`**: Monta AI takes 60 questions per hour per credential. Wait the time the error gives; checking an answer with `get_monta_ai_answer` does not count.
 - **404 on a known ID**: the resource belongs to another operator or a team outside the credential's restriction, or was deleted. Confirm with the list endpoint before retrying.
 - **Tool count looks small**: the credential has read-only scopes. That is fine for reporting; say so rather than treating it as an error.
 
