@@ -20,15 +20,14 @@ jobs:
       pull-requests: write
       actions: write
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: '22'
       - run: npm ci
       - name: Generate the references from the Monta API and Monta Public API specs
-        # The production docs sites publish the endpoint indexes only after the portal cutover, so read them from staging until then
         env:
           PARTNER_DOCS_INDEX_ORIGIN: https://developer.staging.monta.com
           PUBLIC_DOCS_INDEX_ORIGIN: https://docs.public-api.staging.monta.com
@@ -51,7 +50,6 @@ jobs:
           fi
       - name: Check a sample of docs links
         if: steps.changes.outputs.changed == 'true'
-        # developer.monta.com and docs.public-api.monta.com serve the old docs until the portal cutover, so check the same paths on the staging hosts
         run: |
           for refs in skills/monta-api/references plugins/monta-public-api/skills/monta-public-api/references; do
             grep -rohE 'https://(developer|docs\.public-api)\.monta\.com/[^)[:space:]]*[^).[:space:]]' "$refs" | sort -u | shuf -n 5
@@ -68,6 +66,11 @@ jobs:
         run: |
           if [ "$PARTNER_CHANGED" = true ]; then node scripts/bump-plugin.mjs . "Monta API"; fi
           if [ "$PUBLIC_CHANGED" = true ]; then node scripts/bump-plugin.mjs plugins/monta-public-api "Monta Public API"; fi
+      - name: Rebuild the Gemini CLI extension and the Microsoft 365 Copilot agent, which carry the monta plugin's version
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          node scripts/build-gemini-extension.mjs
+          node scripts/build-m365-agent.mjs
       - name: Open or update the references PR
         id: cpr
         if: steps.changes.outputs.changed == 'true'
@@ -82,6 +85,8 @@ jobs:
             plugins/monta-public-api/skills/monta-public-api/references
             plugins/monta-public-api/.claude-plugin/plugin.json
             plugins/monta-public-api/CHANGELOG.md
+            plugins/monta-gemini
+            plugins/monta-m365-copilot
           commit-message: Regenerate the Monta API and Monta Public API references from the OpenAPI specs
           title: Regenerate the Monta API and Monta Public API references from the OpenAPI specs
           body: |
@@ -92,7 +97,6 @@ jobs:
             Make any fix in a separate pull request to main: the next scheduled run rebuilds this branch from main and drops commits pushed to it.
       - name: Run the required checks on the references PR
         if: steps.cpr.outputs.pull-request-operation == 'created' || steps.cpr.outputs.pull-request-operation == 'updated'
-        # A pull request opened with the job's own token starts no pull_request workflows, so dispatch the checks the main branch requires
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run validate.yml --repo "$GITHUB_REPOSITORY" --ref bot/regenerate-references

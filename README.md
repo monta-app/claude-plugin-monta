@@ -86,13 +86,12 @@ Everything else the Monta API offers (members, price groups, tariffs, tokens, ve
 
 ## Monta AI
 
-`/monta:diagnose` and the `monta-charger-troubleshooting` skill ask Monta AI about a charge point through the MCP server's `ask_monta_ai` tool (and `get_monta_ai_answer` when the answer takes longer than about 2 minutes). Three things must be in place:
+`/monta:diagnose` and the `monta-charger-troubleshooting` skill ask Monta AI about a charge point through the MCP server's `ask_monta_ai` tool (and `get_monta_ai_answer` when the answer takes longer than about 2 minutes). Monta AI is available to every operator; the credential needs two things:
 
 - The credential has the `ai-diagnostics` scope, **granted by name**. `all` and `all:read` do not include it, so a credential with only those does not see the tool.
 - The credential is for the whole operator, not restricted to teams.
-- AI diagnostics is enabled for your operator. Monta enables it on request: ask your Monta contact. Until then every question returns 403.
 
-Each credential may ask 10 questions per 10 minutes; checking for an answer does not count. The skill asks once per charge point, never once per charge.
+Each credential may ask 60 questions per hour; checking for an answer does not count. The skill asks once per charge point, never once per charge.
 
 ## Use it outside Claude
 
@@ -133,7 +132,7 @@ Set `MONTA_CLIENT_ID` and `MONTA_CLIENT_SECRET` in the environment VS Code start
 
 ### Microsoft 365 Copilot
 
-`plugins/monta-m365-copilot` is a Microsoft 365 Copilot [declarative agent](https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/overview-declarative-agent) an IT admin deploys to their organisation, so staff ask about their charge points from Copilot in Teams or Outlook. Its action is the Monta MCP server, limited to the read tools the skill uses, and its instructions are the skill, adapted for Copilot. The admin registers Monta's sign-in in the Teams developer portal, packages it with `node scripts/package-m365-agent.mjs <registration ID>` and uploads it: see [the setup guide](docs/microsoft-365-copilot.md). Everyone who signs in with the same Monta credential acts with that credential's rights.
+`plugins/monta-m365-copilot` is a Microsoft 365 Copilot [declarative agent](https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/overview-declarative-agent) an IT admin deploys to their organisation, so staff ask about their charge points from Copilot in Teams or Outlook. Its action is the Monta MCP server, limited to the read tools the skill uses, and its instructions are the skill, adapted for Copilot. The admin downloads the app package, [`monta-m365-copilot.zip`](https://github.com/monta-app/claude-plugin-monta/releases/latest/download/monta-m365-copilot.zip) from the latest release, registers Monta's sign-in in the Teams developer portal, puts that registration's ID in the package and uploads it: see [the setup guide](docs/microsoft-365-copilot.md). With Node.js, `node scripts/package-m365-agent.mjs <registration ID>` builds the same package from a clone. Everyone who signs in with the same Monta credential acts with that credential's rights.
 
 Do not edit `plugins/monta-m365-copilot/appPackage` by hand: run `node scripts/build-m365-agent.mjs` after changing the skill. CI fails when the agent is out of step with it or its manifests fail Microsoft's schemas.
 
