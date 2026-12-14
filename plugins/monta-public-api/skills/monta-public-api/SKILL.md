@@ -7,7 +7,7 @@ description: Build against the Monta Public API (public-api.monta.com) over HTTP
 
 The Monta Public API is for a Monta user's own application: it reads the charging stations the user owns or administers, follows their charges, starts and stops charges, and reads the wallet of the user's personal account. It is HTTP only. There is no MCP server and there are no MCP tools for it, so you work with it by writing code that calls the API and, when the user asks, running that code. Full docs: [docs.public-api.monta.com](https://docs.public-api.monta.com).
 
-Operators, fleets and apps with many users need the Partner API instead, which the `monta` plugin in the same marketplace covers.
+Operators, fleets and apps with many users need the Monta API instead, which the `monta` plugin in the same marketplace covers.
 
 ## References
 
