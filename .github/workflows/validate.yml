@@ -40,7 +40,10 @@ jobs:
             echo "plugins/monta-m365-copilot is out of date: run node scripts/build-m365-agent.mjs and commit the result"; exit 1
           fi
       - name: Install Claude Code CLI
-        run: npm install -g @anthropic-ai/claude-code
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund --prefix .github/claude-code
+          echo "$GITHUB_WORKSPACE/.github/claude-code/node_modules/.bin" >> "$GITHUB_PATH"
       - name: Validate plugin manifest, skills, and commands (strict)
         run: |
           mv .claude-plugin/marketplace.json /tmp/marketplace.json
