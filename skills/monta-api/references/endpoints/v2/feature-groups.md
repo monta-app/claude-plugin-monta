@@ -6,7 +6,12 @@ HTTP only with the `Monta-Version: v2` header, none of these is an MCP tool, see
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-feature-groups | GET /api/v1/feature-groups | Retrieve a list of feature groups | page, perPage | R | [docs](https://developer.monta.com/api/v2/retrieve-a-list-of-feature-groups) |
-| apply-feature-group-relation | POST /api/v1/feature-groups/{featureGroupId}/apply | Applies a feature group to a relation type |  | M | [docs](https://developer.monta.com/api/v2/applies-a-feature-group-to-a-relation-type) |
-| get-feature-group-configurations | GET /api/v1/feature-groups/{featureGroupId}/configurations | Retrieve a list of feature group configurations | page, perPage | R | [docs](https://developer.monta.com/api/v2/retrieve-a-list-of-feature-group-configurations) |
-| remove-feature-group-relation | POST /api/v1/feature-groups/{featureGroupId}/remove | Removes a feature group from a relation type |  | M | [docs](https://developer.monta.com/api/v2/removes-a-feature-group-from-a-relation-type) |
+| get-feature-catalogue | GET /api/v1/feature-catalogue | Retrieve the capabilities a feature group can set | page, perPage | R | [docs](https://developer.monta.com/api/v2/feature-catalogue) |
+| get-feature-groups | GET /api/v1/feature-groups | Retrieve a list of feature groups | page, perPage | R | [docs](https://developer.monta.com/api/v2/feature-groups/get) |
+| create-feature-group | POST /api/v1/feature-groups | Create a feature group |  | M | [docs](https://developer.monta.com/api/v2/feature-groups/post) |
+| get-feature-group | GET /api/v1/feature-groups/{featureGroupId} | Retrieve a feature group |  | R | [docs](https://developer.monta.com/api/v2/feature-groups/featureGroupId/get) |
+| update-feature-group | PATCH /api/v1/feature-groups/{featureGroupId} | Update a feature group or make it the default |  | M | [docs](https://developer.monta.com/api/v2/feature-groups/featureGroupId/patch) |
+| delete-feature-group | DELETE /api/v1/feature-groups/{featureGroupId} | Delete a feature group |  | D | [docs](https://developer.monta.com/api/v2/feature-groups/featureGroupId/delete) |
+| apply-feature-group-relation | POST /api/v1/feature-groups/{featureGroupId}/apply | Applies a feature group to a relation type |  | M | [docs](https://developer.monta.com/api/v2/feature-groups/featureGroupId/apply) |
+| get-feature-group-configurations | GET /api/v1/feature-groups/{featureGroupId}/configurations | Retrieve a list of feature group configurations | page, perPage | R | [docs](https://developer.monta.com/api/v2/feature-groups/featureGroupId/configurations) |
+| remove-feature-group-relation | POST /api/v1/feature-groups/{featureGroupId}/remove | Removes a feature group from a relation type |  | M | [docs](https://developer.monta.com/api/v2/feature-groups/featureGroupId/remove) |

@@ -6,18 +6,27 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 
 | Tool | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-sites | GET /api/v1/sites | Retrieve your (charge) sites | page, perPage, teamId, name, countryId, city, partnerExternalId, sortByLocation, operatorId, includePublic, includeDeleted | R | [docs](https://developer.monta.com/api/v1/retrieve-your-charge-sites) |
-| post-site | POST /api/v1/sites | Create a (charge) site |  | M | [docs](https://developer.monta.com/api/v1/create-a-charge-site) |
-| get-site | GET /api/v1/sites/{siteId} | Retrieve a single (charge) site |  | R | [docs](https://developer.monta.com/api/v1/retrieve-a-single-charge-site) |
-| patch-site | PATCH /api/v1/sites/{siteId} | Patch an existing (charge) site |  | M | [docs](https://developer.monta.com/api/v1/patch-an-existing-charge-site) |
-| delete-site | DELETE /api/v1/sites/{siteId} | Delete an existing (charge) site |  | D | [docs](https://developer.monta.com/api/v1/delete-an-existing-charge-site) |
-| get-site-amenities | GET /api/v1/sites/{siteId}/amenities | Retrieve the amenities of a (charge) site |  | R | [docs](https://developer.monta.com/api/v1/retrieve-the-amenities-of-a-charge-site) |
-| update-site-amenities | PUT /api/v1/sites/{siteId}/amenities | Replace the amenities of a (charge) site |  | M | [docs](https://developer.monta.com/api/v1/replace-the-amenities-of-a-charge-site) |
-| get-site-developer-details | GET /api/v1/sites/{siteId}/developer-details | Retrieve the developer details of a (charge) site |  | R | [docs](https://developer.monta.com/api/v1/retrieve-the-developer-details-of-a-charge-site) |
-| update-site-developer-details | PUT /api/v1/sites/{siteId}/developer-details | Update the developer details of a (charge) site |  | M | [docs](https://developer.monta.com/api/v1/update-the-developer-details-of-a-charge-site) |
-| get-site-energy-mix | GET /api/v1/sites/{siteId}/energy-mix | Retrieve the energy mix of a (charge) site |  | R | [docs](https://developer.monta.com/api/v1/retrieve-the-energy-mix-of-a-charge-site) |
-| update-site-energy-mix | PUT /api/v1/sites/{siteId}/energy-mix | Update the energy mix of a (charge) site |  | M | [docs](https://developer.monta.com/api/v1/update-the-energy-mix-of-a-charge-site) |
-| get-site-images | GET /api/v1/sites/{siteId}/images | Retrieve the images of a (charge) site |  | R | [docs](https://developer.monta.com/api/v1/retrieve-the-images-of-a-charge-site) |
-| upload-site-image | POST /api/v1/sites/{siteId}/images | Upload an image to a (charge) site |  | M | [docs](https://developer.monta.com/api/v1/upload-an-image-to-a-charge-site) |
-| delete-site-image | DELETE /api/v1/sites/{siteId}/images | Delete an image from a (charge) site | url | D | [docs](https://developer.monta.com/api/v1/delete-an-image-from-a-charge-site) |
-| update-site-opening-hours | PUT /api/v1/sites/{siteId}/opening-hours | Update the opening hours of a (charge) site |  | M | [docs](https://developer.monta.com/api/v1/update-the-opening-hours-of-a-charge-site) |
+| get-sites | GET /api/v1/sites | Retrieve your (charge) sites | page, perPage, teamId, name, countryId, city, partnerExternalId, sortByLocation, operatorId, includePublic, includeDeleted | R | [docs](https://developer.monta.com/api/v1/sites/get) |
+| post-site | POST /api/v1/sites | Create a (charge) site |  | M | [docs](https://developer.monta.com/api/v1/sites/post) |
+| get-site | GET /api/v1/sites/{siteId} | Retrieve a single (charge) site |  | R | [docs](https://developer.monta.com/api/v1/sites/siteId/get) |
+| patch-site | PATCH /api/v1/sites/{siteId} | Patch an existing (charge) site |  | M | [docs](https://developer.monta.com/api/v1/sites/siteId/patch) |
+| delete-site | DELETE /api/v1/sites/{siteId} | Delete an existing (charge) site |  | D | [docs](https://developer.monta.com/api/v1/sites/siteId/delete) |
+| get-site-amenities | GET /api/v1/sites/{siteId}/amenities | Retrieve the amenities of a (charge) site |  | R | [docs](https://developer.monta.com/api/v1/sites/siteId/amenities/get) |
+| update-site-amenities | PUT /api/v1/sites/{siteId}/amenities | Replace the amenities of a (charge) site |  | M | [docs](https://developer.monta.com/api/v1/sites/siteId/amenities/put) |
+| get-site-busy-soc-limit | GET /api/v1/sites/{siteId}/busy-soc-limit | Retrieve the busy SoC limit rules of a (charge) site |  | R | [docs](https://developer.monta.com/api/v1/sites/siteId/busy-soc-limit/get) |
+| update-site-busy-soc-limit | PUT /api/v1/sites/{siteId}/busy-soc-limit | Replace the busy SoC limit rules of a (charge) site |  | M | [docs](https://developer.monta.com/api/v1/sites/siteId/busy-soc-limit/put) |
+| get-site-developer-details | GET /api/v1/sites/{siteId}/developer-details | Retrieve the developer details of a (charge) site |  | R | [docs](https://developer.monta.com/api/v1/sites/siteId/developer-details/get) |
+| update-site-developer-details | PUT /api/v1/sites/{siteId}/developer-details | Update the developer details of a (charge) site |  | M | [docs](https://developer.monta.com/api/v1/sites/siteId/developer-details/put) |
+| get-site-energy-mix | GET /api/v1/sites/{siteId}/energy-mix | Retrieve the energy mix of a (charge) site |  | R | [docs](https://developer.monta.com/api/v1/sites/siteId/energy-mix/get) |
+| update-site-energy-mix | PUT /api/v1/sites/{siteId}/energy-mix | Update the energy mix of a (charge) site |  | M | [docs](https://developer.monta.com/api/v1/sites/siteId/energy-mix/put) |
+| get-site-images | GET /api/v1/sites/{siteId}/images | Retrieve the images of a (charge) site |  | R | [docs](https://developer.monta.com/api/v1/sites/siteId/images/get) |
+| upload-site-image | POST /api/v1/sites/{siteId}/images | Upload an image to a (charge) site |  | M | [docs](https://developer.monta.com/api/v1/sites/siteId/images/post) |
+| delete-site-image | DELETE /api/v1/sites/{siteId}/images | Delete an image from a (charge) site | url | D | [docs](https://developer.monta.com/api/v1/sites/siteId/images/delete) |
+| get-site-layout | GET /api/v1/sites/{siteId}/layout | Retrieve the location layout of a (charge) site |  | R | [docs](https://developer.monta.com/api/v1/sites/siteId/layout/get) |
+| update-site-layout | PUT /api/v1/sites/{siteId}/layout | Replace the location layout of a (charge) site |  | M | [docs](https://developer.monta.com/api/v1/sites/siteId/layout/put) |
+| get-site-occupancies | GET /api/v1/sites/{siteId}/occupancies | List the occupancy measurements of a (charge) site | from, to | R | [docs](https://developer.monta.com/api/v1/sites/siteId/occupancies/get) |
+| create-site-occupancy | POST /api/v1/sites/{siteId}/occupancies | Measure the occupancy of a (charge) site now |  | M | [docs](https://developer.monta.com/api/v1/sites/siteId/occupancies/post) |
+| update-site-opening-hours | PUT /api/v1/sites/{siteId}/opening-hours | Update the opening hours of a (charge) site |  | M | [docs](https://developer.monta.com/api/v1/sites/siteId/opening-hours) |
+| get-public-site | GET /api/v1/sites/{siteId}/public | Retrieve the public view of any (charge) site on the network |  | R | [docs](https://developer.monta.com/api/v1/sites/siteId/public) |
+| get-site-taxes | GET /api/v1/sites/{siteId}/taxes | Retrieve the tax lines of a (charge) site |  | R | [docs](https://developer.monta.com/api/v1/sites/siteId/taxes/get) |
+| update-site-taxes | PUT /api/v1/sites/{siteId}/taxes | Replace the tax lines of a (charge) site |  | M | [docs](https://developer.monta.com/api/v1/sites/siteId/taxes/put) |
