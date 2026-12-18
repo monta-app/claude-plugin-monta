@@ -6,5 +6,5 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 
 | Tool | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-currencies | GET /api/v1/currencies | Retrieve a list of currencies | page, perPage, identifier | R | [docs](https://developer.monta.com/api/v1/retrieve-a-list-of-currencies) |
-| get-currency | GET /api/v1/currencies/{currencyId} | Retrieve a single currency |  | R | [docs](https://developer.monta.com/api/v1/retrieve-a-single-currency) |
+| get-currencies | GET /api/v1/currencies | Retrieve a list of currencies | page, perPage, identifier | R | [docs](https://developer.monta.com/api/v1/currencies) |
+| get-currency | GET /api/v1/currencies/{currencyId} | Retrieve a single currency |  | R | [docs](https://developer.monta.com/api/v1/currencies/currencyId) |
