@@ -26,3 +26,16 @@ test("token exchange operations are read-only", () => {
 test("starting a charge is mutating", () => {
   assert.equal(operationSafety("post", "start-charge"), "M");
 });
+
+test("resets, transfers, blocks, refunds and outreach sends are destructive whatever their method", () => {
+  const safety = [
+    operationSafety("post", "reset-charge-point"),
+    operationSafety("patch", "transfer-team-ownership"),
+    operationSafety("post", "transfer-charge-key-to-user"),
+    operationSafety("post", "block-user"),
+    operationSafety("post", "post-shop-order-fail"),
+    operationSafety("post", "send-outreach"),
+  ];
+
+  assert.deepEqual(safety, ["D", "D", "D", "D", "D", "D"]);
+});
