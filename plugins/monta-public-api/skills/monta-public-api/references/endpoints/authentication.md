@@ -6,6 +6,6 @@ HTTP only, none of these is an MCP tool, see `../endpoints.md`. Safety: **R** re
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-auth-information | GET /api/v1/auth/me | Obtain information about current application |  | R | [docs](https://docs.public-api.monta.com/api/obtain-information-about-current-application) |
-| get-access-token-with-refresh-token | POST /api/v1/auth/refresh | Obtain your `accessToken` with a `refreshToken` |  | R | [docs](https://docs.public-api.monta.com/api/obtain-your-accesstoken-with-a-refreshtoken) |
-| get-access-token-with-client-credentials | POST /api/v1/auth/token | Obtain your `accessToken` |  | R | [docs](https://docs.public-api.monta.com/api/obtain-your-accesstoken) |
+| get-auth-information | GET /api/v1/auth/me | Obtain information about current application |  | R | [docs](https://docs.public-api.monta.com/api/v1/auth/me) |
+| get-access-token-with-refresh-token | POST /api/v1/auth/refresh | Obtain your `accessToken` with a `refreshToken` |  | R | [docs](https://docs.public-api.monta.com/api/v1/auth/refresh) |
+| get-access-token-with-client-credentials | POST /api/v1/auth/token | Obtain your `accessToken` |  | R | [docs](https://docs.public-api.monta.com/api/v1/auth/token) |

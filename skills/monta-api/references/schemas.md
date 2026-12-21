@@ -8,81 +8,151 @@ Component schemas of the Monta API spec: the first sentence of each description 
 
 | Name | Description | Required fields |
 |---|---|---|
+| AddAutoRedeemPromotionCode | The promotion code to add to the operator's app's auto-redeem list, by its code string. | code |
+| AddChargePointAllowedToken |  | identifier |
 | AddVehicleUser |  | userId |
 | AdditionalPricing |  | type, value |
 | Address |  | address1, city, zip |
+| AdvenirPublishSettings | Enrolment of this charge point in the French ADVENIR programme. |  |
 | AfirChargePointDto |  | connectors, evseId, id, isAvailable, isOperational, location, openingHours |
 | AfirChargePointDto.OpeningHours |  | openTwentyFourSeven |
 | AfirChargePointDto.OpeningHours.Schedule.OpeningHourEntry |  | from, to |
+| AiDiagnosticsBasedOn |  | chargeIds, chargePointIds, siteIds |
+| AiDiagnosticsFindings |  | issues, summary, undetermined |
+| AiDiagnosticsIssue |  | description, evidence |
+| AiDiagnosticsJob |  | createdAt, jobId, status |
+| AiDiagnosticsRequest |  | question |
 | Alert | An operational alert aggregating one or more issues for your operator. | id, scope, status, type |
 | AlertComment | A comment left on an alert or an issue. | authorName, body, createdAt, id |
+| AlertCount | How many of an operator's alerts are not yet resolved. |  |
 | AlertDetail | An alert with its member issues, delivery notifications and event-source breakdown. | chargePointCount, eventCount, id, isManual, issueCount, issues, notifications, operatorId, scope, sources, status, type |
 | AlertEvent | A single raw event attached to an issue. | id, occurredAt, source, type |
 | AlertEventFrequencyBucket | Number of events in one day-bucket. | start |
 | AlertNotification | One Monta workflow run triggered by this alert. | channels, id, outcome, triggeredAt, workflowName |
+| AlertNotificationRule | A rule that notifies people about your operator's alerts. | channels, createdAt, externalEmails, filter, id, name, recipients, triggers, updatedAt |
+| AlertNotificationRuleCriterion | One condition an alert must meet. | field, op, values |
+| AlertNotificationRuleFilter | Which alerts a rule applies to. |  |
+| AlertNotificationRuleInput | A whole notification rule. | name, recipients, triggers |
+| AlertNotificationRulePreview | Which of your operator's alerts with an event in the last 7 days a filter matches. | alerts |
+| AlertNotificationRulePreviewAlert | A recent alert a filter matches. | id, status, type |
+| AlertNotificationRuleRecipients | Who in your operator a rule notifies. | type |
 | AlertScope | What an alert or issue is about. | id, type |
 | AlertScopeInput | What a new alert or issue is about. | id, type |
 | Amenity |  | attribute |
 | AmenityRequest |  | attribute |
 | AmenityUpdate |  | attribute |
+| AppComponentStyleDraft |  | components |
+| AppComponentStyles |  | components, iconUrls |
 | AppliedPriceGroupTeam |  | appliedChargePointCount, appliedCostCount, appliedMemberCount, appliedRoamingCount, teamId, teamName, totalChargePointCount, totalMemberCount |
 | ApplyChargePoints |  | charge_point_ids |
-| ApplyRevenueShareAgreement |  | policyCode, recipientTeamId, sourceTeamId |
+| ApplyPaymentTerminalSites |  | siteIds |
+| ApplyRevenueShareAgreement |  | policyCode, recipientTeamId |
 | ApplyTeamMemberFeeDto |  | team_member_ids |
 | AttachEvseRequest |  | chargingStationIdentity, connectorId, loadManagementDisabled, phaseSetup, zeroAllowed |
 | AuditEvent | An event describing a single action taken within the system by a user | action, entityId, entityType, id, metadata, operatorId, timestamp, user |
 | AuditEventSource | What initiated the action that produced the event | type |
 | AuthorizationLink |  | authFlow, authorizeLink, provider |
+| AutoRedeemPromotionCode | A promotion code the operator's own app redeems for every new user when they sign up. | code, id, name |
 | AutoStart | Auto-start status of a charge point | autoStart |
 | AutoStartStatus | Auto-start status values |  |
 | AutoStartUpdateState | Allowed values for the auto-start update body |  |
 | AvailableEvse |  | chargingStationIdentity, connectorId |
 | AvailableEvseList |  | evses |
 | BankAccount |  | createdAt, name |
+| BilateralAgreementAdjustmentType | The type of pricing adjustment applied by a managed bilateral agreement |  |
+| BilateralAgreementComponentMetadata |  | adjustmentType, type |
 | Breakdown |  | components, subTotalMasterPrice, subTotalPrice, subTotalSecondaryPrice |
 | BreakdownSummary |  | totalAdjustments, totalFees, totalMasterPrice, totalPrice, totalSecondaryPrice |
 | BulkCreatePromotionCode |  | amount, codes, name |
 | BulkCreateSubscription |  | planIds |
 | BulkCreateSubscriptionResult |  | status |
+| BulkCreateTeamChargePoints | One physical unit with several sockets: each socket becomes a charge point of the team, all sharing one OCPP identity at their own connector index. | chargePointModelId, chargePoints, name, ocppIdentity, visibility |
 | BulkInviteTeamMember |  | members |
 | BulkInviteTeamMemberItem |  | role |
 | BulkInviteTeamMemberResult |  | status |
+| BulkRoamingConnectionRunError |  | errorCode |
+| BulkRoamingConnectionRunItem |  | action, connectionId |
+| BulkRoamingConnectionRunResult |  | connectionId, index, status |
+| BulkRoamingConnectionRuns |  | items |
+| BulkRoamingConnectionRunsMeta |  | failureCount, successCount |
+| BulkRoamingConnectionRunsResponse |  | data, meta |
 | BulkTeamAutoWithdrawal |  | enabled, teamIds |
 | BulkTeamAutoWithdrawalResult |  | results, summary |
+| BulkTeamChargePointSocket |  | ocppConnectorId |
 | BulkTeamOnboarding |  | onboardingSteps, teamIds |
 | BulkTeamOnboardingResult |  | results |
+| BusinessSignupLink | An operator's business sign-up setting: the public link where businesses ask for a professional account before signing up in the operator's app. | enabled |
+| BusinessSignupRequest | The company details a business left on an operator's business sign-up link, asking for a professional account | address1, city, companyName, countryName, email, id, zip |
+| BusySocLimitRule | From this occupancy up, the site's DC charge points get this default SoC limit | minOccupancyPercent, socLimit |
+| CancelFieldServiceJob | Why you cancel the job; the body is optional. |  |
 | Cdr |  | chargeEndedAt, chargeId, id, operatorId, payload |
+| CdrDispute | A roaming partner's dispute of a CDR Monta sent them. | countryCode, createdAt, externalChargeId, id, management, partyId, reason, status, updatedAt |
+| CdrDisputeEvent | One change to a dispute. | changedAt, field |
+| CdrDisputePartnerTotal | Disputes and their value for one partner and currency. | amount, countryCode, partyId |
 | CdrExportAccepted |  | message, status |
 | CdrExportRequest |  | email, from, to |
+| ChangeAvailability |  | connectorId, type |
+| ChangeAvailabilityConfirmation |  | status |
+| ChangeAvailabilityType | `operative` takes the connector or charging station back into service; `inoperative` takes it out of service, so no charge can start on it. |  |
 | ChangeLogCount |  | total |
-| Charge |  | costBreakdown, createdAt, emaidProviderId, humanReadableId, kwhPerHour, kwhPerMaxResolution, priceBreakdown, protocolData, publicChargePoint, rawState, state, type, updatedAt, user |
+| ChangeTeamCountry |  | countryId |
+| ChangeTeamType |  | type |
+| Charge |  | costBreakdown, createdAt, emaidProviderId, humanReadableId, kwhPerHour, kwhPerMaxResolution, priceBreakdown, protocolData, publicChargePoint, rawState, state, transactionIds, type, updatedAt, user |
 | ChargeAuthToken |  | createdAt, identifier, type, updatedAt |
 | ChargeAuthTokenInventory | An operator-owned charge auth token stock entry. | identifier, status |
 | ChargeAuthTokenInventoryBulkLoad |  | identifiers |
 | ChargeAuthTokenInventoryBulkLoadItem | A card to load as available stock. | identifier |
+| ChargeAuthTokenInventoryCreate |  | identifier |
+| ChargeAuthTokenInventoryUpdate |  | printedIdentifier |
+| ChargeAuthTokenScanned |  | type, user |
+| ChargeAuthTokenScannedDto.User |  | email, firstName, id, lastName |
 | ChargeAuthentication |  | id, type |
 | ChargeBreakdown |  | chargeId, costBreakdown, priceBreakdown |
+| ChargeCdr | The OCPI CDR Monta sent or received for a roaming charge. | chargeId, direction |
 | ChargeCost |  | time |
 | ChargeEmissionFactorDto | One emission factor, with the published set it came from. |  |
 | ChargeHistoryItem |  | chargePointIdentity, connectorId, internalChargeId, nodeId, nodeName, ocppChargeId, startTime, status |
 | ChargeImpactBasisDto | The emission factors behind the figures above, as they stood when the charge ran. |  |
 | ChargeImpactReportDto | Estimated CO2 impact of a single charge. |  |
+| ChargeImport |  | items |
+| ChargeImportCurrency |  | decimals, identifier |
+| ChargeImportError |  | errorCode, message |
+| ChargeImportItem | A finished charge session from another system. | consumedWh, externalId, startedAt, stoppedAt |
+| ChargeImportItemResult |  | status |
+| ChargeImportPrice | An integer amount in its currency's units: an amount of 1250 with 2 decimals is 12.50. | amount, currency |
+| ChargeImportResult |  | data, meta |
+| ChargeImportStatus | `queued` for import; `valid` on a dry run, which queues nothing; `failed`, with its `error`. |  |
 | ChargeIntent |  | scheduleOverrides, type |
 | ChargeIntentInstance |  | intentSource, priority, target, type |
 | ChargeKeyLimitCap | A set of charge key usage limit caps: the highest usage limits a charge key may be given. | max, recommended |
-| ChargeMetadata |  | type |
+| ChargeKeyLimitCeilingCurrency |  | decimals, identifier |
+| ChargeKeyLimitCeilingMoney |  | amount, currency |
+| ChargeKeyLimitCeilings | An operator's charge key limit maximums: the highest usage limits a charge key on the operator's business accounts may be given. | editable, effective, isSubOperator, maximums, operatorId |
+| ChargePaymentEvent | One step of the payment of a charge. | eventCode |
+| ChargePaymentEventCode | What happened to a charge's payment. |  |
 | ChargePoint |  | cablePluggedIn, connectors, createdAt, deeplinks, evseId, id, isActive, location, protocolData, reservable, roaming, showOnMap, teamId, updatedAt, visibility |
+| ChargePointActivationCost |  | currentTypes |
+| ChargePointActivationCostCurrentType |  | currentType, subscriptions |
+| ChargePointActivationCostLine |  | billedTo, pricePerChargePoint |
+| ChargePointActivationCostPayer |  | type |
+| ChargePointAllowedToken | A token a charge point limited to allowed tokens accepts. | id, identifier |
 | ChargePointBrand |  | identifier, name |
 | ChargePointCTClamps |  | chargePointIdentity |
 | ChargePointCTClamps_1 |  | result |
 | ChargePointCTClamps_2 |  | chargePointIdentity |
+| ChargePointConnectedDto |  | chargePointIdentity, protocol, protocolVersion |
+| ChargePointConnectedMessage | The charge point opened its connection to Monta | chargePointIdentity, id, protocol, protocolVersion, timestamp, type |
 | ChargePointConnector |  | identifier, name |
 | ChargePointDataConsumption | Network (SIM) data consumption for a charge point over a period | consumptions, totalConsumption |
 | ChargePointDeeplinks |  | app, web |
+| ChargePointDisconnectedDto |  | chargePointIdentity, protocol, protocolVersion |
+| ChargePointDisconnectedMessage | The charge point's connection to Monta closed | chargePointIdentity, id, protocol, protocolVersion, timestamp, type |
 | ChargePointGridV2Response |  | name, subscription |
+| ChargePointImage | A photo of a charge point, as the Hub shows it on the charge point's page. | id, url |
 | ChargePointIntegration |  | chargePoint, chargePointIdentity, createdAt, integrationTypeIdentifier, serialNumber, state |
 | ChargePointIntegrationStateDto | Enumerate the possible states for a charge point integration |  |
 | ChargePointIntegrationType | definitions: |  |
+| ChargePointLocalChargeKeys | A page of the charge keys a charge point holds on its local authorization list, which it checks while it is offline. | data, hasSyncErrors, meta |
 | ChargePointLog |  | id, message, timestamp |
 | ChargePointLogResult.CursorPage |  | data, meta |
 | ChargePointLogResult.CursorPage.CursorPageMeta |  | hasMore, paginationType, perPage |
@@ -91,14 +161,23 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | ChargePointModel |  | brand, features, identifier, name |
 | ChargePointModelDto.ChargePointBrandDto |  | name |
 | ChargePointModelFeature |  | key |
+| ChargePointOcppMessage | One OCPP message event of a charge point, with the fields of the matching `ocpp-messages` webhook payload. | chargePointIdentity, id, protocol, protocolVersion, timestamp, type |
 | ChargePointOcppStatus | Various types of Charge Point OCPP protocol statuses |  |
+| ChargePointPaymentTerminal |  | terminal |
+| ChargePointPreAuthSettings | A charge point's own pre-auth settings for one scenario, which replace its operator's, with what it inherits and what its pre-auths get. | chargePointId, estimate, feeAmount |
 | ChargePointPublishSettings | Settings that control whether a charge point exposes a public web link showing live charge data. |  |
+| ChargePointReimbursedCharging | Whether the sponsor pays for the owner's charges on their reimbursed home charge point. | chargePointId, operatorId, reimbursedCharging |
+| ChargePointResetType | `hard` restarts the charging station at once, stopping any charge in progress; `soft` asks it to stop its charges gracefully and restart its software. |  |
+| ChargePointRoamingReadiness |  | chargePointId, missingRequirements |
+| ChargePointSecondaryFeeCap | A charge point's per-session cap on its secondary fees (such as parking and idle fees), its operator's ceiling and the cap in force. | chargePointId, countryDefault, inForce |
 | ChargePointSensor |  | createdAt, type, updatedAt |
 | ChargePointSensorType | Various types of Charge Point Sensors. |  |
 | ChargePointState | Various types of Charge Point states. |  |
 | ChargePointStatisticsDto |  | fromDate, sessionSuccessRate, toDate, totalEnergyConsumed, totalSessions |
 | ChargePointTicket | Reference to a ticket in an external maintenance or ticketing system, linked to a charge point. | createdAt, externalId, status, system, title, updatedAt |
+| ChargePoint_v2 |  | createdAt, deeplinks, evseId, location, operatorName, protocolData, state, supportedConnectors, updatedAt, visibility |
 | ChargePrice |  | time |
+| ChargeRating | A driver's rating of one charge session | chargeFailed, chargeId, chargePointId, createdAt, id, rating |
 | ChargeScheduleItem |  | currentA, end, numberOfPhases, powerW, start |
 | ChargeStateDto | Enumerate the various types of charge state |  |
 | ChargeVerification |  | confirmations, flags, inconclusive, notApplicable, outcome, results, unresolvedFlags |
@@ -108,6 +187,13 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | Charger.Charge |  | isControlled, isSolarCharge |
 | Charger.ChargeUser |  | id, identifier |
 | Charger.ChargingPowerOverrideRange |  | minKw |
+| ChargerClaim | A charging station a rule claimed, offered or skipped | id, identifier, ruleId |
+| ChargerClaimMatch | Which serials a rule claims. |  |
+| ChargerClaimRule | A rule that claims the charging stations of the operator's brand that drivers add to their own accounts under Monta, as operator admins set it up in the Monta Hub. | id, match, name, operatorId, operatorTeamSettingId |
+| ChargerClaimRuleConflict | Another operator's rule that matches the same serials | operatorId, ruleId |
+| ChargerClaimRuleDryRun | What a rule would claim over every serial Monta has seen; Monta approves the rule on this evidence | conflicts, hasBrandLink, matchingOutsideBrand, matchingUnderMonta, matchingUnderOtherOperators, matchingUnderOwnOperator, ranAt, wouldClaimLastYear |
+| ChargerClaimRulePendingBackfill | Monta's backfill of charging stations already in drivers' accounts | moveOn, scheduledCount |
+| ChargerClaimRuleStats | What an approved rule did in the last 30 days | claimed, keptByDriver, movedBack, skippedConflict |
 | ChargesInsight |  | currency, fromDate, insights, operator, title, toDate, type |
 | ChargesInsightByChargeAuthTokenReportDto |  | consumptions, identifier, type |
 | ChargesInsightByChargeAuthTokenReportDto.Consumption |  | chargeType, totalGrossPrice, totalKwh, totalNetPrice, totalSessions, totalVat |
@@ -129,14 +215,20 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | ChargingRuleType | Types of Charge Point Charging Rules |  |
 | CircuitSettings |  | numPhases, voltageLevelVLN |
 | ClearChargingProfileConfirmation |  | status |
+| CompanyAddressRequest |  | address1, city, zip |
+| CompanyDto |  | legal_name |
+| CompanyRequest |  | address, legal_name |
 | Component |  | description, masterPricing, price, type |
 | ComponentMetadataDto |  | type |
 | ComponentMetadataTypeDto | Enumerate the various types of metadata.The content of metadata payloads may differ depending on the typefor example, a tariff payload is different from a spot-price payload. |  |
 | ComponentTypeDto | Enumerate the various component types.component types identify the component inside a break down |  |
 | ConnectThirdPartyIntegrationDto | Request body for connecting a third-party integration | name |
+| Consent |  | consentType |
 | ConsentRequest |  | consent_type |
 | Consumer |  | clientId, createdAt, name, operatorIds, scopes, teamIds |
 | CostCenter |  | createdAt, externalId, name, updatedAt |
+| CostCenterAssignment |  | type |
+| CostCenterAssignmentType | What a cost center is assigned to. |  |
 | Country |  | alpha2Code, id, name, sanctioned |
 | CountryArea |  | countryId, id, level, name |
 | CreateAdditionalPricingDto |  | type, value |
@@ -151,7 +243,11 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | CreateChargingRule |  | creatorUserId, isActive, isSponsored, name, settings, type |
 | CreateCostCenter |  | externalId, name |
 | CreateDeeplink |  | destination, destinationType |
+| CreateDriverStartPassRequest |  | applicationIdentifier, chargePointId, genericPaymentSession, payingTeamId, userId |
+| CreateEmpPolicy |  | name |
 | CreateFeatureGroup |  | ids, relationType |
+| CreateFeatureGroupRequest |  | name |
+| CreateFieldServiceJob | A Field Service job to raise on some of your charge points, or on every charge point at a site. | title, type |
 | CreateInstallerJobDto |  | siteId |
 | CreateIssue | A manually reported issue. | scope, type |
 | CreateLocalPaymentTerminalDto |  | idTag, idTagPrefix, name, payingTeamId, teamId |
@@ -159,23 +255,38 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | CreateOdometerReading |  | odometerKm |
 | CreateOnboardingProfile |  | name, steps |
 | CreateOperatorList |  | listType, name |
+| CreateOperatorTeamSetting |  | canSetChargePointsPublic, defaultType, deposit, modifyChargePointAuthTokens, modifyChargePoints, modifyCostGroup, modifyTeam, name, operatorId, powerbankOperatorRevenuePct, withdraw |
 | CreateOrUpdateChargePointIntegration |  | chargePointId, chargePointModelId, serialNumber |
 | CreateOrUpdateGracePeriod |  | endTime, startTime |
 | CreateOrUpdatePriceGroupDto |  | masterPrice, name, type |
 | CreateOrUpdatePricingDto |  | endAtFullyCharged, price, type, vat |
+| CreateParkingRule |  | feeType, name |
+| CreatePaymentTerminal |  | serial, teamId |
+| CreatePayterScreenTemplate |  | name |
+| CreatePlan |  | currencyId, name, price, type |
+| CreatePriceGroupDiscount |  | acPriceGroupId, dcPriceGroupId, name |
 | CreatePriceGroupTag |  | name |
 | CreatePromotionCode |  | amount, code, name |
+| CreatePublicHoliday |  | countryId, date, isHoliday |
 | CreateRevenueSharePolicy |  | kind, moneyFlow, name, policyType, policyValue, seller, validFrom |
 | CreateRfidChargeIntent |  | rfid, scheduleOverrides, type |
+| CreateRoamingTariffModifier |  | name, type |
 | CreateScheduleDto |  | name, teamId, timezone |
 | CreateScheduleEntryDto |  | dayOfWeek, from, to |
+| CreateServicePeriodNote |  | body |
+| CreateServicePeriods |  | chargePointIds, reason |
 | CreateSite |  | address, name, teamId, visibility |
 | CreateSolarPanelRequest |  | azimuth, declination, latitude, longitude, peakProductionKw |
-| CreateSponsoredChargePointDto |  | payoutSchedule |
+| CreateSpendingLimit | A new spending limit. | currencyCode, name, onBreachAction, spendCapsEnabled |
+| CreateSpendingLimitAssignment | A spending limit to apply to one subject. | spendingLimitId, subjectId, subjectType |
+| CreateSponsoredChargePointDto |  | chargePointId, payoutSchedule, sponsoringTeamId, userId |
+| CreateSubOperator |  | name |
 | CreateSubscription |  | customerType |
 | CreateTariffPricesRequest |  | end, start |
 | CreateTariffRequest |  | area, countryId, currencyId, description, externalId, name, pricesWithVat, timeZone, zipCodes |
 | CreateTeamDto |  | address, contactEmail, name, type |
+| CreateTeamEmailDomain |  | domain |
+| CreateTeamJoinCode |  | code |
 | CreateTeamMember |  | role |
 | CreateTeamMemberFeeDto |  | monthly_price, name |
 | CreateTeamMemberProfile |  | canPayForChargesCountryIds, description, name, role, teamWalletChargePaymentType |
@@ -189,21 +300,42 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | Currency_1 |  | decimals, identifier |
 | CursorBasedResponse |  | data, meta |
 | CursorBasedResponse_1 |  | data, meta |
+| CursorBasedResponse_10 |  | data, meta |
+| CursorBasedResponse_11 |  | data, meta |
+| CursorBasedResponse_12 |  | data, meta |
+| CursorBasedResponse_13 |  | data, meta |
+| CursorBasedResponse_14 |  | data, meta |
+| CursorBasedResponse_15 |  | data, meta |
+| CursorBasedResponse_16 |  | data, meta |
+| CursorBasedResponse_18 |  | data, meta |
 | CursorBasedResponse_2 |  | data, meta |
+| CursorBasedResponse_20 |  | data, meta |
+| CursorBasedResponse_21 |  | data, meta |
+| CursorBasedResponse_22 |  | data, meta |
+| CursorBasedResponse_23 |  | data, meta |
 | CursorBasedResponse_3 |  | data, meta |
 | CursorBasedResponse_4 |  | data, meta |
 | CursorBasedResponse_5 |  | data, meta |
-| CursorBasedResponse_6 |  | data, meta |
+| CursorBasedResponse_7 |  | data, meta |
+| CursorBasedResponse_8 |  | data, meta |
+| CursorBasedResponse_9 |  | data, meta |
 | CursorPage_ChargeHistoryItem_ |  | content, currentSize, perPage, totalSize |
 | CustomHeaders |  | headers |
 | DailyDataConsumption |  | date |
 | DashboardNetworkOverviewDto |  | disconnectedCount, errorCount, maintenanceCount, totalChargePointCount |
 | DataTransferMeterIntegration |  | chargePointIdentity, timeoutSeconds |
-| DeeplinkDto |  | createdAt, destinationType, updatedAt |
+| DeeplinkAppScreen | App screen an `app-screen` deeplink opens, in the app of the deeplink's operator |  |
+| DeeplinkDto |  | createdAt, destinationType, slug, updatedAt |
 | DefaultComponentMetadata |  | type |
 | DeleteMontaMqttMeter |  | meterUuid |
 | DeleteTariffConfirmationDto |  | confirm |
+| DestinationAppScreen |  | screen |
 | DetailedBreakdown |  | adjustments, breakdown, currency, fees, summary |
+| DiagnosticsLogType | `standard` is OCPP 1.6's GetDiagnostics; `diagnostics` and `security-log` are the diagnostics and security logs of OCPP 1.6's security extension. |  |
+| DriverStartPass |  | applicationIdentifier, createdAt, expiresAt, genericPaymentSession, id, startPass |
+| DriverSupportConversation | One driver support contact (a call handled by the Voice AI agent or a person), without its transcript. | context, createdAt |
+| DriverSupportConversationDetail | One driver support conversation with its transcript. | context, createdAt, id, transcript |
+| DriverSupportTranscriptTurn | One turn of a conversation's transcript. | sender, speaker, text |
 | DurationFeeComponentMetadata |  | type |
 | DynamicPriceEntry | A single price-interval entry to upsert on a DYNAMIC tariff. | price, timeEnd, timeStart |
 | DynamicTariffPrice | A single dynamic price entry on a DYNAMIC tariff. | price, resolution, source, timeEnd, timeStart |
@@ -227,7 +359,18 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | EReportIdentifier |  | id, scheme |
 | EReportOwnerType | Whether a declarant is a team or an operator |  |
 | EReportTypeCode | `IN` for an initial declaration, `RE` for a rectificative that restates it in full |  |
+| EffectivePrice |  | breakdown, chargePointId, currency, estimatedEnd, isPublicPrice, kwh, kwhPrice, notIncluded, priceGroup, start, total, totalWithoutFees |
+| EffectivePricePriceGroup |  | id |
+| EffectivePricePromotionCode |  | id |
 | ElectricCurrentType | definitions: |  |
+| EmpPolicy |  | assignedTeamCount, components, id, name |
+| EmpPolicyComponent |  | id |
+| EmpPolicyNetworkRule |  | countries, parties |
+| EmpPolicyNetworkRuleParty |  | countryCode, partyId |
+| EmpPolicyNetworkRulePartyInput |  | countryCode, partyId |
+| EmpPolicyNetworkRuleResponse |  | networkRule |
+| EmpPolicyPlan |  | id |
+| EmpPolicyTeam |  | id |
 | EnergyMeterValues |  | measuredAt |
 | EnergySource |  | source |
 | EnergySourceItem |  | source |
@@ -250,18 +393,46 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | ExceptionalPeriod |  | periodBegin, periodEnd |
 | ExceptionalPeriodRequest |  | periodBegin, periodEnd |
 | ExemptState |  | duration, percentage |
+| FailShopOrder |  | reason |
 | FeatureCatalog |  | name, type |
+| FeatureCatalogueEntry | A capability a feature group can set for the accounts it's applied to | canDisable, isEnforced, label, name, profile, sortOrder |
 | FeatureGroupConfiguration |  | featureCatalog, featureConfiguration, id |
 | FeatureGroupDto |  | id, name |
+| FeatureGroupFeatureStatus | One capability's status in a feature group | name, status |
+| FeatureGroupFeatureStatusInput | The status to give one capability in a feature group | name, status |
+| FeatureStatusInput | The statuses a partner may set; unlike \[FeatureConfigurationType\] it has no \`unknown\` fallback to send. |  |
+| FieldServiceChecklistTemplate | A checklist template a job's steps can be copied from: one of your operator's, or a Monta default. | id, name, type |
+| FieldServiceFailureCategory | What failed. |  |
+| FieldServiceFailureCause | Why it failed. |  |
+| FieldServiceJob | A Field Service job: work a technician does on one or more of your charge points. | createdAt, evseCount, evsesWithOutcomeCount, failureCategories, id, jobNumber, operatorId, priority, reportedAt, source, status, title, type, updatedAt |
+| FieldServiceJobCreated | The job raised, and whether it went to the service partner. | dispatch, job |
+| FieldServiceJobDetail | A Field Service job with its charge points (EVSEs) and the outcome on each. | createdAt, evseCount, evses, evsesWithOutcomeCount, failureCategories, id, jobNumber, operatorId, priority, reportedAt, source, status, title, type, updatedAt |
+| FieldServiceJobDispatch | Whether the job was emailed to its service partner, when raised with `sendToPartner` or sent later. | sent |
+| FieldServiceJobDispatchSkipReason | Why the job was not emailed: nobody on the job gets job invitations, or it has no service partner (`no-invitation-recipients`); its partner is your own in-house team, which is not emailed, so the job is released to `scheduled` for you to hand over from the Hub (`in-house-partner-without-email`); or email delivery is not set up (`email-delivery-not-configured`). |  |
+| FieldServiceJobEvse | One charge point (EVSE) on a job and what the job did for it. | chargePointId |
+| FieldServiceJobEvseOutcome | What the job did for one EVSE: `ok` (done or passed, for installation and inspection work), `fixed`, `no-fault-found`, `not-fixed` or `not-attended`. |  |
+| FieldServiceJobEvseReviewDecision | The reviewer's call on the EVSE when the job was approved: its work counts as done (`accepted`), or moved to a follow-up job (`rejected`). |  |
+| FieldServiceJobPriority | How urgent the job is. |  |
+| FieldServiceJobSource | How the job came about: created by hand in the Hub (`manual`), from a charger's OCPP alert (`ocpp-alert`), from a predicted failure (`predictive-alert`), from a driver's report (`user-report`), from a maintenance schedule (`preventive-schedule`), through this API (`api`) or imported (`import`). |  |
+| FieldServiceJobStatus | Where the job is: `draft` (not sent to anyone yet), `scheduled` (sent to a service partner), `accepted` (the partner took it), `in-progress`, `on-hold` (paused, see `statusReason`), `awaiting-review` (the technician submitted it), `completed` (the work was approved), `closed`, `cannot-complete` (see `statusReason`) or `cancelled`. |  |
+| FieldServiceJobStatusReason | Why a job is on hold, could not be completed or was cancelled. |  |
+| FieldServiceJobType | The kind of work: `corrective` repairs a fault, `preventive` is planned maintenance, `predictive` acts on a predicted failure, `inspection` checks without repairing, `installation` and `commissioning` put a new charger live, `decommissioning` takes one out of service, `other` is anything else. |  |
+| FieldServicePartner | A service partner a job can be sent to: an outside company, or your own in-house technicians. | id, isInHouse, name |
+| FieldServiceRecoveryPath | How the EVSE came back: by itself (`self-recovered`), through a remote command (`remote`), with a visit (`on-site`), or not at all (`not-recovered`). |  |
 | FilterMatchCount |  | count |
 | FilterMatchCountRequest |  | filterDefinition |
 | FiscalDeclarationRequest |  | issuanceScope |
-| FiscalRegistrationRequest |  | declaration |
+| FiscalRegistrationRequest |  | declaration, routingIdentifier |
 | ForecastItem |  | forecastPowerKw, isPowerEnoughForCharging, timestamp |
 | FullTariff |  | prices, tariff |
 | FuseProtectionSettings |  | fuseLimitCurrentA, fuseProtectionEnabled, fuseProtectionNotificationEnabled, fuseSafetyMarginCurrentA |
 | FuseProtectionState |  | fuseProtectionOperationalState |
 | GenericPaymentSession |  | externalId, provider |
+| GermanyComplianceDto | What was stored for the company. | compliance_identifiers, fiscal_registration |
+| GermanyComplianceIdentifierDto |  | value |
+| GermanyFiscalRegistrationRequest |  | above_turnover_threshold, established_in_germany, kleinunternehmer |
+| GetDiagnostics |  | location |
+| GetDiagnosticsConfirmation |  | status |
 | GracePeriod |  | endTime, startTime |
 | GridServiceProviderFeedbackMessages |  | configurationSaved, meterIdUpdated, subscribeSuccess, unsubscribeSuccess |
 | GridServiceProviderMeterId |  | label, status |
@@ -269,6 +440,14 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | GridTariff |  | area, createdAt, description, externalId, name, periodGroups, tariffType, timeZone, zipCodes |
 | GridTariffPeriodGroup |  | activeFrom, activeTo, description, recurringPeriods |
 | GridTariffRecurringPeriod |  | dayOfWeek, price |
+| HelpdeskTicket | A Helpdesk ticket your operator raised to Monta, as your team reads it in the Hub. | createdAt, description, formAnswers, id, state, status, title, type, updatedAt |
+| HelpdeskTicketBodyFormat | How to read `body`: `plain` text or `markdown`. |  |
+| HelpdeskTicketFormAnswer | One answer on the ticket's form. | key, label, value |
+| HelpdeskTicketMessage | A turn of a ticket's shared conversation: its opening, a message, or a change you can see. | body, bodyFormat, createdAt, from, id, kind, ticketId |
+| HelpdeskTicketMessageFrom | Who wrote it: `operator` for your side, the ticket's requester, and `monta` for Monta support. |  |
+| HelpdeskTicketMessageKind | `created` is the ticket's opening, `message` a message shared on it, and `updated` a change you can see, whose `body` is a JSON object of the changed fields, such as `{"progress":"confirmed"}`. |  |
+| HelpdeskTicketState | `open` while Monta or you still act on the ticket; `closed` once it is completed or withdrawn. |  |
+| HelpdeskTicketStatus | Where the ticket is, as the Hub shows it: `received`, `in-review`, `needs-more-info` (Monta waits for your answer), `waiting-on-third-party`, `confirmed`, `answered`, `planned`, `in-progress`, `shipped`, `not-planned`, `withdrawn` (you withdrew it) or `rejected` (closed without action). |  |
 | HistoricalMeterValuesData |  | currentL1A, currentL2A, currentL3A, kwh, powerL1W, powerL2W, powerL3W, powerW, soc, time, voltageL1V, voltageL2V, voltageL3V |
 | HomeState |  | chargePoints, homeIdentity, integrations, settings |
 | HomeStateDto |  | chargePoints, homeIdentity, integrations, settings |
@@ -283,20 +462,33 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | IssueSourceBreakdown | One dimension's top entries, e.g. | dimension, entries, title |
 | IssueSourceEntry | One breakdown row. | label |
 | IssueSources | Sentry-style tag breakdowns aggregated over an issue's events. | breakdowns |
+| KwhAllowance |  | amountKwh, consumedKwh, period, remainingKwh |
+| KwhAllowancePeriod |  | amountKwh, consumedKwh, period, remainingKwh |
 | KwhConsumption |  | time |
 | KwhPerTime |  | time |
 | LocationDto |  | latitude, longitude |
+| LoginMethod | One way the user can sign in. |  |
+| ManagedRoamingCdr | A charge through managed roaming: a partner's driver at your EVSE (`cpo`), or your driver at a partner's EVSE (`emsp`). | chargeId, direction |
+| ManagedRoamingCdrDelivery | Whether the CDR reached the partner. |  |
+| ManagedRoamingLocation | A location (site) of a roaming partner, as the partner sent it to Monta. | evsesAc, evsesDc, evsesTotal, id |
+| ManagedRoamingPartner | The roaming partner on the other side of a CDR. |  |
+| ManagedRoamingParty | A roaming partner Monta reaches for you through managed roaming. | direction, id, name, role, source |
+| ManagedRoamingTariff | A price group a roaming partner's EVSEs charge with. | chargePointCount, fees, id, name, tariffs, type |
 | MapResult |  | chargePoints, cluster, sites |
 | MapResultChargePoint | Reduced model of Charge Point | connectors, deeplinks, location, visibility |
 | MapResultCluster | Cluster model | coordinates |
 | MapResultSite | Reduced model of Site | connectors, location, name, visibility |
+| MarketingConsentEntry |  | action, source |
+| MarketingConsentReason | Why the user's marketing consent changed, recorded with the change in their consent history: |  |
 | Message | A message your operator sent to a user. | body, channels, createdAt, deliveryResults, id |
 | MessageChannels | The channels a message is delivered on. |  |
 | MessageDeliveryResults | Per-channel delivery outcome. |  |
 | MessageDeliveryStatus | Delivery outcome for a single channel. | at, status |
+| MessageStatus |  | channel, messageId, status |
 | Meter |  | properties, type |
 | MeterMove |  | targetNodeId |
 | MeterValues |  | measuredAt |
+| MissingRegulatedRates |  | missing |
 | Money |  | amount, currency, locale |
 | MontaAppResponse | Standard response format for all Monta API endpoints | environment, origin, status, statusCode |
 | MontaAppResponse.ErrorDetail | Field validation error details |  |
@@ -306,16 +498,1291 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | MontaPage.Meta |  | currentPage, itemCount, perPage, totalItemCount, totalPageCount |
 | NestedTeam |  | access, createdAt, parentTeam, state, userRole |
 | NestedTeamInvite |  | access, nestedTeamId, parentTeamId, priceGroupId |
+| NewSiteTaxRate | A tax rate to create for the site's account | amount, description, rateType, taxType |
 | Node |  | id, name |
 | NodeThresholds |  | bufferA, fuseLimitA, powerLimitSchedule, powerLimitW, time |
+| NorwayComplianceDto | What was stored for the company: its details as found in Brønnøysundregistrene, and when its declaration was recorded. | compliance_identifiers, fiscal_registration |
+| NorwayComplianceIdentifiersRequest |  | NO_ORG |
+| NorwayDeclarationRequest |  | confirmed |
+| NorwayFiscalRegistrationRequest |  | declaration |
+| NotificationsPauseItemResult |  | status |
+| OcpiCdrDimension | OCPI 2.2.1 CdrDimension object | type |
+| OcpiCdrToken | OCPI 2.2.1 CdrToken object | contract_id, type, uid |
+| OcpiChargingPeriod | OCPI 2.2.1 ChargingPeriod object | dimensions, start_date_time |
+| OcpiPrice | OCPI 2.2.1 Price object |  |
+| OcpiSession | OCPI 2.2.1 Session object | auth_method, cdr_token, connector_id, evse_uid, id, last_updated, location_id, start_date_time, status |
+| OcppChargingProfile | An OCPP 1.6 charging profile (`csChargingProfiles` in OCPP's SetChargingProfile). | chargingProfileId, chargingProfileKind, chargingProfilePurpose, chargingSchedule, stackLevel |
+| OcppChargingSchedule | An OCPP 1.6 charging schedule: the limits over time. | chargingRateUnit, chargingSchedulePeriod |
+| OcppChargingSchedulePeriod | One period of an OCPP 1.6 charging schedule. | limit, startPeriod |
+| OcppMessageType | The kind of OCPP message event, with the \`monta:ocpp:\*\` names the \`ocpp-messages\` webhook sends as its event type. |  |
+| OcppProtocolErrorDto |  | chargePointIdentity, error, initiator, protocol, protocolVersion |
+| OcppProtocolErrorMessage | A message that broke the OCPP protocol | chargePointIdentity, error, id, initiator, protocol, protocolVersion, timestamp, type |
+| OcppRequestResponseDto |  | action, chargePointIdentity, initiator, messageId, protocol, protocolVersion, request |
+| OcppRequestResponseMessage | An OCPP request and the response to it | action, chargePointIdentity, id, initiator, messageId, protocol, protocolVersion, request, timestamp, type |
+| OcppRequestTimeoutDto |  | chargePointIdentity, protocol, protocolVersion |
+| OcppRequestTimeoutMessage | An OCPP request that got no response in time | chargePointIdentity, id, protocol, protocolVersion, timestamp, type |
 | OdometerReading |  | capturePhase, chargeId, confidence, confidenceLabel, editable, id, odometerKm, readingAt, source, sourceLabel |
 | OffsetBasedResponse |  | data, meta |
 | OffsetBasedResponse_1 |  | data, meta |
 | OffsetBasedResponse_10 |  | data, meta |
+| OffsetBasedResponse_100 |  | data, meta |
+| OffsetBasedResponse_101 |  | data, meta |
+| OffsetBasedResponse_102 |  | data, meta |
+| OffsetBasedResponse_103 |  | data, meta |
+| OffsetBasedResponse_104 |  | data, meta |
+| OffsetBasedResponse_105 |  | data, meta |
+| OffsetBasedResponse_106 |  | data, meta |
+| OffsetBasedResponse_107 |  | data, meta |
+| OffsetBasedResponse_108 |  | data, meta |
+| OffsetBasedResponse_109 |  | data, meta |
 | OffsetBasedResponse_11 |  | data, meta |
+| OffsetBasedResponse_110 |  | data, meta |
+| OffsetBasedResponse_111 |  | data, meta |
+| OffsetBasedResponse_112 |  | data, meta |
+| OffsetBasedResponse_113 |  | data, meta |
+| OffsetBasedResponse_114 |  | data, meta |
+| OffsetBasedResponse_115 |  | data, meta |
+| OffsetBasedResponse_116 |  | data, meta |
+| OffsetBasedResponse_117 |  | data, meta |
+| OffsetBasedResponse_118 |  | data, meta |
+| OffsetBasedResponse_119 |  | data, meta |
 | OffsetBasedResponse_12 |  | data, meta |
-| OffsetBasedResponse_13 |  | data, meta |
+| OffsetBasedResponse_120 |  | data, meta |
+| OffsetBasedResponse_121 |  | data, meta |
+| OffsetBasedResponse_122 |  | data, meta |
+| OffsetBasedResponse_123 |  | data, meta |
+| OffsetBasedResponse_124 |  | data, meta |
+| OffsetBasedResponse_125 |  | data, meta |
+| OffsetBasedResponse_126 |  | data, meta |
+| OffsetBasedResponse_127 |  | data, meta |
+| OffsetBasedResponse_128 |  | data, meta |
+| OffsetBasedResponse_129 |  | data, meta |
+| OffsetBasedResponse_130 |  | data, meta |
+| OffsetBasedResponse_131 |  | data, meta |
+| OffsetBasedResponse_133 |  | data, meta |
+| OffsetBasedResponse_134 |  | data, meta |
+| OffsetBasedResponse_135 |  | data, meta |
+| OffsetBasedResponse_136 |  | data, meta |
+| OffsetBasedResponse_137 |  | data, meta |
+| OffsetBasedResponse_138 |  | data, meta |
+| OffsetBasedResponse_139 |  | data, meta |
 | OffsetBasedResponse_14 |  | data, meta |
+| OffsetBasedResponse_140 |  | data, meta |
+| OffsetBasedResponse_141 |  | data, meta |
+| OffsetBasedResponse_143 |  | data, meta |
+| OffsetBasedResponse_144 |  | data, meta |
+| OffsetBasedResponse_145 |  | data, meta |
+| OffsetBasedResponse_146 |  | data, meta |
+| OffsetBasedResponse_147 |  | data, meta |
+| OffsetBasedResponse_15 |  | data, meta |
+| OffsetBasedResponse_16 |  | data, meta |
+| OffsetBasedResponse_17 |  | data, meta |
+| OffsetBasedResponse_18 |  | data, meta |
+| OffsetBasedResponse_19 |  | data, meta |
+| OffsetBasedResponse_2 |  | data, meta |
+| OffsetBasedResponse_20 |  | data, meta |
+| OffsetBasedResponse_21 |  | data, meta |
+| OffsetBasedResponse_22 |  | data, meta |
+| OffsetBasedResponse_23 |  | data, meta |
+| OffsetBasedResponse_24 |  | data, meta |
+| OffsetBasedResponse_25 |  | data, meta |
+| OffsetBasedResponse_26 |  | data, meta |
+| OffsetBasedResponse_27 |  | data, meta |
+| OffsetBasedResponse_28 |  | data, meta |
+| OffsetBasedResponse_3 |  | data, meta |
+| OffsetBasedResponse_30 |  | data, meta |
+| OffsetBasedResponse_31 |  | data, meta |
+| OffsetBasedResponse_32 |  | data, meta |
+| OffsetBasedResponse_33 |  | data, meta |
+| OffsetBasedResponse_34 |  | data, meta |
+| OffsetBasedResponse_35 |  | data, meta |
+| OffsetBasedResponse_36 |  | data, meta |
+| OffsetBasedResponse_37 |  | data, meta |
+| OffsetBasedResponse_38 |  | data, meta |
+| OffsetBasedResponse_39 |  | data, meta |
+| OffsetBasedResponse_4 |  | data, meta |
+| OffsetBasedResponse_40 |  | data, meta |
+| OffsetBasedResponse_41 |  | data, meta |
+| OffsetBasedResponse_42 |  | data, meta |
+| OffsetBasedResponse_43 |  | data, meta |
+| OffsetBasedResponse_44 |  | data, meta |
+| OffsetBasedResponse_45 |  | data, meta |
+| OffsetBasedResponse_46 |  | data, meta |
+| OffsetBasedResponse_47 |  | data, meta |
+| OffsetBasedResponse_48 |  | data, meta |
+| OffsetBasedResponse_49 |  | data, meta |
+| OffsetBasedResponse_50 |  | data, meta |
+| OffsetBasedResponse_51 |  | data, meta |
+| OffsetBasedResponse_52 |  | data, meta |
+| OffsetBasedResponse_53 |  | data, meta |
+| OffsetBasedResponse_54 |  | data, meta |
+| OffsetBasedResponse_55 |  | data, meta |
+| OffsetBasedResponse_56 |  | data, meta |
+| OffsetBasedResponse_57 |  | data, meta |
+| OffsetBasedResponse_58 |  | data, meta |
+| OffsetBasedResponse_59 |  | data, meta |
+| OffsetBasedResponse_60 |  | data, meta |
+| OffsetBasedResponse_61 |  | data, meta |
+| OffsetBasedResponse_62 |  | data, meta |
+| OffsetBasedResponse_63 |  | data, meta |
+| OffsetBasedResponse_64 |  | data, meta |
+| OffsetBasedResponse_65 |  | data, meta |
+| OffsetBasedResponse_66 |  | data, meta |
+| OffsetBasedResponse_67 |  | data, meta |
+| OffsetBasedResponse_68 |  | data, meta |
+| OffsetBasedResponse_69 |  | data, meta |
+| OffsetBasedResponse_70 |  | data, meta |
+| OffsetBasedResponse_71 |  | data, meta |
+| OffsetBasedResponse_72 |  | data, meta |
+| OffsetBasedResponse_73 |  | data, meta |
+| OffsetBasedResponse_74 |  | data, meta |
+| OffsetBasedResponse_75 |  | data, meta |
+| OffsetBasedResponse_76 |  | data, meta |
+| OffsetBasedResponse_77 |  | data, meta |
+| OffsetBasedResponse_78 |  | data, meta |
+| OffsetBasedResponse_79 |  | data, meta |
+| OffsetBasedResponse_8 |  | data, meta |
+| OffsetBasedResponse_80 |  | data, meta |
+| OffsetBasedResponse_81 |  | data, meta |
+| OffsetBasedResponse_82 |  | data, meta |
+| OffsetBasedResponse_83 |  | data, meta |
+| OffsetBasedResponse_84 |  | data, meta |
+| OffsetBasedResponse_85 |  | data, meta |
+| OffsetBasedResponse_86 |  | data, meta |
+| OffsetBasedResponse_87 |  | data, meta |
+| OffsetBasedResponse_88 |  | data, meta |
+| OffsetBasedResponse_89 |  | data, meta |
+| OffsetBasedResponse_9 |  | data, meta |
+| OffsetBasedResponse_90 |  | data, meta |
+| OffsetBasedResponse_91 |  | data, meta |
+| OffsetBasedResponse_93 |  | data, meta |
+| OffsetBasedResponse_94 |  | data, meta |
+| OffsetBasedResponse_95 |  | data, meta |
+| OffsetBasedResponse_96 |  | data, meta |
+| OffsetBasedResponse_97 |  | data, meta |
+| OffsetBasedResponse_98 |  | data, meta |
+| OffsetBasedResponse_99 |  | data, meta |
+| OnboardingProfile |  | name, steps |
+| OnboardingStep |  | step |
+| OnboardingWelcomeSlot |  | mode |
+| OnboardingWelcomeText | The team's app-onboarding welcome-screen text override. | enabled |
+| OnboardingWelcomeTextSlot |  | mode |
+| OnboardingWelcomeText_1 |  | enabled |
+| OpenDataAdditionalGeoLocation |  | latitude, longitude |
+| OpenDataConnector | OCPI 2.2.1 Connector object | id |
+| OpenDataEnergySource |  | source |
+| OpenDataEvse | OCPI 2.2.1 EVSE object | uid |
+| OpenDataExceptionalPeriod |  | period_begin, period_end |
+| OpenDataGeoLocation |  | latitude, longitude |
+| OpenDataImage |  | url |
+| OpenDataLocation | OCPI 2.2.1 Location object | id |
+| OpenDataPriceComponent | OCPI 2.2.1 PriceComponent object |  |
+| OpenDataRegularHours |  | period_begin, period_end |
+| OpenDataStatusSchedule |  | period_begin, status |
+| OpenDataTariff | OCPI 2.2.1 Tariff object (Monta extension); its id matches a connector's tariff_ids entry |  |
+| OpenDataTariffElement | OCPI 2.2.1 TariffElement object |  |
+| OpenDataTariffRestriction | OCPI 2.2.1 TariffRestrictions object |  |
+| Operator |  | identifier, name |
+| OperatorAdjustmentTransaction |  | fromWalletId, toWalletId |
+| OperatorList |  | id, itemCount, itemCounts, name, operatorId, source |
+| OperatorListExclusion | An entity a filter list's sync won't add back, because it was removed from the list by hand or its proposed addition was rejected. | entityId, entityType, id, reason |
+| OperatorListExclusionsQueued |  | queued |
+| OperatorListExclusionsRemoved |  | removed, skipped |
+| OperatorListItem |  | entityId, entityType, id |
+| OperatorListItemRef |  | entityType |
+| OperatorListMembership |  | addedVia |
+| OperatorListMembershipList |  | id, itemCount, name, source |
+| OperatorListMembershipRow |  | list |
+| OperatorListMembershipSection |  | kind, relation, rows, truncated |
+| OperatorListMembershipSubject |  | id |
+| OperatorListProposal | A change a filter list's sync proposes and waits on an operator to accept or reject: adding an entity that now matches the filter, or removing one that no longer does. | action, entityId, entityType, id, status |
+| OperatorListProposalDecision | Whether to accept the proposals or reject them. |  |
+| OperatorListProposalResolution | Which of the requested proposals were resolved, and which were skipped. | resolvedProposalIds, skippedProposalIds |
+| OperatorListProposalsQueued | How many pending proposals were queued to be resolved. | queuedProposalCount |
+| OperatorListSyncMode | Reconciliation mode of a filter list. |  |
+| OperatorListSyncRun |  | id, listId, status, trigger |
+| OperatorRoamingCheck |  | context, key, status |
+| OperatorRoamingReadiness |  | checks, isRoamingReady, operatorId |
+| OperatorRole | Enumerate the possible filters for operator role |  |
+| OperatorTeamSetting |  | id |
+| OperatorTeamSettingAllowedOperator |  | id, sourceType |
+| OperatorTeamSettingAllowedOperatorInput |  | id, sourceType |
+| OperatorTeamSettingParty |  | countryCode, partyId |
+| OperatorTeamSettingPartyInput |  | countryCode, partyId |
+| OperatorTeamSettingPriceGroup |  | id, type |
+| OperatorTeamSettingPriceGroupInput | A price group a new account on the template gets | id, type |
+| OperatorTeamSettingWalletRestrictionsInput | Replaces where the account's members may charge on the account's wallet. | cpScope |
+| OutboundWebhookDto |  | entries, pending, timestamp |
+| Outreach | One message your operator sent to an audience of its users. | category, channels, id, sentAt |
+| OutreachAudience | Who an outreach goes to. | type |
+| OutreachPreview | How many an outreach to this audience would reach, sending nothing. |  |
+| OutreachRecipient | One user an outreach was sent to, and its delivery to them. | deliveryResults |
+| Page_TariffRecurringPeriodDto_ |  | totalPages, totalSize |
+| Pageable |  | mode, number, size, sort |
+| Pair_String.BigDecimal_ |  | first, second |
+| ParkingApp | An app drivers can pay for parking in | name |
+| ParkingFeeType | What parking costs drivers: `free`; `paid` from the first minute; `paid-after-minutes`, free for `freeMinutes` minutes and paid after; `unknown` for a fee type this API version doesn't know, which is never accepted on write. |  |
+| ParkingRule | Whether parking at a site is free or paid, and which apps drivers can pay for parking in. | createdAt, feeType, name, parkingApps, updatedAt |
+| ParticipationHistoryMessage |  | body, button_text, end_time, id, start_time, title |
+| ParticipationHistoryRecord |  | id, kwh, payout, payout_label, start_time |
+| ParticipationHistoryReport |  | currency, subtitle, total_kwh, total_kwh_label, total_payout, total_payout_label |
+| PatchCdrDispute | Fields left out stay as they are. |  |
+| PatchChargePointMetadata | Writable subset of \[com.monta.partnerapi.chargepoint.dto.ChargePointMetadataDto\]. |  |
+| PatchDynamicPricesRequest | Bulk-upsert dynamic price entries on a DYNAMIC tariff. | prices, resolution, source |
+| PatchGenericPaymentSession |  | externalId, provider |
+| PatchOperatorTeamSetting | The fields to change; a field left out keeps its value |  |
+| PatchParkingRule | The fields to change; a field left out keeps its value |  |
+| PatchPayterScreenTemplate | The fields to change; a field left out keeps its value |  |
+| PatchPayterSettings | Only the fields sent are changed. |  |
+| PatchSponsoredChargePoint | Note: Only use Optional for fields that can bet set null. |  |
+| PatchStripePaymentTerminal | The fields to change; a field left out keeps its value |  |
+| PatchTeamJoinCode | Changes only the fields sent. |  |
+| PayingTeam |  | publicName |
+| PaymentMethodChange |  | type |
+| PaymentTerminal |  | chargePointIds, createdAt, id, name, serial, siteIds, type |
+| PaymentTerminalProvider |  | countryCode, partyId |
+| PaymentTerminalSession |  | committedAmount, createdAt, currency, reservedAmount, status |
+| PayterScreenTemplate |  | name, terminalIds, texts |
+| PeakProtectionSettings |  | peakLimitPowerKw, peakProtectionEnabled, peakProtectionNotificationEnabled, peakSafetyMarginKw |
+| PeakProtectionState |  | peakProtectionOperationalState |
+| PendingCostChange |  | priceGroup |
+| Performance |  | duration, status, usagePercentage |
+| PerificMeterIntegration |  | meterIdentifier, timeoutSeconds |
+| PeriodGroup |  | activeFrom, activeTo, description, id, recurringPeriods, tariffId |
+| Plan |  | active, applicableFor, applicationAudience, id, identifier, name, priceModel, prices, pricesWithVat, serviceConfig, serviceType, visibleInMarketPlace |
+| PlanChange | A plan after a create, update or unpublish, and whether the change has applied | changeStatus, plan |
+| PlanChangeStatus | Whether the change applied, waits for Monta's approval, or applies on a later date |  |
+| PlanPrice |  | currency |
+| PlanServiceConfigCustom |  | additionalFeeAbsolute, additionalFeePercentage, additionalStartingFee |
+| PlanServiceConfigTaxRefund |  | additionalFeeAbsolute, additionalFeePercentage, payoutPerKwh, priceIncludesVat |
+| PlanType | The kinds of plan a partner can create, as the Hub creates them; \[serverPath\] is the server's create route. |  |
+| PlansStats |  | totalMonthlyRevenue |
+| PowerLimitScheduleItem |  | dayOfWeek, endTime, powerLimitW, startTime |
+| Powerfox |  | deviceId |
+| Powerfox_1 |  | result |
+| Powerfox_2 |  | password, username |
+| PreAuthAmountInput | An amount as an integer in units of 10\^-\[decimals\] of the operator's currency, e.g. | amount, decimals |
+| PreAuthEstimate |  | bufferKwh, bufferPercentage, isDefault, kwh |
+| PreAuthEstimate_1 |  | bufferPercentage, bufferWh, energyWh, incremental, isDefault |
+| PreAuthIncremental |  | finalRaise, firstHoldFactor, maximumHoldMultiplier, raiseThresholdPercentage |
+| PreAuthIncremental_1 |  | finalRaise, firstHoldFactor, maximumHoldMultiplier, raiseThresholdPercentage |
+| PreAuthPaymentTerminal |  | raises |
+| PreAuthScenario | Who pays and how, which decides the settings that size a pre-auth. |  |
+| PreAuthScenario_1 | Who pays and how, which decides the settings that size a card pre-authorization. |  |
+| PreAuthSettings |  | estimate, feeAmount, operatorId, scenario, walletBalanceCap |
+| PreAuthWalletBalanceCap |  | inForce, inherited, source, value |
+| PreviewOutreachRequest | An audience to count before sending to it. | audience, category |
+| Price |  | start |
+| PriceGroup |  | appliedTo, createdAt, id, isRegulated, masterPrice, name, tariffs, type |
+| PriceGroupAppliedTo |  | chargePoints, sites, teamMembers |
+| PriceGroupApply |  | scope, status |
+| PriceGroupApplyScope | What an apply run was started for. |  |
+| PriceGroupApplyStatus | Where an apply run is. |  |
+| PriceGroupTag |  | createdAt, name |
+| PriceGroup_1 |  | name |
+| PriceItem |  | currencyId, endTime, pricePerKWh, startTime |
+| PriceSimulation |  | chargePointId, currency, notIncluded, priceGroup, sessions |
+| PriceSimulationRequest |  | chargePointId, sessions |
+| PriceSimulationSampleSession |  | chargingMinutes, kwh, start |
+| PriceSimulationSession |  | breakdown, fullyChargedAt, kwh, start, total, unpluggedAt |
+| PriceSpecification |  | specifications |
+| PricesForecast |  | currency, forecasts, operator, priceGroup |
+| PricesForecastEntry |  | name, pricePerKwh, time |
+| Pricing |  | dynamicPricing, endAtFullyCharged, id, master, price, type, updatedAt, vat |
+| PromotionAllowance |  | promotionCode |
+| PromotionAllowanceDiscount |  | max, used |
+| PromotionAllowanceEnergy |  | maxKwh, remainingKwh, usedKwh |
+| PromotionCode |  | amount, amountFormatted, autoRedeemOnSignup, code, description, id, type |
+| PromotionCodeBalance | What a driver can still be given on one of your money-capped promotion codes they redeemed | promotionCodeId, remainingDiscountAmount |
+| PromotionCodeBalanceStatus | Where a redemption stands against its promotion code's money cap. |  |
+| PromotionCodeBulkResult |  | created, skippedExistingCodes |
+| PromotionCodeCharge | A charge a promotion code discounted. | id |
+| PromotionCodeRedemption | A user's redemption of a promotion code, with the discount it has given and can still give | id, promotionCodeId, status, userId |
+| PromotionCodeWebhook | A step in a promotion code's life: the code, and the redemption and charge when the step has them | promotionCode |
+| PublicChargePoint |  | chargePointOperatorName, evseId, location |
+| PublicHoliday |  | countryId, date, isHoliday, isPublicHoliday, operatorId |
+| PublicOperator |  | allowNonAdminChangeRequests, defaultRoamingForChargeKeys, features, hasApiAccess, hasFleetAccess, hasVatNumber, id, identifier, isFrozen, isParent, isWhiteLabel, name, recordsMarketingConsent |
+| PublicOperatorFeatures |  | bilateralAgreement, theme |
+| PublicOperatorReference |  | id |
+| PublicSite | A site as anyone on the network sees it on the Monta map: only its public charge points, with the price span across them. | amenities, chargePoints, id, isOwnedByCaller, isPublic, name, operator, supportsAppStart |
+| PublicSiteChargePoint |  | connectorLabels, id, state |
+| PublicSiteChargePointState | A charge point's state as the public network sees it |  |
+| PublicSiteCurrency |  | decimals, identifier |
+| PublicSiteOperator |  | id, name |
+| PublicSitePrice | The span of what a visiting driver pays across the public charge points. | currency, isEstimate |
+| PublicSiteRating |  | average, count |
+| PublicUser |  | displayName, id |
+| PushPricesRequest |  | overlay, prices |
+| PutEmpPolicyCostCenter |  | costCenterId |
+| PutEmpPolicyNetworkRule |  | countries, parties, partyListMode |
+| ReasonDto |  | id, identifier, priority, reason, type |
+| Receipt |  | createdAt, entries, id, totalAmount, vat, version |
+| ReceiptEntry |  | amount, subAmount, title |
+| RecurringPeriod |  | dayOfWeek, endHour, endMinute, groupId, id, isHoliday, price, startHour, startMinute, tariffId |
+| RedeemPromotionCodeDto |  | promotionCodeId, userId |
+| RegisterComplianceRequest | French tax compliance data for an existing team or operator. | fiscal_registration |
+| RegisterGermanyComplianceRequest |  | company, compliance_identifiers, fiscal_registration |
+| RegisterNorwayComplianceRequest | Norwegian tax compliance data for an existing team or operator: the organisation number that finds the company in Brønnøysundregistrene, and the company's declaration. | compliance_identifiers, fiscal_registration |
+| RegularHours |  | periodBegin, periodEnd |
+| RegularHoursRequest |  | periodBegin, periodEnd |
+| RegulatedRate |  | name, tariffId |
+| RemoteCommand | One remote command Monta was asked to send to a charge point, and who asked for it | command, id, metadata, requestedAt, sender |
+| RemoteCommandSender | Who asked Monta to send the command | type |
+| RemoteCommandSenderType | Who asked Monta to send the command: `user` for a person signed in to the Hub or the Monta app, `api-key` for a Partner API key, and `system` for any other caller Monta recorded. |  |
+| RemoteCommandType | The command Monta was asked to send to the charge point: `start-charge` and `stop-charge` start and stop a charge remotely, `reboot` restarts the charge point, `unlock` releases its cable, `sync-charge-keys` pushes its local list of charge keys, and `update-firmware` asks it to install new firmware. |  |
+| RemoveOperatorListExclusions |  | entityIds |
+| ReportDto |  | createdAt, id, imageUrls, operatorId, relationId, relationType, state |
+| ResendRoamingConnectionCdrs |  | periodFrom, periodTo |
+| ResetChargePoint |  | type |
+| ResetChargePointConfirmation |  | status |
+| ResolveAllOperatorListProposals | Accept or reject every pending proposal of a filter list. | decision |
+| ResolveOperatorListProposals | The pending proposals of a filter list to accept or reject. | decision, proposalIds |
+| RevenueShareAgreement |  | code, status |
+| RevenueShareCalculation |  | id |
+| RevenueShareCalculationSession |  | calculationId, policyType |
+| RevenueSharePolicy |  | code, kind, moneyFlow, name, policyType, policyValue, seller, status |
+| RevenueShareSettlement |  | id, status |
+| RevenueShareUnpaidShareTotal |  | amount, currency |
+| RevenueShareUnpaidShares |  | totals |
+| RoamingCdrDelivery | Whether the CDR Monta sent for a roaming charge on your charge points reached each roaming partner. | chargeId, ocpiSessionId, partners |
+| RoamingCdrDeliveryBatch | CDR delivery for each charge asked for that has an OCPI CDR Monta sent. | data, missingChargeIds |
+| RoamingCdrDeliveryBatchRequest | The charges to read CDR delivery for, 1 to 200 at a time. | chargeIds |
+| RoamingCdrDeliveryEvent | What happened to a CDR Monta sent to a roaming partner on your behalf. | attempts, cdrId, partnerCountryCode, partnerPartyId |
+| RoamingCdrPartnerDelivery | The CDR's delivery to one roaming partner. |  |
+| RoamingCdrRepush | What came of asking to send a charge's CDR again. | chargeId, result |
+| RoamingCdrResendOutcome | Why a session's CDR was not queued. |  |
+| RoamingCdrResendSkip | A session in the period whose CDR was not queued. | outcome, sessionIdentification |
+| RoamingConnection | A self-managed OCPI connection between your operator and one roaming partner. | countryCode, createdAt, id, partyId, role, state |
+| RoamingConnectionHealth | When the partner's tokens, locations and tariffs last changed or were last pulled, and any pull still open. | openPulls, state |
+| RoamingConnectionLog | One OCPI message or event on a roaming connection. | id, occurredAt |
+| RoamingConnectionModuleAction |  | module |
+| RoamingConnectionOpenPull | A pull of the partner's data that is still open. | module, status |
+| RoamingConnectionRun | One pull, push, token import or CDR resend on a roaming connection, and what came of it. | id, status |
+| RoamingConnectionRunStarted | The run that started; read it with `GET /roaming-connection-runs/{runId}`. | runId |
+| RoamingExclusiveAgreement | An exclusive agreement of your operator: the accounts it covers have their roaming charge points published only to the agreement's eMSPs. | allAccounts, allEmsps, emspCount, id, status, teamIds |
+| RoamingExclusiveAgreementAccounts | The accounts an exclusive agreement covers, replacing its list. | teamIds |
+| RoamingOcpiPublication | Which OCPI partners should hold the charge point now. | audience, receivers |
+| RoamingOcpiTariff | The OCPI tariff the partner sent, as the partner identifies it. | id |
+| RoamingOutboundTariff | A tariff a roaming partner (CPO) sent Monta, which your drivers pay at the partner's EVSEs, as the price group Monta keeps for it. | fees, id, name, ocpiTariff, tariffs, type |
+| RoamingOutboundTariffParty | The roaming partner (CPO) that sent the tariff. | id |
+| RoamingParty | A roaming partner's OCPI party. | countryCode, partyId |
+| RoamingPublication | Where a charge point is published to roaming partners, and why. | chargePointId, countryFilteredPartners, exclusive, exclusiveAgreements, hubjectPublished, readyForRoaming, roaming |
+| RoamingPublicationAgreement | An exclusive agreement covering the charge point: only its eMSPs receive the charge point. | allEmsps, emsps, id |
+| RoamingTariffModifier | A price change that roaming tariff rules apply to a partner's price. | amountAc, amountDc, name, type |
+| RoamingTariffRule | Which tariff modifier applies to which of your drivers at which partner. | managementType |
+| RoamingTokenImport | A pull of a partner's tokens into a staged import. | connectionId, id, startedAt, status |
+| SaveChargerClaimMatch | Which serials a rule claims. | type |
+| SaveChargerClaimRule | The whole rule, on create and on update. | match, name, operatorTeamSettingId |
+| SaveShopProduct |  | fulfillment, prices, title, unit |
+| SavedPaymentMethod |  | type |
+| Saveeye |  | deviceId |
+| SaveeyeMqtt |  | deviceId |
+| Saveeye_1 |  | result |
+| Schedule |  | createdAt, entryCount, id, name, teamId, timezone, visibility |
+| ScheduleEntry |  | dayOfWeek, from, id, to |
+| ScheduleOverride |  | endDay, endTime, startDay, startTime, type |
+| ScheduledPaymentMethodUpdate |  | appliesAt, paymentMethod |
+| SecondaryFeeCapCeiling | The most an operator's EVSEs may raise their per-session secondary fee cap to, next to the cap of the operator's country that applies when an EVSE sets none. | operatorId |
+| SecondaryFeeCapCountryDefault |  | cap, countryId |
+| SecondaryFeeCapCurrency |  | decimals, identifier |
+| SecondaryFeeCapMoney |  | amount, currency |
+| SendFieldServiceJobToPartner | The key of this send; the body is optional. |  |
+| SendMessageRequest | A message to send to one of your users. | body, channels |
+| SendOutreachRequest | One message to send to an audience of your users. | audience, body, category, channels |
+| SendWelcomeEmail |  | items |
+| SendWelcomeEmailItem |  | userId |
+| SendWelcomeEmailResult |  | data, meta |
+| ServicePeriod | A charge point (EVSE) taken out of service on purpose, with the reason why. | chargePointId, id, isOverdue, isRetroactive, revision |
+| ServicePeriodCreateResult |  | chargePointId |
+| ServicePeriodEnded |  | chargePointStillOutOfService, servicePeriod |
+| ServicePeriodNote |  | id |
+| ServicePeriodUser |  | id |
+| ServicePeriodsCreated |  | results |
+| SetChargingProfile |  | connectorId, profile |
+| SetChargingProfileConfirmation |  | status |
+| SetDefaultTeam |  | teamId |
+| SetManualChargeIntentRequest |  | priority, type |
+| SetNodeExternalPowerLimitRequest |  | expiresAt, limitW |
+| SetNotificationsPause |  | items |
+| SetNotificationsPauseItem |  | pausedUntil, userId |
+| SetNotificationsPauseResult |  | data, meta |
+| SetPayterScreenTemplateTerminals |  | terminalIds |
+| SetSiteActiveRequest |  | isActive |
+| SetSiteRequest |  | comment, name, siteConfig |
+| SetTeamChargeIntentRequest |  | type |
+| SetUserChargeIntentRequest | Charge intent for a user. | type |
+| Settings |  | circuitSettings, fuseProtectionSettings, peakProtectionSettings, solarChargingSettings |
+| SettingsChangeLogEntry |  | action, comment, createdAt, entityId, entityType, id, siteId |
+| ShellyMeterIntegration |  | timeoutSeconds, topicPrefix |
+| ShopOrder |  | contact, lines, shippingAddress |
+| ShopOrderLine |  | title |
+| ShopProduct |  | prices, title |
+| SignatureExplanation |  | receivedPayloadBytes, receivedPayloadString, signature, signature256, signature256Algorithm, signature256Header, signature256SignedPayload, signature256Timestamp, signatureAlgorithm, signatureHeaderSent, signatureWithPrefix, webhookSecret, webhookSecretBytes |
+| SignedData |  | endMeter, format |
+| SignedDataFormat | Enumerate the possible charge signed data formats |  |
+| SimCardMonthlyUsage | The data a SIM card used in one month (UTC). | dataUsedMb |
+| SimCardNetwork | The SIM card on the mobile network, as its app last sent it. |  |
+| SimCardNetworkStatus | The SIM card's state on the mobile network, as its provider last saw it. | status |
+| SimCardUpsert | What your app knows about a SIM card. |  |
+| SimCard_1 | A SIM card of one of your operators. | createdAt, iccid, id, source, updatedAt |
+| SimpleTeamMemberDto |  | id |
+| Site |  | connectors, createdAt, driverSupportVisibility, location, name, updatedAt, visibility |
+| SiteAmenities |  | data |
+| SiteAmenitiesUpdate |  | amenities |
+| SiteBusySocLimit | The site's busy SoC limit rules: the busier the site's DC charge points have been, the lower the default SoC limit they set on them. | enforced, occupancyWindowMinutes, rules |
+| SiteBusySocLimitUpdate |  | rules |
+| SiteConfig |  | rampUpProtectionEnabled |
+| SiteConfigRequest |  | defaultChargeIntent, gridConnectionType, rampUpProtectionEnabled, subPrioritization, timeZoneId, vehicleAwareRampUpDurationSeconds |
+| SiteEnergyMix | Energy mix information for a site | energy_sources, environ_impact |
+| SiteImages |  | images |
+| SiteLayout | Where a site's charge points stand, as the Hub's location layout draws them: a grid of stalls laid over a satellite map or a schematic, with references such as entrances and payment terminals. | background, columns, placements, references, rows |
+| SiteLayoutBackground | * `map` - a satellite map, with stalls placed by `lat`/`lng` |  |
+| SiteLayoutPlacement | One charge point's stall on the grid | chargePointId, column, row |
+| SiteLayoutReference | A landmark drawn on the layout, such as an entrance | id, kind, label |
+| SiteLayoutReferenceEdge | The grid edge a landmark sits on |  |
+| SiteLayoutReferenceKind | What a landmark on the layout is |  |
+| SiteLayoutResponse |  | layout |
+| SiteLayoutUpdate |  | layout |
+| SiteListItem |  | chargePointIds, comment, currentPowerW, id, isActive, name, numberOfEvses, numberOfSubgroups, operatorId |
+| SiteOccupancies |  | data |
+| SiteOccupancy | One measurement of how occupied a site's DC charge points were | chargePointCount, chargingStationCount, measuredAt, occupancyPercent, occupancyWindowMinutes, visibility |
+| SiteOccupancyVisibility | * `public` - the site's public DC charge points |  |
+| SiteRoamingPublication | Where each charge point of a site is published to roaming partners. | data, siteId |
+| SiteStatisticsDto |  | fromDate, sessionSuccessRate, toDate, totalEnergyConsumed, totalSessions |
+| SiteTaxChargeComponent | * `energy` |  |
+| SiteTaxJurisdictionLevel | * `federal` |  |
+| SiteTaxLine | A tax rate on a site: charges at the site's charge points carry it, within the conditions the line sets | endsOn, excludedComponents, id, jurisdictionLevel, jurisdictionName, minEvsePowerKw, source, sourceRetrievedAt, startsOn, taxRate |
+| SiteTaxLineUpdate | One line to put on the site: an existing tax rate by `taxRateId`, or a new one in `newTaxRate` | source |
+| SiteTaxRate | A tax rate of the site's account or operator, as the Hub's tax rates list shows it | amount, description, id, ownerId, ownerType, rateType, taxType |
+| SiteTaxRateOwnerType | * `team` - the account |  |
+| SiteTaxRateType | * `percentage` - percentage points of the charge |  |
+| SiteTaxSource | * `manual` - entered by hand |  |
+| SiteTaxType | * `state-sales-tax` |  |
+| SiteTaxes |  | data |
+| SiteTaxesUpdate |  | taxes |
+| Site_1 |  | comment, id, isActive, name, operatorId |
+| Slice_TariffRecurringPeriodDto_ |  | content, empty, numberOfElements, offset, pageNumber, pageable, size |
+| SnoozeAlert | Snoozes an alert. |  |
+| SolarChargingSettings |  | batteryProtectionEnabled, batteryProtectionLockTimeMinutes, minSurplusCurrentForChargingA, solarChargeByDefault, solarChargeGracePeriodSeconds, solarChargingEnabled |
+| SolarChargingState |  | solarChargeOperationalState |
+| SolarForecast |  | items |
+| SolarForecastItem |  | endTimestamp, solarProductionW |
+| SolarForecastRequest |  | timeStart |
+| SolarForecastResponse |  | forecast |
+| SolarInverter |  | result |
+| SolarPanel |  | azimuth, declination, integrationUuid, latitude, longitude, peakProductionKw, productionModifier |
+| SolarPanel_1 |  | result |
+| SolarPanel_2 |  | azimuth, declination, peakProductionKw, productionModifier |
+| SolarPanel_3 |  | azimuth, declination, externalId, id, latitude, longitude, nodeId, peakProductionKw |
+| Sort |  | orderBy |
+| Sort.Order |  | ascending, direction, ignoreCase, nullOrdering, property |
+| SpendCapUsage |  | limit, remaining, spendingLimitId, spendingLimitName, used |
+| SpendingLimit |  | id, name, operatorId, spendCaps, spendCapsEnabled |
+| SpendingLimitAssignment |  | id, spendingLimitId, subjectId |
+| SpendingLimitAssignmentCharge | A charge the subject completed, or one a spending limit refused. | energyKwh, startedAt |
+| SpendingLimitCapUsage |  | limit, remaining, used |
+| SpendingLimitCappedCharge |  | chargeId, evaluatedAt, id |
+| SpendingLimitChargeCountUsage |  | limit, resetsAt, used |
+| SpendingLimitConcurrentChargesUsage |  | active, limit |
+| SpendingLimitRejection |  | id, message, occurredAt, reason, spendingLimitId, spendingLimitName, subjectId |
+| SpendingLimitSpendCap |  | amount, rolloverPeriods |
+| SpendingLimitSpendCapInput | One spend cap of a spending limit being written, its amounts in minor units of the spending limit's currency. | amountMinor, period |
+| SpendingLimitSpendPoint | What the subject spent on one day, counted from midnight to midnight in the spending limit's time zone, the calendar its spend caps reset on | spentOn |
+| SpendingLimitSubjectPressure |  | assignmentId, limit, spendingLimitId, subjectId, used |
+| SpendingLimitSummary |  | blockedCount, governedCount, healthyCount, measuredCount, measurementComplete, overCount, topPressure, warningCount |
+| SpendingLimitUsage |  | spendCaps |
+| SpendingLimitWarning |  | id, limit, occurredAt, percentUsed, spendingLimitId, spendingLimitName, subjectId, thresholdPercent, used, windowStart |
+| SplitBillingItem |  | id, processed, teamId, userId |
+| SplitBillingSettlement |  | amount, status, total |
+| SponsorTeam |  | publicName |
+| SponsoredCharge | A reimbursed charge on a sponsored payout: what the payout pays for that charge | chargeId, sponsoredChargePointId, status |
+| SponsoredChargePoint |  | chargePoint, createdAt, payout, updatedAt |
+| SponsoredChargePointApprove |  | sponsoredChargePointIds |
+| SponsoredChargePointCostChangesReview |  | sponsoredChargePointIds |
+| SponsoredChargePointData |  | createdAt, location, updatedAt |
+| SponsoredChargePointReject |  | sponsoredChargePointIds |
+| SponsoredChargePointWaitingMember | A team member or invite enrolled in home reimbursement, by their own setting or their member group's, who has no sponsored charge point on that team yet | id, status, team, type |
+| SponsoredChargePointWaitingMemberGroup | A member group (team member profile), by id and name | id |
+| SponsoredChargePointWaitingMemberStatus | Why no sponsored charge point exists yet |  |
+| SponsoredChargePointWaitingMemberTeam | A team, by id and name | id |
+| SponsoredChargePointWaitingMemberType | What `id` refers to |  |
+| SponsoredChargeReject |  | reasonCode |
+| SponsoredChargeRejectionReason | Why a reimbursed charge is rejected |  |
+| SponsoredChargeStatus | Where a charge's reimbursement stands |  |
+| SpotPriceAdditionalPercentageComponentMetadata |  | type |
+| SpotPriceAdditionalPriceComponentMetadata |  | kwh, type |
+| SpotPriceComponentMetadata |  | type |
+| StartChargeRequest |  | chargePointId, payingTeamId |
+| StateOfCharge |  | source |
+| States |  | duration, percentage, state |
+| StaticLimit |  | enabled |
+| StaticLimit_1 |  | result |
+| StaticLimit_2 |  | enabled |
+| StripeSettings |  | mode |
+| Stromleser |  | deviceId |
+| Stromleser_1 |  | result |
+| Stromleser_2 |  | deviceId, pin |
+| Subscription |  | createdAt, customerType, state, updatedAt |
+| SubscriptionBillingPeriod | A billing period with start, end, and the amount in the subscription's currency. | amount, currency, end, start |
+| SubscriptionCancellationPreview | Preview of what would happen if the subscription was cancelled, without performing the cancellation. | endAt |
+| SubscriptionContact |  | displayName |
+| SubscriptionCoverage |  | cells |
+| SubscriptionCoverageCell |  | currentType, subscriptions, teamType |
+| SubscriptionCoverageSubscription |  | planService |
+| SubscriptionCustomerType | Enumerate the various subscription customer types |  |
+| SubscriptionPurchase |  | createdAt, currency, subscription, type |
+| SubscriptionPurchasePaymentAttempt |  | attemptedAt, status |
+| SubscriptionPurchasePaymentAttemptStatus | Outcome of a payment attempt. |  |
+| SubscriptionPurchasePaymentFailureCode | Why a payment attempt failed. |  |
+| SubscriptionPurchasePaymentStatus | Where the purchase's payment stands. |  |
+| SubscriptionPurchaseTypeDto | Enumerate the possible purchase types for subscription purchases |  |
+| SubscriptionPurchaseUnit |  | resourceType |
+| SubscriptionPurchaseUnitResourceType | What a subscription purchase billed for. |  |
+| SubscriptionReconciliation | Refund or final purchase preview attached to a cancellation. | currentBillingPeriod, reconciliationPeriod, type |
+| SubscriptionServiceConfigCustom |  | additionalFeeAbsolute, additionalFeePercentage, additionalStartingFee, serviceType, subscriptionAdditionalFeeApplicationScope |
+| SubscriptionServiceConfigTaxRefund |  | additionalFeeAbsolute, payoutPerKwh, priceIncludesVat, serviceType |
+| SubscriptionStateReason | Why a subscription is not live: why it is paused, or what a pending subscription waits for. |  |
+| SubscriptionStatsDto |  | active_count, cancelling_count, paused_count, pending_count, total_unpaid_amount, unpaid_count |
+| SubscriptionValidityPeriod | The validity period of the subscription, with optional from (start) and to (end) dates. |  |
+| TariffComplete |  | active, area, countryAreaId, countryId, createdAt, currencyId, description, externalId, id, name, pricesWithVat, tariffType, timeZone, zipCodes |
+| TariffComponentMetadata |  | type |
+| TariffDto |  | area, createdAt, description, externalId, name, tariffType, timeZone, zipCodes |
+| TariffPeriodGroup |  | activeFrom, activeTo, description |
+| TariffPeriodGroup_1 |  | activeFrom, activeTo, description |
+| TariffPriceResolution | Time granularity of a dynamic price entry. |  |
+| TariffPriceSource | Origin of a dynamic price entry. |  |
+| TariffRecurringPeriod |  | dayOfWeek, price |
+| TariffRecurringPeriodCreateRequestDto |  | dayOfWeek, endHour, groupId, price, startHour, tariffId |
+| TariffWebhookPayload | A tariff as the v2 team tariff read returns it, sent by the tariffs webhook. | periodGroups, tariff |
+| TaxRefund | A tax refund paid under one of your subscriptions | amount, amountPerKwh, createdAt, diffKwh, id, operatorId, subscriptionId, totalKwh, updatedAt |
+| Team |  | address, createdAt, currency, id, isFrozen, joinCode, name, paymentMethod, type, updatedAt, userId |
+| TeamAutoWithdrawalOutcome | What happened to one team: |  |
+| TeamAutoWithdrawalReason | Why a team got its result: |  |
+| TeamAutoWithdrawalResult |  | autoWithdrawNextAt, reason, result, teamId |
+| TeamAutoWithdrawalSummary |  | alreadyOff, alreadyOn, disabled, enabled, failed, ineligible, invoiceWithdrawConflict, noBankAccount, notYours, requested |
+| TeamChargePointsCreated | The server's bulk add answers \`{data: \[...\]}\` without pagination; the gateway keeps that shape. | data |
+| TeamChecklistItem |  | context, key, status |
+| TeamCountryChangePreview |  | convertsWallet, currentCountry, currentCurrency, newCountry, newCurrency, teamId |
+| TeamCountryChangeRefusal |  | code |
+| TeamCountryChanged |  | country, currency, teamId |
+| TeamCountryReference |  | id |
+| TeamCurrencyReference |  | id, identifier |
+| TeamDeletionReadiness |  | checks, isDeletable, teamId |
+| TeamDto.TeamCategoryDto |  | identifier, name |
+| TeamDto.TeamTagDto |  | name |
+| TeamEmailDomain |  | addDirectly, domain, id, joinedMemberCount, teamId, usedForSso, verification |
+| TeamEmailDomainMemberGroup |  | id |
+| TeamEmpPolicy |  | components, id, name |
+| TeamEmpPolicyResponse |  | empPolicy |
+| TeamEvseGridStatusV2Response |  | id, isSubscribed, name, status |
+| TeamGridBulkFailure |  | chargePointId, errorCode, message |
+| TeamGridBulkResult |  | failed, succeeded |
+| TeamGridStatusV2Response |  | description, isSubscribed, name, subscribeCta, subscribedCount, subscribedCountText, title, totalCount, unsubscribeCta, unsubscribeDialogBody, unsubscribeDialogConfirm, unsubscribeDialogTitle |
+| TeamJoinCode |  | autoAcceptRequests, code, id, joinedMemberCount, paysPublicPrice, pendingRequestCount, replacesDefaultCode, teamId |
+| TeamJoinCodeReference |  | id |
+| TeamMember |  | access, canPayForChargesCountryIds, chargePointIds, id, role, state, teamWalletChargePaymentType |
+| TeamMemberAccess | definitions: |  |
+| TeamMemberFeeDto |  | monthlyPrice, name |
+| TeamMemberProfile |  | id, name, role, teamWalletChargePaymentType |
+| TeamMemberProfileMembersPreview | What the same update of a member group's members would change. | chargeKeysChanging, membersAffected, membersWithReimbursements, reimbursementsChanging, reimbursementsEnding |
+| TeamMemberSpending |  | spendCaps, teamId, teamMemberId |
+| TeamOnboardingResult |  | status |
+| TeamOwnershipTransferReadiness |  | checks, isMovingOperator, isOwnerFixed, isTransferable, teamId |
+| TeamOwnershipTransferred |  | teamId |
+| TeamSettings |  | autoAcceptInvitationRequests, autoGenerateChargePointGroups, invoiceWithdraw, joinCode, selfRegisterChargeKeys, showMembersOnApp, teamId |
+| TeamSubscriptionStateCount |  | count, state, stateReason |
+| TeamTypeChangeReadiness |  | checks, currentType, isChangeable, teamId |
+| TeamTypeChanged |  | teamId, type |
+| TeamWalletChargePaymentType | On which chargers is the team member allowed to pay with Team Wallet? |  |
+| ThemeCreate |  | app_image, app_primary_color, app_secondary_color, name, portal_image, portal_primary_color, portal_secondary_color |
+| ThemeDto |  | logoUrl, name, operator, primaryColor, secondaryColor, title |
+| ThemeOperatorDto |  | identifier |
+| ThirdPartyIntegrationStatusDto | Status of a single third-party integration |  |
+| ThirdPartyIntegrationsDto | Status of third-party integrations for the calling operator | allStar |
+| TimePeriod |  | dailyPerformance, date |
+| Token |  | accessToken, accessTokenExpirationDate, refreshToken, refreshTokenExpirationDate |
+| TransferTeamOwnership |  | operatorId |
+| TriggerMessage |  | requestedMessage |
+| TriggerMessageConfirmation |  | status |
+| TriggerMessageType | The message to ask the charging station for: `status-notification` (the status of a connector, or of the charging station and each connector), `meter-values` (the latest meter values), `heartbeat`, `boot-notification`, `firmware-status-notification` (where a firmware update stands) or `diagnostics-status-notification` (where a diagnostics upload stands; sent as `LogStatusNotification` on OCPP 2.0.1). |  |
+| UpdateAdvenirPublishSettings | Enrol this charge point in the French ADVENIR programme, or withdraw it. |  |
+| UpdateAutoStart | Request body for changing auto-start state | state |
+| UpdateBankAccount |  | type |
+| UpdateBusinessSignupLink | Turns the operator's business sign-up on or off | enabled |
+| UpdateChangeLogComment |  | comment |
+| UpdateChargeKeyLimitCeilings | A sub-operator's charge key limit maximums, all three replaced at once. |  |
+| UpdateChargePointPreAuthSettings |  | feeAmount |
+| UpdateChargePointPublishSettings | Update payload for charge point publish settings. |  |
+| UpdateChargePointSecondaryFeeCap |  | amount |
+| UpdateChargingRule |  | isActive, isSponsored, name, settings, type |
+| UpdateEvseRequest |  | updateExternalPowerLimit |
+| UpdateFeatureGroupRequest | A change to a feature group: only the fields sent change. |  |
+| UpdateFieldServiceJob | The job details to change; a field left out keeps its value. |  |
+| UpdateFirmware |  | location |
+| UpdateLocalPaymentTerminalDto |  | idTag, idTagPrefix, name, payingTeamId |
+| UpdateNayaxPaymentTerminal |  | serial |
+| UpdateOperatorList |  | name |
+| UpdateOperatorListItems |  | action, items |
+| UpdateOperatorTeam |  | operatorTeam |
+| UpdatePlan | Only the fields sent are changed; a field left out keeps its value. |  |
+| UpdatePowerLimitScheduleRequest |  | powerLimitSchedule |
+| UpdatePreAuthSettings | A change to an operator's pre-auth settings for one scenario: only the fields sent change, and \`null\` clears one. |  |
+| UpdatePriceGroupDiscount | A change to a price-group discount: only the fields sent change. |  |
+| UpdateProfileMembersAction | Action to perform on team members in the profile |  |
+| UpdateProfileMembersDto |  | action |
+| UpdateRfidChargeIntentRequest |  | scheduleOverrides |
+| UpdateScheduleEntry |  | day_of_week, from, to |
+| UpdateSpendingLimit | A change to a spending limit: only the fields sent change. |  |
+| UpdateSubscription |  | discountAbsolute, discountPercentage |
+| UpdateTariffRequest |  | active, area, countryId, currencyId, description, externalId, name, pricesWithVat, timeZone |
+| UpdateTeamMemberFeeDto |  | monthly_price, name |
+| UploadedAppIcon |  | id, url, value |
+| UpsertChargePointTicket | Creates or updates the reference to an external ticket on a charge point. | status, title |
+| User |  | id |
+| UserActiveDays |  | dates, from, to |
+| UserConsents |  | marketing, terms |
+| UserDeletionCheck |  | context, key, status |
+| UserDeletionReadiness |  | checks, outcome |
+| UserMarketingConsent |  | status |
+| UserPromotionCodeBalances | A driver's redemptions of your money-capped promotion codes that still have discount left | promotionCodes, userId |
+| ValidateCodeRequestDto |  | code |
+| VehicleBrand |  | name |
+| VehicleConnector |  | name, slug |
+| VehicleModel |  | brand, connectors, displayName, model |
+| VehicleModelFamily | The model a vehicle model's version belongs to, such as ID.3 | name |
+| Vehicle_1 |  | id |
+| Vehicle_2 |  | chargeIntent, vehicleIdTag |
+| VerificationOutcome | Whole-charge verification verdict, ordered by how much attention it demands: `flagged` > `inconclusive` > `noted` > `verified`. |  |
+| VerificationResult |  | category, details, detectedAt, id, outcome, outcomeLabel, resultKey, resultType, resultVersion, severity |
+| VioconMeterIntegration |  | meterIdentifier, timeoutSeconds |
+| VisibilityType | definitions: |  |
+| Wallet |  | ownerType |
+| WalletTransaction |  | createdAt, fromCurrency, group, kind, state, toCurrency |
+| WalletTransactionAggregateAccount |  | lines, teamId |
+| WalletTransactionAggregateAmount |  | amount, currency |
+| WalletTransactionAggregateCurrency |  | decimals, identifier |
+| WalletTransactionAggregateLine |  | category, chargeCount, direction, grossAmount, id, kind, netAmount, taxTreatment, transactionCount, vatAmount, vatPercentage |
+| WalletTransactionAggregateLineTransaction |  | completedAt, grossAmount, netAmount, transactionId, vatAmount |
+| WalletTransactionLegalDocument |  | issuer |
+| WalletTransactionTaxBreakdown |  | taxTypeCode |
+| WalletTransactionTaxDetails |  | breakdown, currency |
+| WalletTransactionWebhookPayload | A wallet transaction as the wallet-transactions webhook sends it: the default-version transaction plus the beta classification fields. | createdAt, fromCurrency, group, kind, state, toCurrency |
+| WebhookConfig |  | eventTypes, webhookSecret, webhookUrl |
+| WebhookEntry |  | createdAt, eventType, payload, status |
+| WebhookEntryPayload |  | entityType, eventType |
+| WebhookReplayCancelResult | What a cancel put back to failed. |  |
+| WebhookReplayPreview | How many failed entries a replay with the same filters would queue now. |  |
+| WebhookReplayProgress | Your latest replay's progress. |  |
+| WebhookSecretRotationResult | Your new webhook secret, returned this once only. | webhookSecret |
+| WebhookSwitchResult | Whether your webhooks are on. |  |
+| WebhookTestResult | What your webhook endpoint answered to a test request. | responseBody, sentAt |
+| WebhookTestTls | The TLS session of a test request to your webhook endpoint. | protocol |
+| WelcomeEmailItemResult |  | status |
+
+## v2
+
+| Name | Description | Required fields |
+|---|---|---|
+| AddAutoRedeemPromotionCode | The promotion code to add to the operator's app's auto-redeem list, by its code string. | code |
+| AddChargePointAllowedToken |  | identifier |
+| AddVehicleUser |  | userId |
+| AdditionalPricing |  | type, value |
+| Address |  | address1, city, zip |
+| AdvenirPublishSettings | Enrolment of this charge point in the French ADVENIR programme. |  |
+| AfirChargePointDto |  | connectors, evseId, id, isAvailable, isOperational, location, openingHours |
+| AfirChargePointDto.OpeningHours |  | openTwentyFourSeven |
+| AfirChargePointDto.OpeningHours.Schedule.OpeningHourEntry |  | from, to |
+| AiDiagnosticsBasedOn |  | chargeIds, chargePointIds, siteIds |
+| AiDiagnosticsFindings |  | issues, summary, undetermined |
+| AiDiagnosticsIssue |  | description, evidence |
+| AiDiagnosticsJob |  | createdAt, jobId, status |
+| AiDiagnosticsRequest |  | question |
+| Alert | An operational alert aggregating one or more issues for your operator. | id, scope, status, type |
+| AlertComment | A comment left on an alert or an issue. | authorName, body, createdAt, id |
+| AlertCount | How many of an operator's alerts are not yet resolved. |  |
+| AlertDetail | An alert with its member issues, delivery notifications and event-source breakdown. | chargePointCount, eventCount, id, isManual, issueCount, issues, notifications, operatorId, scope, sources, status, type |
+| AlertEvent | A single raw event attached to an issue. | id, occurredAt, source, type |
+| AlertEventFrequencyBucket | Number of events in one day-bucket. | start |
+| AlertNotification | One Monta workflow run triggered by this alert. | channels, id, outcome, triggeredAt, workflowName |
+| AlertNotificationRule | A rule that notifies people about your operator's alerts. | channels, createdAt, externalEmails, filter, id, name, recipients, triggers, updatedAt |
+| AlertNotificationRuleCriterion | One condition an alert must meet. | field, op, values |
+| AlertNotificationRuleFilter | Which alerts a rule applies to. |  |
+| AlertNotificationRuleInput | A whole notification rule. | name, recipients, triggers |
+| AlertNotificationRulePreview | Which of your operator's alerts with an event in the last 7 days a filter matches. | alerts |
+| AlertNotificationRulePreviewAlert | A recent alert a filter matches. | id, status, type |
+| AlertNotificationRuleRecipients | Who in your operator a rule notifies. | type |
+| AlertScope | What an alert or issue is about. | id, type |
+| AlertScopeInput | What a new alert or issue is about. | id, type |
+| Amenity |  | attribute |
+| AmenityRequest |  | attribute |
+| AmenityUpdate |  | attribute |
+| AppComponentStyleDraft |  | components |
+| AppComponentStyles |  | components, iconUrls |
+| AppliedPriceGroupTeam |  | appliedChargePointCount, appliedCostCount, appliedMemberCount, appliedRoamingCount, teamId, teamName, totalChargePointCount, totalMemberCount |
+| ApplyChargePoints |  | charge_point_ids |
+| ApplyPaymentTerminalSites |  | siteIds |
+| ApplyRevenueShareAgreement |  | policyCode, recipientTeamId |
+| ApplyTeamMemberFeeDto |  | team_member_ids |
+| AttachEvseRequest |  | chargingStationIdentity, connectorId, loadManagementDisabled, phaseSetup, zeroAllowed |
+| AuditEvent | An event describing a single action taken within the system by a user | action, entityId, entityType, id, metadata, operatorId, timestamp, user |
+| AuditEventSource | What initiated the action that produced the event | type |
+| AuthorizationLink |  | authFlow, authorizeLink, provider |
+| AutoRedeemPromotionCode | A promotion code the operator's own app redeems for every new user when they sign up. | code, id, name |
+| AutoStart | Auto-start status of a charge point | autoStart |
+| AutoStartStatus | Auto-start status values |  |
+| AutoStartUpdateState | Allowed values for the auto-start update body |  |
+| AvailableEvse |  | chargingStationIdentity, connectorId |
+| AvailableEvseList |  | evses |
+| BankAccount |  | createdAt, name |
+| BilateralAgreementAdjustmentType | The type of pricing adjustment applied by a managed bilateral agreement |  |
+| BilateralAgreementComponentMetadata |  | adjustmentType, type |
+| Breakdown |  | components, subTotalMasterPrice, subTotalPrice, subTotalSecondaryPrice |
+| BreakdownSummary |  | totalAdjustments, totalFees, totalMasterPrice, totalPrice, totalSecondaryPrice |
+| BulkCreatePromotionCode |  | amount, codes, name |
+| BulkCreateSubscription |  | planIds |
+| BulkCreateSubscriptionResult |  | status |
+| BulkCreateTeamChargePoints | One physical unit with several sockets: each socket becomes a charge point of the team, all sharing one OCPP identity at their own connector index. | chargePointModelId, chargePoints, name, ocppIdentity, visibility |
+| BulkInviteTeamMember |  | members |
+| BulkInviteTeamMemberItem |  | role |
+| BulkInviteTeamMemberResult |  | status |
+| BulkRebootChargePointDto |  | chargePointIds |
+| BulkRoamingConnectionRunError |  | errorCode |
+| BulkRoamingConnectionRunItem |  | action, connectionId |
+| BulkRoamingConnectionRunResult |  | connectionId, index, status |
+| BulkRoamingConnectionRuns |  | items |
+| BulkRoamingConnectionRunsMeta |  | failureCount, successCount |
+| BulkRoamingConnectionRunsResponse |  | data, meta |
+| BulkTeamAutoWithdrawal |  | enabled, teamIds |
+| BulkTeamAutoWithdrawalResult |  | results, summary |
+| BulkTeamChargePointSocket |  | ocppConnectorId |
+| BulkTeamOnboarding |  | onboardingSteps, teamIds |
+| BulkTeamOnboardingResult |  | results |
+| BulkUpdateChargePointDto |  | chargePointIds |
+| BusinessSignupLink | An operator's business sign-up setting: the public link where businesses ask for a professional account before signing up in the operator's app. | enabled |
+| BusinessSignupRequest | The company details a business left on an operator's business sign-up link, asking for a professional account | address1, city, companyName, countryName, email, id, zip |
+| BusySocLimitRule | From this occupancy up, the site's DC charge points get this default SoC limit | minOccupancyPercent, socLimit |
+| CancelFieldServiceJob | Why you cancel the job; the body is optional. |  |
+| Cdr |  | chargeEndedAt, chargeId, id, operatorId, payload |
+| CdrDispute | A roaming partner's dispute of a CDR Monta sent them. | countryCode, createdAt, externalChargeId, id, management, partyId, reason, status, updatedAt |
+| CdrDisputeEvent | One change to a dispute. | changedAt, field |
+| CdrDisputePartnerTotal | Disputes and their value for one partner and currency. | amount, countryCode, partyId |
+| CdrExportAccepted |  | message, status |
+| CdrExportRequest |  | email, from, to |
+| ChangeAvailability |  | connectorId, type |
+| ChangeAvailabilityConfirmation |  | status |
+| ChangeAvailabilityType | `operative` takes the connector or charging station back into service; `inoperative` takes it out of service, so no charge can start on it. |  |
+| ChangeLogCount |  | total |
+| ChangeTeamCountry |  | countryId |
+| ChangeTeamType |  | type |
+| Charge |  | costBreakdown, createdAt, emaidProviderId, humanReadableId, kwhPerHour, kwhPerMaxResolution, priceBreakdown, protocolData, publicChargePoint, rawState, state, transactionIds, type, updatedAt, user |
+| ChargeAuthToken |  | createdAt, identifier, type, updatedAt |
+| ChargeAuthTokenScanned |  | type, user |
+| ChargeAuthTokenScannedDto.User |  | email, firstName, id, lastName |
+| ChargeAuthentication |  | id, type |
+| ChargeBreakdown |  | chargeId, costBreakdown, priceBreakdown |
+| ChargeCdr | The OCPI CDR Monta sent or received for a roaming charge. | chargeId, direction |
+| ChargeCost |  | time |
+| ChargeEmissionFactorDto | One emission factor, with the published set it came from. |  |
+| ChargeHistoryItem |  | chargePointIdentity, connectorId, internalChargeId, nodeId, nodeName, ocppChargeId, startTime, status |
+| ChargeImpactBasisDto | The emission factors behind the figures above, as they stood when the charge ran. |  |
+| ChargeImpactReportDto | Estimated CO2 impact of a single charge. |  |
+| ChargeImport |  | items |
+| ChargeImportCurrency |  | decimals, identifier |
+| ChargeImportError |  | errorCode, message |
+| ChargeImportItem | A finished charge session from another system. | consumedWh, externalId, startedAt, stoppedAt |
+| ChargeImportItemResult |  | status |
+| ChargeImportPrice | An integer amount in its currency's units: an amount of 1250 with 2 decimals is 12.50. | amount, currency |
+| ChargeImportResult |  | data, meta |
+| ChargeImportStatus | `queued` for import; `valid` on a dry run, which queues nothing; `failed`, with its `error`. |  |
+| ChargeIntent |  | scheduleOverrides, type |
+| ChargeIntentInstance |  | intentSource, priority, target, type |
+| ChargeKeyBulkDryRun |  | identifiers |
+| ChargeKeyBulkDryRunResult |  | results |
+| ChargeKeyBulkDryRunResultRow |  | identifier |
+| ChargeKeyBulkIds |  | ids |
+| ChargeKeyBulkImport |  | chargeKeys |
+| ChargeKeyBulkImportError |  | message |
+| ChargeKeyBulkImportResult |  | created, errors |
+| ChargeKeyBulkResult |  | results |
+| ChargeKeyBulkRoamingPush | The charge keys queued for a push, and the ones left out, counted by reason. | pushedChargeKeyIds, skipped |
+| ChargeKeyBulkRoamingPushRequest | The charge keys to push to roaming partners. | chargeKeyIds |
+| ChargeKeyBulkRoamingPushSkipped | Requested charge keys left out of a bulk push, counted by reason. | blocked, heldByOtherEmsp, notFound, roamingDisabled |
+| ChargeKeyBulkUpdate |  | chargeKeys |
+| ChargeKeyBulkUpdateRow |  | id |
+| ChargeKeyContractId | The OCPI contract id roaming partners receive for a charge key. |  |
+| ChargeKeyDefaultLimits | The usage limits a new charge key on the team starts with, and in `max` the highest each may be set to. | max |
+| ChargeKeyIdentifierCheck |  | identifier, teamId |
+| ChargeKeyIdentifierCheckOutcome | `create`: a new charge key. |  |
+| ChargeKeyIdentifierCheckResult |  | result |
+| ChargeKeyIdentifierSource | `charge-key`: a charge key uses it. |  |
+| ChargeKeyInventoryLookupKey | `identifier`: the card's UID. |  |
+| ChargeKeyLimitAccountType | Which teams a set of charge key limits applies to |  |
+| ChargeKeyLimitCap | A set of charge key usage limit caps: the highest usage limits a charge key may be given. | max, recommended |
+| ChargeKeyLimitCeilingCurrency |  | decimals, identifier |
+| ChargeKeyLimitCeilingMoney |  | amount, currency |
+| ChargeKeyLimitCeilings | An operator's charge key limit maximums: the highest usage limits a charge key on the operator's business accounts may be given. | editable, effective, isSubOperator, maximums, operatorId |
+| ChargeKeyLimitSource | The team an inherited charge key limit is set on |  |
+| ChargeKeyLimitSources | The team each limit's inherited value comes from. |  |
+| ChargeKeyLimitUsage | A charge key's usage limits and what it has used of each. |  |
+| ChargeKeyRoamingConflict | A charge key's identifier that another eMSP also uses at the roaming partners, as the Hub shows it. | chargeKeyId |
+| ChargeKeyRoamingConflictParty | An OCPI party in a conflict, with the token it holds or claims. |  |
+| ChargeKeyRoamingDeliveryStatus | Whether a charge key reached each roaming partner. | chargeKeyId, delivered, gaveUp, partners, pending |
+| ChargeKeyRoamingIdsRequest | The charge keys to read. | chargeKeyIds |
+| ChargeKeyRoamingPartnerDelivery | A charge key's delivery to one roaming partner. |  |
+| ChargeKeyRoamingRecipient | A roaming partner every charge key push goes to. |  |
+| ChargeKeyTransferToUser |  | userId |
+| ChargeKeyUsage | What a charge key has used of its limits. |  |
+| ChargePaymentEvent | One step of the payment of a charge. | eventCode |
+| ChargePaymentEventCode | What happened to a charge's payment. |  |
+| ChargePoint |  | cablePluggedIn, connectors, createdAt, deeplinks, evseId, id, isActive, location, protocolData, reservable, roaming, showOnMap, teamId, updatedAt, visibility |
+| ChargePointActivationCost |  | currentTypes |
+| ChargePointActivationCostCurrentType |  | currentType, subscriptions |
+| ChargePointActivationCostLine |  | billedTo, pricePerChargePoint |
+| ChargePointActivationCostPayer |  | type |
+| ChargePointAllowedToken | A token a charge point limited to allowed tokens accepts. | id, identifier |
+| ChargePointBrand |  | identifier, name |
+| ChargePointCTClamps |  | chargePointIdentity |
+| ChargePointCTClamps_1 |  | result |
+| ChargePointCTClamps_2 |  | chargePointIdentity |
+| ChargePointConnectedDto |  | chargePointIdentity, protocol, protocolVersion |
+| ChargePointConnectedMessage | The charge point opened its connection to Monta | chargePointIdentity, id, protocol, protocolVersion, timestamp, type |
+| ChargePointConnector |  | identifier, name |
+| ChargePointDataConsumption | Network (SIM) data consumption for a charge point over a period | consumptions, totalConsumption |
+| ChargePointDeeplinks |  | app, web |
+| ChargePointDisconnectedDto |  | chargePointIdentity, protocol, protocolVersion |
+| ChargePointDisconnectedMessage | The charge point's connection to Monta closed | chargePointIdentity, id, protocol, protocolVersion, timestamp, type |
+| ChargePointGridV2Response |  | name, subscription |
+| ChargePointImage | A photo of a charge point, as the Hub shows it on the charge point's page. | id, url |
+| ChargePointIntegrationStateDto | Enumerate the possible states for a charge point integration |  |
+| ChargePointIntegrationType | definitions: |  |
+| ChargePointIntegration_v2 |  | chargePointIdentity, createdAt, integrationTypeIdentifier, serialNumber, state |
+| ChargePointLocalChargeKeys | A page of the charge keys a charge point holds on its local authorization list, which it checks while it is offline. | data, hasSyncErrors, meta |
+| ChargePointLog |  | id, message, timestamp |
+| ChargePointLogResult.CursorPage |  | data, meta |
+| ChargePointLogResult.CursorPage.CursorPageMeta |  | hasMore, paginationType, perPage |
+| ChargePointLogResult.OffsetPage |  | data, meta |
+| ChargePointLogResult.OffsetPage.OffsetPageMeta |  | currentPage, itemCount, paginationType, perPage, totalItemCount, totalPageCount |
+| ChargePointModel |  | brand, features, identifier, name |
+| ChargePointModelDto.ChargePointBrandDto |  | name |
+| ChargePointModelFeature |  | key |
+| ChargePointOcppMessage | One OCPP message event of a charge point, with the fields of the matching `ocpp-messages` webhook payload. | chargePointIdentity, id, protocol, protocolVersion, timestamp, type |
+| ChargePointOcppStatus | Various types of Charge Point OCPP protocol statuses |  |
+| ChargePointPaymentTerminal |  | terminal |
+| ChargePointPreAuthSettings | A charge point's own pre-auth settings for one scenario, which replace its operator's, with what it inherits and what its pre-auths get. | chargePointId, estimate, feeAmount |
+| ChargePointPublishSettings | Settings that control whether a charge point exposes a public web link showing live charge data. |  |
+| ChargePointReimbursedCharging | Whether the sponsor pays for the owner's charges on their reimbursed home charge point. | chargePointId, operatorId, reimbursedCharging |
+| ChargePointResetType | `hard` restarts the charging station at once, stopping any charge in progress; `soft` asks it to stop its charges gracefully and restart its software. |  |
+| ChargePointRoamingReadiness |  | chargePointId, missingRequirements |
+| ChargePointSecondaryFeeCap | A charge point's per-session cap on its secondary fees (such as parking and idle fees), its operator's ceiling and the cap in force. | chargePointId, countryDefault, inForce |
+| ChargePointSensor |  | createdAt, type, updatedAt |
+| ChargePointSensorType | Various types of Charge Point Sensors. |  |
+| ChargePointState | Various types of Charge Point states. |  |
+| ChargePointStatisticsDto |  | fromDate, sessionSuccessRate, toDate, totalEnergyConsumed, totalSessions |
+| ChargePointTicket | Reference to a ticket in an external maintenance or ticketing system, linked to a charge point. | createdAt, externalId, status, system, title, updatedAt |
+| ChargePoint_v2 |  | createdAt, deeplinks, evseId, location, operatorName, protocolData, state, supportedConnectors, updatedAt, visibility |
+| ChargePrice |  | time |
+| ChargeRating | A driver's rating of one charge session | chargeFailed, chargeId, chargePointId, createdAt, id, rating |
+| ChargeScheduleItem |  | currentA, end, numberOfPhases, powerW, start |
+| ChargeStateDto | Enumerate the various types of charge state |  |
+| ChargeVerification |  | confirmations, flags, inconclusive, notApplicable, outcome, results, unresolvedFlags |
+| ChargeVerificationResults |  | confirmations, flags, inconclusive |
+| Charge_1 |  | ocppChargeId, startTime |
+| Charger |  | ctClamps, id, identity, name, phaseMode, phaseSwitchMinIntervalSeconds, phaseSwitching, solarCharge, teamId |
+| Charger.Charge |  | isControlled, isSolarCharge |
+| Charger.ChargeUser |  | id, identifier |
+| Charger.ChargingPowerOverrideRange |  | minKw |
+| ChargerClaim | A charging station a rule claimed, offered or skipped | id, identifier, ruleId |
+| ChargerClaimMatch | Which serials a rule claims. |  |
+| ChargerClaimRule | A rule that claims the charging stations of the operator's brand that drivers add to their own accounts under Monta, as operator admins set it up in the Monta Hub. | id, match, name, operatorId, operatorTeamSettingId |
+| ChargerClaimRuleConflict | Another operator's rule that matches the same serials | operatorId, ruleId |
+| ChargerClaimRuleDryRun | What a rule would claim over every serial Monta has seen; Monta approves the rule on this evidence | conflicts, hasBrandLink, matchingOutsideBrand, matchingUnderMonta, matchingUnderOtherOperators, matchingUnderOwnOperator, ranAt, wouldClaimLastYear |
+| ChargerClaimRulePendingBackfill | Monta's backfill of charging stations already in drivers' accounts | moveOn, scheduledCount |
+| ChargerClaimRuleStats | What an approved rule did in the last 30 days | claimed, keptByDriver, movedBack, skippedConflict |
+| ChargesInsightByChargeAuthTokenReportDto |  | consumptions, identifier, type |
+| ChargesInsightByChargeAuthTokenReportDto.Consumption |  | chargeType, totalGrossPrice, totalKwh, totalNetPrice, totalSessions, totalVat |
+| ChargesInsightChargerReport |  | chargePointId, consumptions, teamId |
+| ChargesInsightChargerReportDto.Consumption |  | totalKwh, totalSessions |
+| ChargesInsightDriverMemberCostsReport |  | consumptions, teamId, teamMemberId, userId |
+| ChargesInsightDriverMemberCostsReportDto.Consumption |  | chargeType, countryBreakdown, totalGrossPrice, totalKwh, totalNetPrice, totalSessions, totalVat |
+| ChargesInsightDriverMemberCostsReportDto.Consumption.CountryBreakdown |  | countryCode, totalGrossPrice, totalKwh, totalNetPrice, totalSessions, totalVat |
+| ChargesInsightDriverReport |  | consumptions, teamId, teamMemberId, userId |
+| ChargesInsightDriverReportDto.Consumption |  | chargeType, totalGrossPrice, totalKwh, totalNetPrice, totalSessions, totalVat |
+| ChargingRuleDto |  | creatorUserId, isActive, isSponsored, name, settings, supportedChargingRuleTypes, type |
+| ChargingRuleScheduledChargeSettingsDto |  | start, stop |
+| ChargingRuleScheduledChargeSettingsResponseDto |  | start, stop |
+| ChargingRuleSmartChargeSettingsDto |  | beReadyAt, start |
+| ChargingRuleType | Types of Charge Point Charging Rules |  |
+| CircuitSettings |  | numPhases, voltageLevelVLN |
+| ClearChargingProfileConfirmation |  | status |
+| CompanyAddressRequest |  | address1, city, zip |
+| CompanyDto |  | legal_name |
+| CompanyRequest |  | address, legal_name |
+| CompleteTariff |  | periodGroups, tariff |
+| Component |  | description, masterPricing, price, type |
+| ComponentMetadataDto |  | type |
+| ComponentMetadataTypeDto | Enumerate the various types of metadata.The content of metadata payloads may differ depending on the typefor example, a tariff payload is different from a spot-price payload. |  |
+| ComponentTypeDto | Enumerate the various component types.component types identify the component inside a break down |  |
+| ConnectThirdPartyIntegrationDto | Request body for connecting a third-party integration | name |
+| Consent |  | consentType |
+| ConsentRequest |  | consent_type |
+| Consumer |  | clientId, createdAt, name, operatorIds, scopes, teamIds |
+| CostCenter |  | createdAt, externalId, name, updatedAt |
+| CostCenterAssignment |  | type |
+| CostCenterAssignmentType | What a cost center is assigned to. |  |
+| Country |  | alpha2Code, id, name, sanctioned |
+| CountryArea |  | countryId, id, level, name |
+| CreateAdditionalPricingDto |  | type, value |
+| CreateAlert | A manual alert, optionally attached to existing issues. | scope, type |
+| CreateAlertComment | A comment on an alert or an issue. | body |
+| CreateAuthorizationLink |  | redirectUri, userId |
+| CreateBankAccount |  | name, type |
+| CreateChargeAuthToken |  | identifier, teamId, type |
+| CreateChargePoint |  | chargePointModelId, maxKw, name, siteId, teamId, type, visibility |
+| CreateChargePointOcppConfig |  | key, store |
+| CreateChargePointSensor |  | type |
+| CreateChargingRule |  | creatorUserId, isActive, isSponsored, name, settings, type |
+| CreateCostCenter |  | externalId, name |
+| CreateCustomFieldDefinition |  | entityType, key, label, type |
+| CreateDeeplink |  | destination, destinationType |
+| CreateDriverStartPassRequest |  | applicationIdentifier, chargePointId, genericPaymentSession, payingTeamId, userId |
+| CreateEmpPolicy |  | name |
+| CreateFeatureGroup |  | ids, relationType |
+| CreateFeatureGroupRequest |  | name |
+| CreateFieldServiceJob | A Field Service job to raise on some of your charge points, or on every charge point at a site. | title, type |
+| CreateInstallerJobDto |  | siteId |
+| CreateIssue | A manually reported issue. | scope, type |
+| CreateLocalPaymentTerminalDto |  | idTag, idTagPrefix, name, payingTeamId, teamId |
+| CreateNodeRequest |  | name, parentNodeId |
+| CreateOdometerReading |  | odometerKm |
+| CreateOnboardingProfile |  | name, steps |
+| CreateOperatorList |  | listType, name |
+| CreateOperatorTeamSetting |  | canSetChargePointsPublic, defaultType, deposit, modifyChargePointAuthTokens, modifyChargePoints, modifyCostGroup, modifyTeam, name, operatorId, powerbankOperatorRevenuePct, withdraw |
+| CreateOrUpdateChargePointIntegration |  | chargePointId, chargePointModelId, serialNumber |
+| CreateOrUpdateGracePeriod |  | endTime, startTime |
+| CreateOrUpdatePriceGroupDto |  | masterPrice, name, type |
+| CreateOrUpdatePricingDto |  | endAtFullyCharged, price, type, vat |
+| CreateParkingRule |  | feeType, name |
+| CreatePaymentTerminal |  | serial, teamId |
+| CreatePayterScreenTemplate |  | name |
+| CreatePlan |  | currencyId, name, price, type |
+| CreatePriceGroupDiscount |  | acPriceGroupId, dcPriceGroupId, name |
+| CreatePriceGroupTag |  | name |
+| CreatePromotionCode |  | amount, code, name |
+| CreatePublicHoliday |  | countryId, date, isHoliday |
+| CreateRevenueSharePolicy |  | kind, moneyFlow, name, policyType, policyValue, seller, validFrom |
+| CreateRfidChargeIntent |  | rfid, scheduleOverrides, type |
+| CreateRoamingTariffModifier |  | name, type |
+| CreateScheduleDto |  | name, teamId, timezone |
+| CreateScheduleEntryDto |  | dayOfWeek, from, to |
+| CreateServicePeriodNote |  | body |
+| CreateServicePeriods |  | chargePointIds, reason |
+| CreateSite |  | address, name, teamId, visibility |
+| CreateSolarPanelRequest |  | azimuth, declination, latitude, longitude, peakProductionKw |
+| CreateSpendingLimit | A new spending limit. | currencyCode, name, onBreachAction, spendCapsEnabled |
+| CreateSpendingLimitAssignment | A spending limit to apply to one subject. | spendingLimitId, subjectId, subjectType |
+| CreateSponsoredChargePointDto |  | chargePointId, payoutSchedule, sponsoringTeamId, userId |
+| CreateSubOperator |  | name |
+| CreateSubscription |  | customerType |
+| CreateTeamDto |  | address, contactEmail, name, type |
+| CreateTeamEmailDomain |  | domain |
+| CreateTeamJoinCode |  | code |
+| CreateTeamMember |  | role |
+| CreateTeamMemberFeeDto |  | monthly_price, name |
+| CreateTeamMemberProfile |  | canPayForChargesCountryIds, description, name, role, teamWalletChargePaymentType |
+| CreateTeamTariff |  | active, area, countryId, currencyId, description, externalId, name, pricesWithVat, timeZone, zipCodes |
+| CreateTeamTariffPeriodGroup |  | activeFrom, activeTo, description, recurringPeriods |
+| CreateTeamTariffRecurringPeriod |  | dayOfWeek, endHour, price, startHour |
+| CreateTeamTariffRequest |  | periodGroups, tariff |
+| CreateUser |  | countryId |
+| CreateVehicle |  | name, teamId |
+| CreateVehicleIdIntent |  | batteryCapacityKwh, scheduleOverrides, type, vehicleIdTag |
+| CreatedOrUpdateAddress | Address information | countryId |
+| CreatedPromotionCode |  | code, id |
+| Currency |  | identifier, name |
+| CurrencyDto |  | decimals, id, identifier, name, name_localized |
+| Currency_1 |  | decimals, identifier |
+| CursorBasedResponse |  | data, meta |
+| CursorBasedResponse_1 |  | data, meta |
+| CursorBasedResponse_10 |  | data, meta |
+| CursorBasedResponse_11 |  | data, meta |
+| CursorBasedResponse_12 |  | data, meta |
+| CursorBasedResponse_13 |  | data, meta |
+| CursorBasedResponse_14 |  | data, meta |
+| CursorBasedResponse_15 |  | data, meta |
+| CursorBasedResponse_16 |  | data, meta |
+| CursorBasedResponse_17 |  | data, meta |
+| CursorBasedResponse_18 |  | data, meta |
+| CursorBasedResponse_19 |  | data, meta |
+| CursorBasedResponse_2 |  | data, meta |
+| CursorBasedResponse_20 |  | data, meta |
+| CursorBasedResponse_21 |  | data, meta |
+| CursorBasedResponse_22 |  | data, meta |
+| CursorBasedResponse_23 |  | data, meta |
+| CursorBasedResponse_24 |  | data, meta |
+| CursorBasedResponse_3 |  | data, meta |
+| CursorBasedResponse_5 |  | data, meta |
+| CursorBasedResponse_6 |  | data, meta |
+| CursorBasedResponse_7 |  | data, meta |
+| CursorBasedResponse_8 |  | data, meta |
+| CursorBasedResponse_9 |  | data, meta |
+| CursorPage_ChargeHistoryItem_ |  | content, currentSize, perPage, totalSize |
+| CustomFieldDefinition |  | entityType, key, label, type |
+| CustomFieldEntityType | The entity a definition applies to, named by a stable token rather than a class name: the values it governs live in more than one store, and the registry is the one place the two have to agree. |  |
+| CustomFieldOption |  | label, value |
+| CustomFieldType | The shape a defined field's value takes. |  |
+| CustomFields | The custom fields your operator has stored on a resource. | customFields |
+| CustomHeaders |  | headers |
+| DailyDataConsumption |  | date |
+| DashboardNetworkOverviewDto |  | disconnectedCount, errorCount, maintenanceCount, totalChargePointCount |
+| DataTransferMeterIntegration |  | chargePointIdentity, timeoutSeconds |
+| DeeplinkAppScreen | App screen an `app-screen` deeplink opens, in the app of the deeplink's operator |  |
+| DeeplinkDto |  | createdAt, destinationType, slug, updatedAt |
+| DefaultComponentMetadata |  | type |
+| DeleteMontaMqttMeter |  | meterUuid |
+| DeleteTariffConfirmationDto |  | confirm |
+| DestinationAppScreen |  | screen |
+| DetailedBreakdown |  | adjustments, breakdown, currency, fees, summary |
+| DiagnosticsLogType | `standard` is OCPP 1.6's GetDiagnostics; `diagnostics` and `security-log` are the diagnostics and security logs of OCPP 1.6's security extension. |  |
+| DriverStartPass |  | applicationIdentifier, createdAt, expiresAt, genericPaymentSession, id, startPass |
+| DriverSupportConversation | One driver support contact (a call handled by the Voice AI agent or a person), without its transcript. | context, createdAt |
+| DriverSupportConversationDetail | One driver support conversation with its transcript. | context, createdAt, id, transcript |
+| DriverSupportTranscriptTurn | One turn of a conversation's transcript. | sender, speaker, text |
+| DurationFeeComponentMetadata |  | type |
+| EInvoice |  | currencyCode, documentType, grossAmount, id, invoiceNumber, issueDate, netAmount, periodFrom, periodTo, vatAmount, walletId |
+| EInvoiceDetail |  | currencyCode, documentType, id, invoiceNumber, issueDate, lines, periodFrom, periodTo, taxSubtotals, totals, walletId |
+| EInvoiceIdentifier |  | id, scheme |
+| EInvoiceLine |  | id, itemName, netAmount, quantity, taxes, unitCode, unitPrice |
+| EInvoiceLineTax |  | countryCode, taxCategory, taxPercent |
+| EInvoiceParty |  | companyName, countryCode, identifiers, ownerId, ownerType |
+| EInvoiceSubmission |  | status |
+| EInvoiceTaxSubtotal |  | countryCode, taxAmount, taxCategory, taxPercent, taxableAmount |
+| EInvoiceTotals |  | grossAmount, netAmount, vatAmount |
+| EReport |  | b2cLines, crossBorderInvoices, id, periodFrom, periodTo, revision, typeCode |
+| EReportB2cCategory | Whether a domestic B2C line declares goods or services |  |
+| EReportB2cLine |  | category, currencyCode, date, netAmount, taxSubtotals, transactionCount, vatAmount |
+| EReportB2cTaxSubtotal |  | netAmount, transactionCount, vatAmount, vatPercentage |
+| EReportCrossBorderInvoice |  | buyerCountryCode, buyerIdentifierScheme, buyerIdentifierValue, buyerName, currencyCode, invoiceNumber, issueDate, netAmount, taxSubtotals, vatAmount |
+| EReportCrossBorderTaxSubtotal |  | netAmount, taxCategory, vatAmount, vatPercentage |
+| EReportDeclarant |  | companyName, countryCode, identifiers, ownerId, ownerType |
+| EReportDeclarantRef |  | ownerId, ownerType |
+| EReportIdentifier |  | id, scheme |
+| EReportOwnerType | Whether a declarant is a team or an operator |  |
+| EReportTypeCode | `IN` for an initial declaration, `RE` for a rectificative that restates it in full |  |
+| EffectivePrice |  | breakdown, chargePointId, currency, estimatedEnd, isPublicPrice, kwh, kwhPrice, notIncluded, priceGroup, start, total, totalWithoutFees |
+| EffectivePricePriceGroup |  | id |
+| EffectivePricePromotionCode |  | id |
+| ElectricCurrentType | definitions: |  |
+| EmpPolicy |  | assignedTeamCount, components, id, name |
+| EmpPolicyComponent |  | id |
+| EmpPolicyNetworkRule |  | countries, parties |
+| EmpPolicyNetworkRuleParty |  | countryCode, partyId |
+| EmpPolicyNetworkRulePartyInput |  | countryCode, partyId |
+| EmpPolicyNetworkRuleResponse |  | networkRule |
+| EmpPolicyPlan |  | id |
+| EmpPolicyTeam |  | id |
+| EnergyMeterValues |  | measuredAt |
+| EnergySource |  | source |
+| EnergySourceItem |  | source |
+| EnergySourceRequest |  | source |
+| EnergyVehicleListItem |  | operatorId, siteId, siteName, type, vehicleIdTag |
+| Enode |  | vendorType |
+| EnodeRegistrationLinkResult | EnodeRegistrationLinkResult | result |
+| Enode_1 |  | result |
+| Enode_2 |  | vendorType |
+| EnvironmentalImpact |  | category |
+| EnvironmentalImpactItem |  | category |
+| EnvironmentalImpactRequest |  | category |
+| Evse |  | chargingStationIdentity, connectorId, loadManagementDisabled, phaseSetup, zeroAllowed |
+| EvseAllocationSeries |  | allocatedCurrentA, allocatedPowerW, evseId, time |
+| EvseAllocations |  | series |
+| EvseMove |  | targetNodeId |
+| EvseStateHistoryResponse |  | endAt, measurements, startAt |
+| EvseStateItem |  | chargePointIdentity, connectorId, state |
+| EvseStateMeasurement |  | evseStates, timestamp |
+| ExceptionalPeriod |  | periodBegin, periodEnd |
+| ExceptionalPeriodRequest |  | periodBegin, periodEnd |
+| ExemptState |  | duration, percentage |
+| FailShopOrder |  | reason |
+| FeatureCatalog |  | name, type |
+| FeatureCatalogueEntry | A capability a feature group can set for the accounts it's applied to | canDisable, isEnforced, label, name, profile, sortOrder |
+| FeatureGroupConfiguration |  | featureCatalog, featureConfiguration, id |
+| FeatureGroupDto |  | id, name |
+| FeatureGroupFeatureStatus | One capability's status in a feature group | name, status |
+| FeatureGroupFeatureStatusInput | The status to give one capability in a feature group | name, status |
+| FeatureStatusInput | The statuses a partner may set; unlike \[FeatureConfigurationType\] it has no \`unknown\` fallback to send. |  |
+| FieldServiceChecklistTemplate | A checklist template a job's steps can be copied from: one of your operator's, or a Monta default. | id, name, type |
+| FieldServiceFailureCategory | What failed. |  |
+| FieldServiceFailureCause | Why it failed. |  |
+| FieldServiceJob | A Field Service job: work a technician does on one or more of your charge points. | createdAt, evseCount, evsesWithOutcomeCount, failureCategories, id, jobNumber, operatorId, priority, reportedAt, source, status, title, type, updatedAt |
+| FieldServiceJobCreated | The job raised, and whether it went to the service partner. | dispatch, job |
+| FieldServiceJobDetail | A Field Service job with its charge points (EVSEs) and the outcome on each. | createdAt, evseCount, evses, evsesWithOutcomeCount, failureCategories, id, jobNumber, operatorId, priority, reportedAt, source, status, title, type, updatedAt |
+| FieldServiceJobDispatch | Whether the job was emailed to its service partner, when raised with `sendToPartner` or sent later. | sent |
+| FieldServiceJobDispatchSkipReason | Why the job was not emailed: nobody on the job gets job invitations, or it has no service partner (`no-invitation-recipients`); its partner is your own in-house team, which is not emailed, so the job is released to `scheduled` for you to hand over from the Hub (`in-house-partner-without-email`); or email delivery is not set up (`email-delivery-not-configured`). |  |
+| FieldServiceJobEvse | One charge point (EVSE) on a job and what the job did for it. | chargePointId |
+| FieldServiceJobEvseOutcome | What the job did for one EVSE: `ok` (done or passed, for installation and inspection work), `fixed`, `no-fault-found`, `not-fixed` or `not-attended`. |  |
+| FieldServiceJobEvseReviewDecision | The reviewer's call on the EVSE when the job was approved: its work counts as done (`accepted`), or moved to a follow-up job (`rejected`). |  |
+| FieldServiceJobPriority | How urgent the job is. |  |
+| FieldServiceJobSource | How the job came about: created by hand in the Hub (`manual`), from a charger's OCPP alert (`ocpp-alert`), from a predicted failure (`predictive-alert`), from a driver's report (`user-report`), from a maintenance schedule (`preventive-schedule`), through this API (`api`) or imported (`import`). |  |
+| FieldServiceJobStatus | Where the job is: `draft` (not sent to anyone yet), `scheduled` (sent to a service partner), `accepted` (the partner took it), `in-progress`, `on-hold` (paused, see `statusReason`), `awaiting-review` (the technician submitted it), `completed` (the work was approved), `closed`, `cannot-complete` (see `statusReason`) or `cancelled`. |  |
+| FieldServiceJobStatusReason | Why a job is on hold, could not be completed or was cancelled. |  |
+| FieldServiceJobType | The kind of work: `corrective` repairs a fault, `preventive` is planned maintenance, `predictive` acts on a predicted failure, `inspection` checks without repairing, `installation` and `commissioning` put a new charger live, `decommissioning` takes one out of service, `other` is anything else. |  |
+| FieldServicePartner | A service partner a job can be sent to: an outside company, or your own in-house technicians. | id, isInHouse, name |
+| FieldServiceRecoveryPath | How the EVSE came back: by itself (`self-recovered`), through a remote command (`remote`), with a visit (`on-site`), or not at all (`not-recovered`). |  |
+| FilterMatchCount |  | count |
+| FilterMatchCountRequest |  | filterDefinition |
+| FiscalDeclarationRequest |  | issuanceScope |
+| FiscalRegistrationRequest |  | declaration, routingIdentifier |
+| ForecastItem |  | forecastPowerKw, isPowerEnoughForCharging, timestamp |
+| FuseProtectionSettings |  | fuseLimitCurrentA, fuseProtectionEnabled, fuseProtectionNotificationEnabled, fuseSafetyMarginCurrentA |
+| FuseProtectionState |  | fuseProtectionOperationalState |
+| GenericPaymentSession |  | externalId, provider |
+| GermanyComplianceDto | What was stored for the company. | compliance_identifiers, fiscal_registration |
+| GermanyComplianceIdentifierDto |  | value |
+| GermanyFiscalRegistrationRequest |  | above_turnover_threshold, established_in_germany, kleinunternehmer |
+| GetDiagnostics |  | location |
+| GetDiagnosticsConfirmation |  | status |
+| GracePeriod |  | endTime, startTime |
+| GridServiceProviderFeedbackMessages |  | configurationSaved, meterIdUpdated, subscribeSuccess, unsubscribeSuccess |
+| GridServiceProviderMeterId |  | label, status |
+| GridSubscriptionV2 |  | description, status, title |
+| HelpdeskTicket | A Helpdesk ticket your operator raised to Monta, as your team reads it in the Hub. | createdAt, description, formAnswers, id, state, status, title, type, updatedAt |
+| HelpdeskTicketBodyFormat | How to read `body`: `plain` text or `markdown`. |  |
+| HelpdeskTicketFormAnswer | One answer on the ticket's form. | key, label, value |
+| HelpdeskTicketMessage | A turn of a ticket's shared conversation: its opening, a message, or a change you can see. | body, bodyFormat, createdAt, from, id, kind, ticketId |
+| HelpdeskTicketMessageFrom | Who wrote it: `operator` for your side, the ticket's requester, and `monta` for Monta support. |  |
+| HelpdeskTicketMessageKind | `created` is the ticket's opening, `message` a message shared on it, and `updated` a change you can see, whose `body` is a JSON object of the changed fields, such as `{"progress":"confirmed"}`. |  |
+| HelpdeskTicketState | `open` while Monta or you still act on the ticket; `closed` once it is completed or withdrawn. |  |
+| HelpdeskTicketStatus | Where the ticket is, as the Hub shows it: `received`, `in-review`, `needs-more-info` (Monta waits for your answer), `waiting-on-third-party`, `confirmed`, `answered`, `planned`, `in-progress`, `shipped`, `not-planned`, `withdrawn` (you withdrew it) or `rejected` (closed without action). |  |
+| HistoricalMeterValuesData |  | currentL1A, currentL2A, currentL3A, kwh, powerL1W, powerL2W, powerL3W, powerW, soc, time, voltageL1V, voltageL2V, voltageL3V |
+| HomeState |  | chargePoints, homeIdentity, integrations, settings |
+| HomeStateDto |  | chargePoints, homeIdentity, integrations, settings |
+| IdleFeeComponentMetadata |  | from, to, type |
+| InheritedChargeKeyLimitSources |  | max, start |
+| InheritedChargeKeyLimits | The maximum and starting values a team inherits from the teams above it, and which team each comes from. | max, sources, start |
+| InstallerJob |  | createdAt, operator, publicLink, tasks |
+| InstallerJobTask |  | createdAt |
+| IntentSource |  | type |
+| InvoiceDto |  | createdAt, currency, displayNumber, dueAt, from, id, status, to, totalPayableBalance, walletId |
+| InvoiceRequest |  | id, requestedAt, status |
+| Issue | A single operational issue for your operator. | id, scope, status, type |
+| IssueDetail | An issue with its day-bucketed event trend and paginated events. | eventCount, eventFrequency, events, id, operatorId, scope, status, type |
+| IssueSourceBreakdown | One dimension's top entries, e.g. | dimension, entries, title |
+| IssueSourceEntry | One breakdown row. | label |
+| IssueSources | Sentry-style tag breakdowns aggregated over an issue's events. | breakdowns |
+| KwhAllowance |  | amountKwh, consumedKwh, period, remainingKwh |
+| KwhAllowancePeriod |  | amountKwh, consumedKwh, period, remainingKwh |
+| KwhConsumption |  | time |
+| KwhPerTime |  | time |
+| LocationDto |  | latitude, longitude |
+| LockCableDto |  | lock |
+| LoginMethod | One way the user can sign in. |  |
+| ManagedRoamingCdr | A charge through managed roaming: a partner's driver at your EVSE (`cpo`), or your driver at a partner's EVSE (`emsp`). | chargeId, direction |
+| ManagedRoamingCdrDelivery | Whether the CDR reached the partner. |  |
+| ManagedRoamingLocation | A location (site) of a roaming partner, as the partner sent it to Monta. | evsesAc, evsesDc, evsesTotal, id |
+| ManagedRoamingPartner | The roaming partner on the other side of a CDR. |  |
+| ManagedRoamingParty | A roaming partner Monta reaches for you through managed roaming. | direction, id, name, role, source |
+| ManagedRoamingTariff | A price group a roaming partner's EVSEs charge with. | chargePointCount, fees, id, name, tariffs, type |
+| MapResultChargePoint_v2 | Reduced model of Charge Point | connectors, deeplinks, location, visibility |
+| MapResultCluster_v2 | Cluster model | coordinates |
+| MapResultSite_v2 | Reduced model of Site | connectors, location, name, visibility |
+| MapResult_v2 |  | chargePoints, cluster, sites |
+| MarketingConsentEntry |  | action, source |
+| MarketingConsentReason | Why the user's marketing consent changed, recorded with the change in their consent history: |  |
+| Message | A message your operator sent to a user. | body, channels, createdAt, deliveryResults, id |
+| MessageChannels | The channels a message is delivered on. |  |
+| MessageDeliveryResults | Per-channel delivery outcome. |  |
+| MessageDeliveryStatus | Delivery outcome for a single channel. | at, status |
+| MessageStatus |  | channel, messageId, status |
+| Meter |  | properties, type |
+| MeterMove |  | targetNodeId |
+| MeterValues |  | measuredAt |
+| MissingRegulatedRates |  | missing |
+| Money |  | amount, currency, locale |
+| MontaAppResponse | Standard response format for all Monta API endpoints | environment, origin, status, statusCode |
+| MontaAppResponse.ErrorDetail | Field validation error details |  |
+| MontaAppResponse.ErrorDetail.Body | Individual validation error message | message |
+| MontaHttpStatus | HTTP status codes used in Monta API responses |  |
+| MontaMqttMeterIntegration |  | meterUuid, timeoutSeconds |
+| MontaPage.Meta |  | currentPage, itemCount, perPage, totalItemCount, totalPageCount |
+| NestedTeam |  | access, createdAt, parentTeam, state, userRole |
+| NestedTeamInvite |  | access, nestedTeamId, parentTeamId, priceGroupId |
+| NewSiteTaxRate | A tax rate to create for the site's account | amount, description, rateType, taxType |
+| Node |  | id, name |
+| NodeThresholds |  | bufferA, fuseLimitA, powerLimitSchedule, powerLimitW, time |
+| NorwayComplianceDto | What was stored for the company: its details as found in Brønnøysundregistrene, and when its declaration was recorded. | compliance_identifiers, fiscal_registration |
+| NorwayComplianceIdentifiersRequest |  | NO_ORG |
+| NorwayDeclarationRequest |  | confirmed |
+| NorwayFiscalRegistrationRequest |  | declaration |
+| NotificationsPauseItemResult |  | status |
+| OcpiCdrDimension | OCPI 2.2.1 CdrDimension object | type |
+| OcpiCdrToken | OCPI 2.2.1 CdrToken object | contract_id, type, uid |
+| OcpiChargingPeriod | OCPI 2.2.1 ChargingPeriod object | dimensions, start_date_time |
+| OcpiPrice | OCPI 2.2.1 Price object |  |
+| OcpiSession | OCPI 2.2.1 Session object | auth_method, cdr_token, connector_id, evse_uid, id, last_updated, location_id, start_date_time, status |
+| OcppChargingProfile | An OCPP 1.6 charging profile (`csChargingProfiles` in OCPP's SetChargingProfile). | chargingProfileId, chargingProfileKind, chargingProfilePurpose, chargingSchedule, stackLevel |
+| OcppChargingSchedule | An OCPP 1.6 charging schedule: the limits over time. | chargingRateUnit, chargingSchedulePeriod |
+| OcppChargingSchedulePeriod | One period of an OCPP 1.6 charging schedule. | limit, startPeriod |
+| OcppMessageType | The kind of OCPP message event, with the \`monta:ocpp:\*\` names the \`ocpp-messages\` webhook sends as its event type. |  |
+| OcppProtocolErrorDto |  | chargePointIdentity, error, initiator, protocol, protocolVersion |
+| OcppProtocolErrorMessage | A message that broke the OCPP protocol | chargePointIdentity, error, id, initiator, protocol, protocolVersion, timestamp, type |
+| OcppRequestResponseDto |  | action, chargePointIdentity, initiator, messageId, protocol, protocolVersion, request |
+| OcppRequestResponseMessage | An OCPP request and the response to it | action, chargePointIdentity, id, initiator, messageId, protocol, protocolVersion, request, timestamp, type |
+| OcppRequestTimeoutDto |  | chargePointIdentity, protocol, protocolVersion |
+| OcppRequestTimeoutMessage | An OCPP request that got no response in time | chargePointIdentity, id, protocol, protocolVersion, timestamp, type |
+| OdometerReading |  | capturePhase, chargeId, confidence, confidenceLabel, editable, id, odometerKm, readingAt, source, sourceLabel |
+| OffsetBasedResponse |  | data, meta |
+| OffsetBasedResponse_1 |  | data, meta |
+| OffsetBasedResponse_10 |  | data, meta |
+| OffsetBasedResponse_100 |  | data, meta |
+| OffsetBasedResponse_101 |  | data, meta |
+| OffsetBasedResponse_102 |  | data, meta |
+| OffsetBasedResponse_103 |  | data, meta |
+| OffsetBasedResponse_104 |  | data, meta |
+| OffsetBasedResponse_105 |  | data, meta |
+| OffsetBasedResponse_106 |  | data, meta |
+| OffsetBasedResponse_107 |  | data, meta |
+| OffsetBasedResponse_109 |  | data, meta |
+| OffsetBasedResponse_11 |  | data, meta |
+| OffsetBasedResponse_110 |  | data, meta |
+| OffsetBasedResponse_111 |  | data, meta |
+| OffsetBasedResponse_112 |  | data, meta |
+| OffsetBasedResponse_113 |  | data, meta |
+| OffsetBasedResponse_114 |  | data, meta |
+| OffsetBasedResponse_115 |  | data, meta |
+| OffsetBasedResponse_116 |  | data, meta |
+| OffsetBasedResponse_117 |  | data, meta |
+| OffsetBasedResponse_118 |  | data, meta |
+| OffsetBasedResponse_119 |  | data, meta |
+| OffsetBasedResponse_12 |  | data, meta |
+| OffsetBasedResponse_120 |  | data, meta |
+| OffsetBasedResponse_121 |  | data, meta |
+| OffsetBasedResponse_122 |  | data, meta |
+| OffsetBasedResponse_123 |  | data, meta |
+| OffsetBasedResponse_124 |  | data, meta |
+| OffsetBasedResponse_125 |  | data, meta |
+| OffsetBasedResponse_126 |  | data, meta |
+| OffsetBasedResponse_127 |  | data, meta |
+| OffsetBasedResponse_128 |  | data, meta |
+| OffsetBasedResponse_129 |  | data, meta |
+| OffsetBasedResponse_13 |  | data, meta |
+| OffsetBasedResponse_130 |  | data, meta |
+| OffsetBasedResponse_131 |  | data, meta |
+| OffsetBasedResponse_132 |  | data, meta |
+| OffsetBasedResponse_133 |  | data, meta |
+| OffsetBasedResponse_134 |  | data, meta |
+| OffsetBasedResponse_135 |  | data, meta |
+| OffsetBasedResponse_136 |  | data, meta |
+| OffsetBasedResponse_137 |  | data, meta |
+| OffsetBasedResponse_138 |  | data, meta |
+| OffsetBasedResponse_139 |  | data, meta |
+| OffsetBasedResponse_14 |  | data, meta |
+| OffsetBasedResponse_140 |  | data, meta |
+| OffsetBasedResponse_142 |  | data, meta |
+| OffsetBasedResponse_143 |  | data, meta |
+| OffsetBasedResponse_144 |  | data, meta |
+| OffsetBasedResponse_145 |  | data, meta |
+| OffsetBasedResponse_146 |  | data, meta |
+| OffsetBasedResponse_147 |  | data, meta |
 | OffsetBasedResponse_15 |  | data, meta |
 | OffsetBasedResponse_16 |  | data, meta |
 | OffsetBasedResponse_17 |  | data, meta |
@@ -357,7 +1824,6 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | OffsetBasedResponse_5 |  | data, meta |
 | OffsetBasedResponse_50 |  | data, meta |
 | OffsetBasedResponse_51 |  | data, meta |
-| OffsetBasedResponse_52 |  | data, meta |
 | OffsetBasedResponse_53 |  | data, meta |
 | OffsetBasedResponse_54 |  | data, meta |
 | OffsetBasedResponse_55 |  | data, meta |
@@ -381,686 +1847,241 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | OffsetBasedResponse_71 |  | data, meta |
 | OffsetBasedResponse_72 |  | data, meta |
 | OffsetBasedResponse_73 |  | data, meta |
-| OffsetBasedResponse_76 |  | data, meta |
-| OffsetBasedResponse_8 |  | data, meta |
-| OffsetBasedResponse_9 |  | data, meta |
-| OnboardingProfile |  | name, steps |
-| OnboardingStep |  | step |
-| OnboardingWelcomeSlot |  | mode |
-| OnboardingWelcomeText |  | enabled |
-| OnboardingWelcomeTextSlot |  | mode |
-| OnboardingWelcomeText_1 | The team's app-onboarding welcome-screen text override. | enabled |
-| Operator |  | identifier, name |
-| OperatorAdjustmentTransaction |  | fromWalletId, toWalletId |
-| OperatorList |  | id, itemCount, itemCounts, name, operatorId, source |
-| OperatorListItem |  | entityId, entityType, id |
-| OperatorListItemRef |  | entityType |
-| OperatorListSyncMode | Reconciliation mode of a filter list. |  |
-| OperatorListSyncRun |  | id, listId, status, trigger |
-| OperatorRole | Enumerate the possible filters for operator role |  |
-| OperatorTeamSetting |  | id |
-| Pageable |  | size, sort |
-| Pair_String.BigDecimal_ |  | first, second |
-| ParticipationHistoryMessage |  | body, button_text, end_time, id, start_time, title |
-| ParticipationHistoryRecord |  | id, kwh, payout, payout_label, start_time |
-| ParticipationHistoryReport |  | currency, subtitle, total_kwh, total_kwh_label, total_payout, total_payout_label |
-| PatchChargePointMetadata | Writable subset of \[com.monta.partnerapi.chargepoint.dto.ChargePointMetadataDto\]. |  |
-| PatchDynamicPricesRequest | Bulk-upsert dynamic price entries on a DYNAMIC tariff. | prices, resolution, source |
-| PatchGenericPaymentSession |  | externalId, provider |
-| PatchPayterSettings | Only the fields sent are changed. |  |
-| PatchSponsoredChargePoint | Note: Only use Optional for fields that can bet set null. |  |
-| PayingTeam |  | publicName |
-| PaymentTerminal |  | chargePointIds, createdAt, id, name, serial, type |
-| PaymentTerminalSession |  | committedAmount, createdAt, currency, reservedAmount, status |
-| PeakProtectionSettings |  | peakLimitPowerKw, peakProtectionEnabled, peakProtectionNotificationEnabled, peakSafetyMarginKw |
-| PeakProtectionState |  | peakProtectionOperationalState |
-| Performance |  | duration, status, usagePercentage |
-| PerificMeterIntegration |  | meterIdentifier, timeoutSeconds |
-| Plan |  | active, applicableFor, applicationAudience, id, identifier, name, priceModel, prices, pricesWithVat, serviceConfig, serviceType, visibleInMarketPlace |
-| PlanPrice |  | currency |
-| PlanServiceConfigCustom |  | additionalFeeAbsolute, additionalFeePercentage, additionalStartingFee |
-| PlanServiceConfigTaxRefund |  | additionalFeeAbsolute, additionalFeePercentage, payoutPerKwh, priceIncludesVat |
-| PlansStats |  | totalMonthlyRevenue |
-| PowerLimitScheduleItem |  | dayOfWeek, endTime, powerLimitW, startTime |
-| Powerfox |  | deviceId |
-| Powerfox_1 |  | result |
-| Powerfox_2 |  | password, username |
-| Price |  | start |
-| PriceGroup |  | name |
-| PriceGroupAppliedTo |  | chargePoints, sites, teamMembers |
-| PriceGroupTag |  | createdAt, name |
-| PriceGroup_1 |  | appliedTo, createdAt, id, masterPrice, name, tariffs, type |
-| PriceItem |  | currencyId, endTime, pricePerKWh, startTime |
-| PriceSpecification |  | specifications |
-| PricesForecast |  | currency, forecasts, operator, priceGroup |
-| PricesForecastEntry |  | name, pricePerKwh, time |
-| Pricing |  | dynamicPricing, endAtFullyCharged, id, master, price, type, updatedAt, vat |
-| PromotionCode |  | promotionCodeId, status, userId |
-| PromotionCodeBulkResult |  | created, skippedExistingCodes |
-| PromotionCode_1 |  | amount, amountFormatted, autoRedeemOnSignup, code, description, id, type |
-| PublicChargePoint |  | chargePointOperatorName, evseId, location |
-| PublicUser |  | displayName, id |
-| PushPricesRequest |  | overlay, prices |
-| ReasonDto |  | id, identifier, priority, reason, type |
-| Receipt |  | createdAt, entries, id, totalAmount, vat, version |
-| ReceiptEntry |  | amount, subAmount, title |
-| RedeemPromotionCodeDto |  | promotionCodeId, userId |
-| RegisterComplianceRequest | French tax compliance data for an existing team or operator. | fiscal_registration |
-| RegularHours |  | periodBegin, periodEnd |
-| RegularHoursRequest |  | periodBegin, periodEnd |
-| ReportDto |  | createdAt, id, imageUrls, operatorId, relationId, relationType, state |
-| RevenueShareAgreement |  | code, status |
-| RevenueShareCalculation |  | id |
-| RevenueSharePolicy |  | code, kind, moneyFlow, name, policyType, policyValue, seller, status |
-| RevenueShareSettlement |  | id, status |
-| SavedPaymentMethod |  | type |
-| Saveeye |  | deviceId |
-| SaveeyeMqtt |  | deviceId |
-| Saveeye_1 |  | result |
-| Schedule |  | createdAt, entryCount, id, name, teamId, timezone, visibility |
-| ScheduleEntry |  | dayOfWeek, from, id, to |
-| ScheduleOverride |  | endDay, endTime, startDay, startTime, type |
-| SendMessageRequest | A message to send to one of your users. | body, channels |
-| SendWelcomeEmail |  | items |
-| SendWelcomeEmailItem |  | userId |
-| SendWelcomeEmailResult |  | data, meta |
-| SetChargingProfileConfirmation |  | status |
-| SetDefaultTeam |  | teamId |
-| SetManualChargeIntentRequest |  | priority, type |
-| SetNodeExternalPowerLimitRequest |  | expiresAt, limitW |
-| SetSiteActiveRequest |  | isActive |
-| SetSiteRequest |  | comment, name, siteConfig |
-| SetTeamChargeIntentRequest |  | type |
-| SetUserChargeIntentRequest | Charge intent for a user. | type |
-| Settings |  | circuitSettings, fuseProtectionSettings, peakProtectionSettings, solarChargingSettings |
-| SettingsChangeLogEntry |  | action, comment, createdAt, entityId, entityType, id, siteId |
-| ShellyMeterIntegration |  | timeoutSeconds, topicPrefix |
-| SignatureExplanation |  | receivedPayloadBytes, receivedPayloadString, signature, signatureAlgorithm, signatureWithPrefix, webhookSecret, webhookSecretBytes |
-| SignedData |  | endMeter, format |
-| SignedDataFormat | Enumerate the possible charge signed data formats |  |
-| SimpleTeamMemberDto |  | id |
-| Site |  | comment, id, isActive, name, operatorId |
-| SiteAmenities |  | data |
-| SiteAmenitiesUpdate |  | amenities |
-| SiteConfig |  | rampUpProtectionEnabled |
-| SiteConfigRequest |  | defaultChargeIntent, gridConnectionType, rampUpProtectionEnabled, subPrioritization, timeZoneId, vehicleAwareRampUpDurationSeconds |
-| SiteEnergyMix | Energy mix information for a site | energy_sources, environ_impact |
-| SiteImages |  | images |
-| SiteListItem |  | chargePointIds, comment, currentPowerW, id, isActive, name, numberOfEvses, numberOfSubgroups, operatorId |
-| SiteStatisticsDto |  | fromDate, sessionSuccessRate, toDate, totalEnergyConsumed, totalSessions |
-| Site_1 |  | connectors, createdAt, driverSupportVisibility, location, name, updatedAt, visibility |
-| Slice_TariffRecurringPeriodDto_ |  | content, pageable |
-| SnoozeAlert | Snoozes an alert. |  |
-| SolarChargingSettings |  | batteryProtectionEnabled, batteryProtectionLockTimeMinutes, minSurplusCurrentForChargingA, solarChargeByDefault, solarChargeGracePeriodSeconds, solarChargingEnabled |
-| SolarChargingState |  | solarChargeOperationalState |
-| SolarForecast |  | items |
-| SolarForecastItem |  | endTimestamp, solarProductionW |
-| SolarForecastRequest |  | timeStart |
-| SolarForecastResponse |  | forecast |
-| SolarInverter |  | result |
-| SolarPanel |  | azimuth, declination, externalId, id, latitude, longitude, nodeId, peakProductionKw |
-| SolarPanel_1 |  | azimuth, declination, integrationUuid, latitude, longitude, peakProductionKw, productionModifier |
-| SolarPanel_2 |  | result |
-| SolarPanel_3 |  | azimuth, declination, peakProductionKw, productionModifier |
-| Sort |  | orderBy |
-| Sort.Order |  | direction, ignoreCase, property |
-| SplitBillingItem |  | id, processed, teamId, userId |
-| SplitBillingSettlement |  | amount, status, total |
-| SponsorTeam |  | publicName |
-| SponsoredChargePoint |  | chargePoint, createdAt, payout, updatedAt |
-| SponsoredChargePointApprove |  | payForSubscriptions, payout, sponsoredChargePointIds |
-| SponsoredChargePointCostChangesReview |  | sponsoredChargePointIds |
-| SponsoredChargePointData |  | createdAt, location, updatedAt |
-| SponsoredChargePointReject |  | sponsoredChargePointIds |
-| SpotPriceAdditionalPercentageComponentMetadata |  | type |
-| SpotPriceAdditionalPriceComponentMetadata |  | kwh, type |
-| SpotPriceComponentMetadata |  | type |
-| StartChargeRequest |  | chargePointId, payingTeamId |
-| StateOfCharge |  | source |
-| States |  | duration, percentage, state |
-| StaticLimit |  | enabled |
-| StaticLimit_1 |  | result |
-| StaticLimit_2 |  | enabled |
-| Stromleser |  | deviceId |
-| Stromleser_1 |  | result |
-| Stromleser_2 |  | deviceId, pin |
-| Subscription |  | createdAt, customerType, state, updatedAt |
-| SubscriptionBillingPeriod | A billing period with start, end, and the amount in the subscription's currency. | amount, currency, end, start |
-| SubscriptionCancellationPreview | Preview of what would happen if the subscription was cancelled, without performing the cancellation. | endAt |
-| SubscriptionCustomerType | Enumerate the various subscription customer types |  |
-| SubscriptionPurchase |  | createdAt, currency, subscription, type |
-| SubscriptionPurchasePaymentAttempt |  | attemptedAt, status |
-| SubscriptionPurchasePaymentAttemptStatus | Outcome of a payment attempt. |  |
-| SubscriptionPurchasePaymentFailureCode | Why a payment attempt failed. |  |
-| SubscriptionPurchasePaymentStatus | Where the purchase's payment stands. |  |
-| SubscriptionPurchaseTypeDto | Enumerate the possible purchase types for subscription purchases |  |
-| SubscriptionReconciliation | Refund or final purchase preview attached to a cancellation. | currentBillingPeriod, reconciliationPeriod, type |
-| SubscriptionServiceConfigCustom |  | additionalFeeAbsolute, additionalFeePercentage, additionalStartingFee, serviceType, subscriptionAdditionalFeeApplicationScope |
-| SubscriptionServiceConfigTaxRefund |  | additionalFeeAbsolute, payoutPerKwh, priceIncludesVat, serviceType |
-| SubscriptionStateReason | Why a subscription is paused. |  |
-| SubscriptionStatsDto |  | active_count, cancelling_count, paused_count, pending_count, total_unpaid_amount, unpaid_count |
-| SubscriptionValidityPeriod | The validity period of the subscription, with optional from (start) and to (end) dates. |  |
-| TariffComponentMetadata |  | type |
-| TariffDto |  | area, createdAt, description, externalId, name, tariffType, timeZone, zipCodes |
-| TariffPeriodGroup |  | activeFrom, activeTo, description |
-| TariffPeriodGroup_1 |  | activeFrom, activeTo, description |
-| TariffPriceResolution | Time granularity of a dynamic price entry. |  |
-| TariffPriceSource | Origin of a dynamic price entry. |  |
-| TariffRecurringPeriod |  | dayOfWeek, price |
-| TariffRecurringPeriodCreateRequestDto |  | dayOfWeek, endHour, groupId, price, startHour, tariffId |
-| TaxRefundMetadata |  | type |
-| Team |  | address, createdAt, currency, id, isFrozen, joinCode, name, paymentMethod, type, updatedAt, userId |
-| TeamAutoWithdrawalOutcome | What happened to one team: |  |
-| TeamAutoWithdrawalReason | Why a team got its result: |  |
-| TeamAutoWithdrawalResult |  | autoWithdrawNextAt, reason, result, teamId |
-| TeamAutoWithdrawalSummary |  | alreadyOff, alreadyOn, disabled, enabled, failed, ineligible, invoiceWithdrawConflict, noBankAccount, notYours, requested |
-| TeamDto.TeamCategoryDto |  | identifier, name |
-| TeamDto.TeamTagDto |  | name |
-| TeamEvseGridStatusV2Response |  | id, isSubscribed, name, status |
-| TeamGridBulkFailure |  | chargePointId, errorCode, message |
-| TeamGridBulkResult |  | failed, succeeded |
-| TeamGridStatusV2Response |  | description, isSubscribed, name, subscribeCta, subscribedCount, subscribedCountText, title, totalCount, unsubscribeCta, unsubscribeDialogBody, unsubscribeDialogConfirm, unsubscribeDialogTitle |
-| TeamMember |  | access, canPayForChargesCountryIds, chargePointIds, id, role, state, teamWalletChargePaymentType |
-| TeamMemberAccess_1 | definitions: |  |
-| TeamMemberFeeDto |  | monthlyPrice, name |
-| TeamMemberProfile |  | id, name, role, teamWalletChargePaymentType |
-| TeamOnboardingResult |  | status |
-| TeamSettings |  | autoAcceptInvitationRequests, autoGenerateChargePointGroups, invoiceWithdraw, joinCode, selfRegisterChargeKeys, showMembersOnApp, teamId |
-| TeamWalletChargePaymentType | On which chargers is the team member allowed to pay with Team Wallet? |  |
-| ThemeCreate |  | app_image, app_primary_color, app_secondary_color, name, portal_fav_icon, portal_image, portal_primary_color, portal_secondary_color |
-| ThemeDto |  | favIconUrl, logoUrl, name, operator, primaryColor, secondaryColor, title |
-| ThemeOperatorDto |  | identifier |
-| ThirdPartyIntegrationStatusDto | Status of a single third-party integration |  |
-| ThirdPartyIntegrationsDto | Status of third-party integrations for the calling operator | allStar |
-| TimePeriod |  | dailyPerformance, date |
-| Token |  | accessToken, accessTokenExpirationDate, refreshToken, refreshTokenExpirationDate |
-| UpdateAutoStart | Request body for changing auto-start state | state |
-| UpdateBankAccount |  | type |
-| UpdateChangeLogComment |  | comment |
-| UpdateChargePointPublishSettings | Update payload for charge point publish settings. |  |
-| UpdateChargingRule |  | isActive, isSponsored, name, settings, type |
-| UpdateEvseRequest |  | updateExternalPowerLimit |
-| UpdateFirmware |  | location |
-| UpdateLocalPaymentTerminalDto |  | idTag, idTagPrefix, name, payingTeamId |
-| UpdateOperatorList |  | name |
-| UpdateOperatorListItems |  | action, items |
-| UpdateOperatorTeam |  | operatorTeam |
-| UpdatePowerLimitScheduleRequest |  | powerLimitSchedule |
-| UpdateProfileMembersAction | Action to perform on team members in the profile |  |
-| UpdateProfileMembersDto |  | action |
-| UpdateRfidChargeIntentRequest |  | scheduleOverrides |
-| UpdateScheduleEntry |  | day_of_week, from, to |
-| UpdateSubscription |  | discountAbsolute, discountPercentage, nextPurchaseAt |
-| UpdateTariffRequest |  | active, area, countryId, currencyId, description, externalId, name, pricesWithVat, timeZone |
-| UpdateTeamMemberFeeDto |  | monthly_price, name |
-| UpsertChargePointTicket | Creates or updates the reference to an external ticket on a charge point. | status, title |
-| User |  | id |
-| ValidateCodeRequestDto |  | code |
-| Vehicle |  | chargeIntent, vehicleIdTag |
-| VehicleBrand |  | name |
-| VehicleConnector |  | name, slug |
-| VehicleModel |  | brand, connectors, displayName, model |
-| Vehicle_2 |  | id |
-| VerificationOutcome | Whole-charge verification verdict, ordered by how much attention it demands: `flagged` > `inconclusive` > `noted` > `verified`. |  |
-| VerificationResult |  | category, details, detectedAt, id, outcome, outcomeLabel, resultKey, resultType, resultVersion, severity |
-| VioconMeterIntegration |  | meterIdentifier, timeoutSeconds |
-| VisibilityType | definitions: |  |
-| Wallet |  | ownerType |
-| WalletTransaction |  | createdAt, fromCurrency, group, kind, state, toCurrency |
-| WebhookConfig |  | eventTypes, webhookSecret, webhookUrl |
-| WebhookEntry |  | createdAt, eventType, payload, status |
-| WebhookEntryPayload |  | entityType, eventType |
-| WelcomeEmailItemResult |  | status |
-
-## v2
-
-| Name | Description | Required fields |
-|---|---|---|
-| AddVehicleUser |  | userId |
-| AdditionalPricing |  | type, value |
-| Address |  | address1, city, zip |
-| AfirChargePointDto |  | connectors, evseId, id, isAvailable, isOperational, location, openingHours |
-| AfirChargePointDto.OpeningHours |  | openTwentyFourSeven |
-| AfirChargePointDto.OpeningHours.Schedule.OpeningHourEntry |  | from, to |
-| Alert | An operational alert aggregating one or more issues for your operator. | id, scope, status, type |
-| AlertComment | A comment left on an alert or an issue. | authorName, body, createdAt, id |
-| AlertDetail | An alert with its member issues, delivery notifications and event-source breakdown. | chargePointCount, eventCount, id, isManual, issueCount, issues, notifications, operatorId, scope, sources, status, type |
-| AlertEvent | A single raw event attached to an issue. | id, occurredAt, source, type |
-| AlertEventFrequencyBucket | Number of events in one day-bucket. | start |
-| AlertNotification | One Monta workflow run triggered by this alert. | channels, id, outcome, triggeredAt, workflowName |
-| AlertScope | What an alert or issue is about. | id, type |
-| AlertScopeInput | What a new alert or issue is about. | id, type |
-| Amenity |  | attribute |
-| AmenityRequest |  | attribute |
-| AmenityUpdate |  | attribute |
-| AppliedPriceGroupTeam |  | appliedChargePointCount, appliedCostCount, appliedMemberCount, appliedRoamingCount, teamId, teamName, totalChargePointCount, totalMemberCount |
-| ApplyChargePoints |  | charge_point_ids |
-| ApplyRevenueShareAgreement |  | policyCode, recipientTeamId, sourceTeamId |
-| ApplyTeamMemberFeeDto |  | team_member_ids |
-| AttachEvseRequest |  | chargingStationIdentity, connectorId, loadManagementDisabled, phaseSetup, zeroAllowed |
-| AuditEvent | An event describing a single action taken within the system by a user | action, entityId, entityType, id, metadata, operatorId, timestamp, user |
-| AuditEventSource | What initiated the action that produced the event | type |
-| AuthorizationLink |  | authFlow, authorizeLink, provider |
-| AutoStart | Auto-start status of a charge point | autoStart |
-| AutoStartStatus | Auto-start status values |  |
-| AutoStartUpdateState | Allowed values for the auto-start update body |  |
-| AvailableEvse |  | chargingStationIdentity, connectorId |
-| AvailableEvseList |  | evses |
-| BankAccount |  | createdAt, name |
-| Breakdown |  | components, subTotalMasterPrice, subTotalPrice, subTotalSecondaryPrice |
-| BreakdownSummary |  | totalAdjustments, totalFees, totalMasterPrice, totalPrice, totalSecondaryPrice |
-| BulkCreatePromotionCode |  | amount, codes, name |
-| BulkCreateSubscription |  | planIds |
-| BulkCreateSubscriptionResult |  | status |
-| BulkInviteTeamMember |  | members |
-| BulkInviteTeamMemberItem |  | role |
-| BulkInviteTeamMemberResult |  | status |
-| BulkRebootChargePointDto |  | chargePointIds |
-| BulkTeamAutoWithdrawal |  | enabled, teamIds |
-| BulkTeamAutoWithdrawalResult |  | results, summary |
-| BulkTeamOnboarding |  | onboardingSteps, teamIds |
-| BulkTeamOnboardingResult |  | results |
-| BulkUpdateChargePointDto |  | chargePointIds |
-| Cdr |  | chargeEndedAt, chargeId, id, operatorId, payload |
-| CdrExportAccepted |  | message, status |
-| CdrExportRequest |  | email, from, to |
-| ChangeLogCount |  | total |
-| Charge |  | costBreakdown, createdAt, emaidProviderId, humanReadableId, kwhPerHour, kwhPerMaxResolution, priceBreakdown, protocolData, publicChargePoint, rawState, state, type, updatedAt, user |
-| ChargeAuthToken |  | createdAt, identifier, type, updatedAt |
-| ChargeAuthentication |  | id, type |
-| ChargeBreakdown |  | chargeId, costBreakdown, priceBreakdown |
-| ChargeCost |  | time |
-| ChargeEmissionFactorDto | One emission factor, with the published set it came from. |  |
-| ChargeHistoryItem |  | chargePointIdentity, connectorId, internalChargeId, nodeId, nodeName, ocppChargeId, startTime, status |
-| ChargeImpactBasisDto | The emission factors behind the figures above, as they stood when the charge ran. |  |
-| ChargeImpactReportDto | Estimated CO2 impact of a single charge. |  |
-| ChargeIntent |  | scheduleOverrides, type |
-| ChargeIntentInstance |  | intentSource, priority, target, type |
-| ChargeKeyBulkIds |  | ids |
-| ChargeKeyBulkImport |  | chargeKeys |
-| ChargeKeyBulkImportError |  | message |
-| ChargeKeyBulkImportResult |  | created, errors |
-| ChargeKeyBulkResult |  | results |
-| ChargeKeyBulkUpdate |  | chargeKeys |
-| ChargeKeyBulkUpdateRow |  | id |
-| ChargeKeyLimitCap | A set of charge key usage limit caps: the highest usage limits a charge key may be given. | max, recommended |
-| ChargeMetadata |  | type |
-| ChargePoint |  | cablePluggedIn, connectors, createdAt, deeplinks, evseId, id, isActive, location, protocolData, reservable, roaming, showOnMap, teamId, updatedAt, visibility |
-| ChargePointBrand |  | identifier, name |
-| ChargePointCTClamps |  | chargePointIdentity |
-| ChargePointCTClamps_1 |  | result |
-| ChargePointCTClamps_2 |  | chargePointIdentity |
-| ChargePointConnector |  | identifier, name |
-| ChargePointDataConsumption | Network (SIM) data consumption for a charge point over a period | consumptions, totalConsumption |
-| ChargePointDeeplinks |  | app, web |
-| ChargePointGridV2Response |  | name, subscription |
-| ChargePointIntegrationStateDto | Enumerate the possible states for a charge point integration |  |
-| ChargePointIntegrationType | definitions: |  |
-| ChargePointIntegration_v2 |  | chargePointIdentity, createdAt, integrationTypeIdentifier, serialNumber, state |
-| ChargePointLog |  | id, message, timestamp |
-| ChargePointLogResult.CursorPage |  | data, meta |
-| ChargePointLogResult.CursorPage.CursorPageMeta |  | hasMore, paginationType, perPage |
-| ChargePointLogResult.OffsetPage |  | data, meta |
-| ChargePointLogResult.OffsetPage.OffsetPageMeta |  | currentPage, itemCount, paginationType, perPage, totalItemCount, totalPageCount |
-| ChargePointModel |  | brand, features, identifier, name |
-| ChargePointModelDto.ChargePointBrandDto |  | name |
-| ChargePointModelFeature |  | key |
-| ChargePointOcppStatus | Various types of Charge Point OCPP protocol statuses |  |
-| ChargePointPublishSettings | Settings that control whether a charge point exposes a public web link showing live charge data. |  |
-| ChargePointSensor |  | createdAt, type, updatedAt |
-| ChargePointSensorType | Various types of Charge Point Sensors. |  |
-| ChargePointState | Various types of Charge Point states. |  |
-| ChargePointStatisticsDto |  | fromDate, sessionSuccessRate, toDate, totalEnergyConsumed, totalSessions |
-| ChargePointTicket | Reference to a ticket in an external maintenance or ticketing system, linked to a charge point. | createdAt, externalId, status, system, title, updatedAt |
-| ChargePoint_v2 |  | createdAt, deeplinks, evseId, location, operatorName, protocolData, state, supportedConnectors, updatedAt, visibility |
-| ChargePrice |  | time |
-| ChargeScheduleItem |  | currentA, end, numberOfPhases, powerW, start |
-| ChargeStateDto | Enumerate the various types of charge state |  |
-| ChargeVerification |  | confirmations, flags, inconclusive, notApplicable, outcome, results, unresolvedFlags |
-| ChargeVerificationResults |  | confirmations, flags, inconclusive |
-| Charge_1 |  | ocppChargeId, startTime |
-| Charger |  | ctClamps, id, identity, name, phaseMode, phaseSwitchMinIntervalSeconds, phaseSwitching, solarCharge, teamId |
-| Charger.Charge |  | isControlled, isSolarCharge |
-| Charger.ChargeUser |  | id, identifier |
-| Charger.ChargingPowerOverrideRange |  | minKw |
-| ChargesInsightByChargeAuthTokenReportDto |  | consumptions, identifier, type |
-| ChargesInsightByChargeAuthTokenReportDto.Consumption |  | chargeType, totalGrossPrice, totalKwh, totalNetPrice, totalSessions, totalVat |
-| ChargesInsightChargerReport |  | chargePointId, consumptions, teamId |
-| ChargesInsightChargerReportDto.Consumption |  | totalKwh, totalSessions |
-| ChargesInsightDriverMemberCostsReport |  | consumptions, teamId, teamMemberId, userId |
-| ChargesInsightDriverMemberCostsReportDto.Consumption |  | chargeType, countryBreakdown, totalGrossPrice, totalKwh, totalNetPrice, totalSessions, totalVat |
-| ChargesInsightDriverMemberCostsReportDto.Consumption.CountryBreakdown |  | countryCode, totalGrossPrice, totalKwh, totalNetPrice, totalSessions, totalVat |
-| ChargesInsightDriverReport |  | consumptions, teamId, teamMemberId, userId |
-| ChargesInsightDriverReportDto.Consumption |  | chargeType, totalGrossPrice, totalKwh, totalNetPrice, totalSessions, totalVat |
-| ChargingRuleDto |  | creatorUserId, isActive, isSponsored, name, settings, supportedChargingRuleTypes, type |
-| ChargingRuleScheduledChargeSettingsDto |  | start, stop |
-| ChargingRuleScheduledChargeSettingsResponseDto |  | start, stop |
-| ChargingRuleSmartChargeSettingsDto |  | beReadyAt, start |
-| ChargingRuleType | Types of Charge Point Charging Rules |  |
-| CircuitSettings |  | numPhases, voltageLevelVLN |
-| ClearChargingProfileConfirmation |  | status |
-| CompleteTariff |  | periodGroups, tariff |
-| Component |  | description, masterPricing, price, type |
-| ComponentMetadataDto |  | type |
-| ComponentMetadataTypeDto | Enumerate the various types of metadata.The content of metadata payloads may differ depending on the typefor example, a tariff payload is different from a spot-price payload. |  |
-| ComponentTypeDto | Enumerate the various component types.component types identify the component inside a break down |  |
-| ConnectThirdPartyIntegrationDto | Request body for connecting a third-party integration | name |
-| ConsentRequest |  | consent_type |
-| Consumer |  | clientId, createdAt, name, operatorIds, scopes, teamIds |
-| CostCenter |  | createdAt, externalId, name, updatedAt |
-| Country |  | alpha2Code, id, name, sanctioned |
-| CountryArea |  | countryId, id, level, name |
-| CreateAdditionalPricingDto |  | type, value |
-| CreateAlert | A manual alert, optionally attached to existing issues. | scope, type |
-| CreateAlertComment | A comment on an alert or an issue. | body |
-| CreateAuthorizationLink |  | redirectUri, userId |
-| CreateBankAccount |  | name, type |
-| CreateChargeAuthToken |  | identifier, teamId, type |
-| CreateChargePoint |  | chargePointModelId, maxKw, name, siteId, teamId, type, visibility |
-| CreateChargePointOcppConfig |  | key, store |
-| CreateChargePointSensor |  | type |
-| CreateChargingRule |  | creatorUserId, isActive, isSponsored, name, settings, type |
-| CreateCostCenter |  | externalId, name |
-| CreateDeeplink |  | destination, destinationType |
-| CreateFeatureGroup |  | ids, relationType |
-| CreateInstallerJobDto |  | siteId |
-| CreateIssue | A manually reported issue. | scope, type |
-| CreateLocalPaymentTerminalDto |  | idTag, idTagPrefix, name, payingTeamId, teamId |
-| CreateNodeRequest |  | name, parentNodeId |
-| CreateOdometerReading |  | odometerKm |
-| CreateOnboardingProfile |  | name, steps |
-| CreateOperatorList |  | listType, name |
-| CreateOrUpdateChargePointIntegration |  | chargePointId, chargePointModelId, serialNumber |
-| CreateOrUpdateGracePeriod |  | endTime, startTime |
-| CreateOrUpdatePriceGroupDto |  | masterPrice, name, type |
-| CreateOrUpdatePricingDto |  | endAtFullyCharged, price, type, vat |
-| CreatePriceGroupTag |  | name |
-| CreatePromotionCode |  | amount, code, name |
-| CreateRevenueSharePolicy |  | kind, moneyFlow, name, policyType, policyValue, seller, validFrom |
-| CreateRfidChargeIntent |  | rfid, scheduleOverrides, type |
-| CreateScheduleDto |  | name, teamId, timezone |
-| CreateScheduleEntryDto |  | dayOfWeek, from, to |
-| CreateSite |  | address, name, teamId, visibility |
-| CreateSolarPanelRequest |  | azimuth, declination, latitude, longitude, peakProductionKw |
-| CreateSponsoredChargePointDto |  | payoutSchedule |
-| CreateSubscription |  | customerType |
-| CreateTeamDto |  | address, contactEmail, name, type |
-| CreateTeamMember |  | role |
-| CreateTeamMemberFeeDto |  | monthly_price, name |
-| CreateTeamMemberProfile |  | canPayForChargesCountryIds, description, name, role, teamWalletChargePaymentType |
-| CreateTeamTariff |  | active, area, countryId, currencyId, description, externalId, name, pricesWithVat, timeZone, zipCodes |
-| CreateTeamTariffPeriodGroup |  | activeFrom, activeTo, description, recurringPeriods |
-| CreateTeamTariffRecurringPeriod |  | dayOfWeek, endHour, price, startHour |
-| CreateTeamTariffRequest |  | periodGroups, tariff |
-| CreateUser |  | countryId |
-| CreateVehicle |  | name, teamId |
-| CreateVehicleIdIntent |  | batteryCapacityKwh, scheduleOverrides, type, vehicleIdTag |
-| CreatedOrUpdateAddress | Address information | countryId |
-| CreatedPromotionCode |  | code, id |
-| Currency |  | identifier, name |
-| CurrencyDto |  | decimals, id, identifier, name, name_localized |
-| Currency_1 |  | decimals, identifier |
-| CursorBasedResponse |  | data, meta |
-| CursorBasedResponse_1 |  | data, meta |
-| CursorBasedResponse_10 |  | data, meta |
-| CursorBasedResponse_2 |  | data, meta |
-| CursorBasedResponse_4 |  | data, meta |
-| CursorBasedResponse_5 |  | data, meta |
-| CursorBasedResponse_6 |  | data, meta |
-| CursorBasedResponse_7 |  | data, meta |
-| CursorBasedResponse_8 |  | data, meta |
-| CursorBasedResponse_9 |  | data, meta |
-| CursorPage_ChargeHistoryItem_ |  | content, currentSize, perPage, totalSize |
-| CustomHeaders |  | headers |
-| DailyDataConsumption |  | date |
-| DashboardNetworkOverviewDto |  | disconnectedCount, errorCount, maintenanceCount, totalChargePointCount |
-| DataTransferMeterIntegration |  | chargePointIdentity, timeoutSeconds |
-| DeeplinkDto |  | createdAt, destinationType, updatedAt |
-| DefaultComponentMetadata |  | type |
-| DeleteMontaMqttMeter |  | meterUuid |
-| DeleteTariffConfirmationDto |  | confirm |
-| DetailedBreakdown |  | adjustments, breakdown, currency, fees, summary |
-| DurationFeeComponentMetadata |  | type |
-| EInvoice |  | currencyCode, documentType, grossAmount, id, invoiceNumber, issueDate, netAmount, periodFrom, periodTo, vatAmount, walletId |
-| EInvoiceDetail |  | currencyCode, documentType, id, invoiceNumber, issueDate, lines, periodFrom, periodTo, taxSubtotals, totals, walletId |
-| EInvoiceIdentifier |  | id, scheme |
-| EInvoiceLine |  | id, itemName, netAmount, quantity, taxes, unitCode, unitPrice |
-| EInvoiceLineTax |  | countryCode, taxCategory, taxPercent |
-| EInvoiceParty |  | companyName, countryCode, identifiers, ownerId, ownerType |
-| EInvoiceSubmission |  | status |
-| EInvoiceTaxSubtotal |  | countryCode, taxAmount, taxCategory, taxPercent, taxableAmount |
-| EInvoiceTotals |  | grossAmount, netAmount, vatAmount |
-| EReport |  | b2cLines, crossBorderInvoices, id, periodFrom, periodTo, revision, typeCode |
-| EReportB2cCategory | Whether a domestic B2C line declares goods or services |  |
-| EReportB2cLine |  | category, currencyCode, date, netAmount, taxSubtotals, transactionCount, vatAmount |
-| EReportB2cTaxSubtotal |  | netAmount, transactionCount, vatAmount, vatPercentage |
-| EReportCrossBorderInvoice |  | buyerCountryCode, buyerIdentifierScheme, buyerIdentifierValue, buyerName, currencyCode, invoiceNumber, issueDate, netAmount, taxSubtotals, vatAmount |
-| EReportCrossBorderTaxSubtotal |  | netAmount, taxCategory, vatAmount, vatPercentage |
-| EReportDeclarant |  | companyName, countryCode, identifiers, ownerId, ownerType |
-| EReportDeclarantRef |  | ownerId, ownerType |
-| EReportIdentifier |  | id, scheme |
-| EReportOwnerType | Whether a declarant is a team or an operator |  |
-| EReportTypeCode | `IN` for an initial declaration, `RE` for a rectificative that restates it in full |  |
-| ElectricCurrentType | definitions: |  |
-| EnergyMeterValues |  | measuredAt |
-| EnergySource |  | source |
-| EnergySourceItem |  | source |
-| EnergySourceRequest |  | source |
-| EnergyVehicleListItem |  | operatorId, siteId, siteName, type, vehicleIdTag |
-| Enode |  | vendorType |
-| EnodeRegistrationLinkResult | EnodeRegistrationLinkResult | result |
-| Enode_1 |  | result |
-| Enode_2 |  | vendorType |
-| EnvironmentalImpact |  | category |
-| EnvironmentalImpactItem |  | category |
-| EnvironmentalImpactRequest |  | category |
-| Evse |  | chargingStationIdentity, connectorId, loadManagementDisabled, phaseSetup, zeroAllowed |
-| EvseAllocationSeries |  | allocatedCurrentA, allocatedPowerW, evseId, time |
-| EvseAllocations |  | series |
-| EvseMove |  | targetNodeId |
-| EvseStateHistoryResponse |  | endAt, measurements, startAt |
-| EvseStateItem |  | chargePointIdentity, connectorId, state |
-| EvseStateMeasurement |  | evseStates, timestamp |
-| ExceptionalPeriod |  | periodBegin, periodEnd |
-| ExceptionalPeriodRequest |  | periodBegin, periodEnd |
-| ExemptState |  | duration, percentage |
-| FeatureCatalog |  | name, type |
-| FeatureGroupConfiguration |  | featureCatalog, featureConfiguration, id |
-| FeatureGroupDto |  | id, name |
-| FilterMatchCount |  | count |
-| FilterMatchCountRequest |  | filterDefinition |
-| FiscalDeclarationRequest |  | issuanceScope |
-| FiscalRegistrationRequest |  | declaration |
-| ForecastItem |  | forecastPowerKw, isPowerEnoughForCharging, timestamp |
-| FuseProtectionSettings |  | fuseLimitCurrentA, fuseProtectionEnabled, fuseProtectionNotificationEnabled, fuseSafetyMarginCurrentA |
-| FuseProtectionState |  | fuseProtectionOperationalState |
-| GenericPaymentSession |  | externalId, provider |
-| GracePeriod |  | endTime, startTime |
-| GridServiceProviderFeedbackMessages |  | configurationSaved, meterIdUpdated, subscribeSuccess, unsubscribeSuccess |
-| GridServiceProviderMeterId |  | label, status |
-| GridSubscriptionV2 |  | description, status, title |
-| HistoricalMeterValuesData |  | currentL1A, currentL2A, currentL3A, kwh, powerL1W, powerL2W, powerL3W, powerW, soc, time, voltageL1V, voltageL2V, voltageL3V |
-| HomeState |  | chargePoints, homeIdentity, integrations, settings |
-| HomeStateDto |  | chargePoints, homeIdentity, integrations, settings |
-| IdleFeeComponentMetadata |  | from, to, type |
-| InstallerJob |  | createdAt, operator, publicLink, tasks |
-| InstallerJobTask |  | createdAt |
-| IntentSource |  | type |
-| InvoiceDto |  | createdAt, currency, displayNumber, dueAt, from, id, status, to, totalPayableBalance, walletId |
-| InvoiceRequest |  | id, requestedAt, status |
-| Issue | A single operational issue for your operator. | id, scope, status, type |
-| IssueDetail | An issue with its day-bucketed event trend and paginated events. | eventCount, eventFrequency, events, id, operatorId, scope, status, type |
-| IssueSourceBreakdown | One dimension's top entries, e.g. | dimension, entries, title |
-| IssueSourceEntry | One breakdown row. | label |
-| IssueSources | Sentry-style tag breakdowns aggregated over an issue's events. | breakdowns |
-| KwhConsumption |  | time |
-| KwhPerTime |  | time |
-| LocationDto |  | latitude, longitude |
-| LockCableDto |  | lock |
-| MapResultChargePoint_v2 | Reduced model of Charge Point | connectors, deeplinks, location, visibility |
-| MapResultCluster_v2 | Cluster model | coordinates |
-| MapResultSite_v2 | Reduced model of Site | connectors, location, name, visibility |
-| MapResult_v2 |  | chargePoints, cluster, sites |
-| Message | A message your operator sent to a user. | body, channels, createdAt, deliveryResults, id |
-| MessageChannels | The channels a message is delivered on. |  |
-| MessageDeliveryResults | Per-channel delivery outcome. |  |
-| MessageDeliveryStatus | Delivery outcome for a single channel. | at, status |
-| Meter |  | properties, type |
-| MeterMove |  | targetNodeId |
-| MeterValues |  | measuredAt |
-| Money |  | amount, currency, locale |
-| MontaAppResponse | Standard response format for all Monta API endpoints | environment, origin, status, statusCode |
-| MontaAppResponse.ErrorDetail | Field validation error details |  |
-| MontaAppResponse.ErrorDetail.Body | Individual validation error message | message |
-| MontaHttpStatus | HTTP status codes used in Monta API responses |  |
-| MontaMqttMeterIntegration |  | meterUuid, timeoutSeconds |
-| MontaPage.Meta |  | currentPage, itemCount, perPage, totalItemCount, totalPageCount |
-| NestedTeam |  | access, createdAt, parentTeam, state, userRole |
-| NestedTeamInvite |  | access, nestedTeamId, parentTeamId, priceGroupId |
-| Node |  | id, name |
-| NodeThresholds |  | bufferA, fuseLimitA, powerLimitSchedule, powerLimitW, time |
-| OdometerReading |  | capturePhase, chargeId, confidence, confidenceLabel, editable, id, odometerKm, readingAt, source, sourceLabel |
-| OffsetBasedResponse |  | data, meta |
-| OffsetBasedResponse_1 |  | data, meta |
-| OffsetBasedResponse_11 |  | data, meta |
-| OffsetBasedResponse_12 |  | data, meta |
-| OffsetBasedResponse_13 |  | data, meta |
-| OffsetBasedResponse_14 |  | data, meta |
-| OffsetBasedResponse_15 |  | data, meta |
-| OffsetBasedResponse_16 |  | data, meta |
-| OffsetBasedResponse_17 |  | data, meta |
-| OffsetBasedResponse_18 |  | data, meta |
-| OffsetBasedResponse_19 |  | data, meta |
-| OffsetBasedResponse_2 |  | data, meta |
-| OffsetBasedResponse_20 |  | data, meta |
-| OffsetBasedResponse_21 |  | data, meta |
-| OffsetBasedResponse_22 |  | data, meta |
-| OffsetBasedResponse_23 |  | data, meta |
-| OffsetBasedResponse_24 |  | data, meta |
-| OffsetBasedResponse_25 |  | data, meta |
-| OffsetBasedResponse_26 |  | data, meta |
-| OffsetBasedResponse_27 |  | data, meta |
-| OffsetBasedResponse_28 |  | data, meta |
-| OffsetBasedResponse_29 |  | data, meta |
-| OffsetBasedResponse_3 |  | data, meta |
-| OffsetBasedResponse_30 |  | data, meta |
-| OffsetBasedResponse_31 |  | data, meta |
-| OffsetBasedResponse_32 |  | data, meta |
-| OffsetBasedResponse_33 |  | data, meta |
-| OffsetBasedResponse_34 |  | data, meta |
-| OffsetBasedResponse_35 |  | data, meta |
-| OffsetBasedResponse_36 |  | data, meta |
-| OffsetBasedResponse_37 |  | data, meta |
-| OffsetBasedResponse_38 |  | data, meta |
-| OffsetBasedResponse_39 |  | data, meta |
-| OffsetBasedResponse_4 |  | data, meta |
-| OffsetBasedResponse_40 |  | data, meta |
-| OffsetBasedResponse_41 |  | data, meta |
-| OffsetBasedResponse_42 |  | data, meta |
-| OffsetBasedResponse_43 |  | data, meta |
-| OffsetBasedResponse_44 |  | data, meta |
-| OffsetBasedResponse_45 |  | data, meta |
-| OffsetBasedResponse_46 |  | data, meta |
-| OffsetBasedResponse_47 |  | data, meta |
-| OffsetBasedResponse_48 |  | data, meta |
-| OffsetBasedResponse_49 |  | data, meta |
-| OffsetBasedResponse_5 |  | data, meta |
-| OffsetBasedResponse_50 |  | data, meta |
-| OffsetBasedResponse_51 |  | data, meta |
-| OffsetBasedResponse_52 |  | data, meta |
-| OffsetBasedResponse_54 |  | data, meta |
-| OffsetBasedResponse_55 |  | data, meta |
-| OffsetBasedResponse_56 |  | data, meta |
-| OffsetBasedResponse_57 |  | data, meta |
-| OffsetBasedResponse_58 |  | data, meta |
-| OffsetBasedResponse_60 |  | data, meta |
-| OffsetBasedResponse_61 |  | data, meta |
-| OffsetBasedResponse_62 |  | data, meta |
-| OffsetBasedResponse_63 |  | data, meta |
-| OffsetBasedResponse_64 |  | data, meta |
-| OffsetBasedResponse_65 |  | data, meta |
-| OffsetBasedResponse_66 |  | data, meta |
-| OffsetBasedResponse_67 |  | data, meta |
-| OffsetBasedResponse_68 |  | data, meta |
-| OffsetBasedResponse_69 |  | data, meta |
-| OffsetBasedResponse_7 |  | data, meta |
-| OffsetBasedResponse_70 |  | data, meta |
-| OffsetBasedResponse_71 |  | data, meta |
-| OffsetBasedResponse_72 |  | data, meta |
-| OffsetBasedResponse_73 |  | data, meta |
 | OffsetBasedResponse_74 |  | data, meta |
 | OffsetBasedResponse_75 |  | data, meta |
+| OffsetBasedResponse_76 |  | data, meta |
 | OffsetBasedResponse_77 |  | data, meta |
 | OffsetBasedResponse_78 |  | data, meta |
-| OffsetBasedResponse_8 |  | data, meta |
+| OffsetBasedResponse_79 |  | data, meta |
+| OffsetBasedResponse_80 |  | data, meta |
+| OffsetBasedResponse_81 |  | data, meta |
+| OffsetBasedResponse_82 |  | data, meta |
+| OffsetBasedResponse_83 |  | data, meta |
+| OffsetBasedResponse_84 |  | data, meta |
+| OffsetBasedResponse_85 |  | data, meta |
+| OffsetBasedResponse_86 |  | data, meta |
+| OffsetBasedResponse_87 |  | data, meta |
+| OffsetBasedResponse_88 |  | data, meta |
+| OffsetBasedResponse_89 |  | data, meta |
 | OffsetBasedResponse_9 |  | data, meta |
+| OffsetBasedResponse_90 |  | data, meta |
+| OffsetBasedResponse_92 |  | data, meta |
+| OffsetBasedResponse_93 |  | data, meta |
+| OffsetBasedResponse_94 |  | data, meta |
+| OffsetBasedResponse_95 |  | data, meta |
+| OffsetBasedResponse_96 |  | data, meta |
+| OffsetBasedResponse_97 |  | data, meta |
+| OffsetBasedResponse_98 |  | data, meta |
+| OffsetBasedResponse_99 |  | data, meta |
 | OnboardingProfile |  | name, steps |
 | OnboardingStep |  | step |
 | OnboardingWelcomeSlot |  | mode |
-| OnboardingWelcomeText |  | enabled |
+| OnboardingWelcomeText | The team's app-onboarding welcome-screen text override. | enabled |
 | OnboardingWelcomeTextSlot |  | mode |
-| OnboardingWelcomeText_1 | The team's app-onboarding welcome-screen text override. | enabled |
+| OnboardingWelcomeText_1 |  | enabled |
+| OpenDataAdditionalGeoLocation |  | latitude, longitude |
+| OpenDataConnector | OCPI 2.2.1 Connector object | id |
+| OpenDataEnergySource |  | source |
+| OpenDataEvse | OCPI 2.2.1 EVSE object | uid |
+| OpenDataExceptionalPeriod |  | period_begin, period_end |
+| OpenDataGeoLocation |  | latitude, longitude |
+| OpenDataImage |  | url |
+| OpenDataLocation | OCPI 2.2.1 Location object | id |
+| OpenDataPriceComponent | OCPI 2.2.1 PriceComponent object |  |
+| OpenDataRegularHours |  | period_begin, period_end |
+| OpenDataStatusSchedule |  | period_begin, status |
+| OpenDataTariff | OCPI 2.2.1 Tariff object (Monta extension); its id matches a connector's tariff_ids entry |  |
+| OpenDataTariffElement | OCPI 2.2.1 TariffElement object |  |
+| OpenDataTariffRestriction | OCPI 2.2.1 TariffRestrictions object |  |
 | Operator |  | identifier, name |
 | OperatorAdjustmentTransaction |  | fromWalletId, toWalletId |
 | OperatorList |  | id, itemCount, itemCounts, name, operatorId, source |
+| OperatorListExclusion | An entity a filter list's sync won't add back, because it was removed from the list by hand or its proposed addition was rejected. | entityId, entityType, id, reason |
+| OperatorListExclusionsQueued |  | queued |
+| OperatorListExclusionsRemoved |  | removed, skipped |
 | OperatorListItem |  | entityId, entityType, id |
 | OperatorListItemRef |  | entityType |
+| OperatorListMembership |  | addedVia |
+| OperatorListMembershipList |  | id, itemCount, name, source |
+| OperatorListMembershipRow |  | list |
+| OperatorListMembershipSection |  | kind, relation, rows, truncated |
+| OperatorListMembershipSubject |  | id |
+| OperatorListProposal | A change a filter list's sync proposes and waits on an operator to accept or reject: adding an entity that now matches the filter, or removing one that no longer does. | action, entityId, entityType, id, status |
+| OperatorListProposalDecision | Whether to accept the proposals or reject them. |  |
+| OperatorListProposalResolution | Which of the requested proposals were resolved, and which were skipped. | resolvedProposalIds, skippedProposalIds |
+| OperatorListProposalsQueued | How many pending proposals were queued to be resolved. | queuedProposalCount |
 | OperatorListSyncMode | Reconciliation mode of a filter list. |  |
 | OperatorListSyncRun |  | id, listId, status, trigger |
+| OperatorRoamingCheck |  | context, key, status |
+| OperatorRoamingReadiness |  | checks, isRoamingReady, operatorId |
 | OperatorRole | Enumerate the possible filters for operator role |  |
 | OperatorTeamSetting |  | id |
-| Pageable |  | size, sort |
+| OperatorTeamSettingAllowedOperator |  | id, sourceType |
+| OperatorTeamSettingAllowedOperatorInput |  | id, sourceType |
+| OperatorTeamSettingParty |  | countryCode, partyId |
+| OperatorTeamSettingPartyInput |  | countryCode, partyId |
+| OperatorTeamSettingPriceGroup |  | id, type |
+| OperatorTeamSettingPriceGroupInput | A price group a new account on the template gets | id, type |
+| OperatorTeamSettingWalletRestrictionsInput | Replaces where the account's members may charge on the account's wallet. | cpScope |
+| OutboundWebhookDto |  | entries, pending, timestamp |
+| Outreach | One message your operator sent to an audience of its users. | category, channels, id, sentAt |
+| OutreachAudience | Who an outreach goes to. | type |
+| OutreachPreview | How many an outreach to this audience would reach, sending nothing. |  |
+| OutreachRecipient | One user an outreach was sent to, and its delivery to them. | deliveryResults |
+| Page_TariffRecurringPeriodDto_ |  | totalPages, totalSize |
+| Pageable |  | mode, number, size, sort |
+| ParkingApp | An app drivers can pay for parking in | name |
+| ParkingFeeType | What parking costs drivers: `free`; `paid` from the first minute; `paid-after-minutes`, free for `freeMinutes` minutes and paid after; `unknown` for a fee type this API version doesn't know, which is never accepted on write. |  |
+| ParkingRule | Whether parking at a site is free or paid, and which apps drivers can pay for parking in. | createdAt, feeType, name, parkingApps, updatedAt |
 | ParticipationHistoryMessage |  | body, button_text, end_time, id, start_time, title |
 | ParticipationHistoryRecord |  | id, kwh, payout, payout_label, start_time |
 | ParticipationHistoryReport |  | currency, subtitle, total_kwh, total_kwh_label, total_payout, total_payout_label |
+| PatchCdrDispute | Fields left out stay as they are. |  |
 | PatchChargePointMetadata | Writable subset of \[com.monta.partnerapi.chargepoint.dto.ChargePointMetadataDto\]. |  |
+| PatchCustomFields | The custom fields to merge into the ones already stored on this resource. | customFields |
 | PatchGenericPaymentSession |  | externalId, provider |
+| PatchOperatorTeamSetting | The fields to change; a field left out keeps its value |  |
+| PatchParkingRule | The fields to change; a field left out keeps its value |  |
+| PatchPayterScreenTemplate | The fields to change; a field left out keeps its value |  |
 | PatchPayterSettings | Only the fields sent are changed. |  |
 | PatchSponsoredChargePoint | Note: Only use Optional for fields that can bet set null. |  |
+| PatchStripePaymentTerminal | The fields to change; a field left out keeps its value |  |
+| PatchTeamJoinCode | Changes only the fields sent. |  |
 | PayingTeam |  | publicName |
-| PaymentTerminal |  | chargePointIds, createdAt, id, name, serial, type |
+| PaymentMethodChange |  | type |
+| PaymentTerminal |  | chargePointIds, createdAt, id, name, serial, siteIds, type |
+| PaymentTerminalProvider |  | countryCode, partyId |
 | PaymentTerminalSession |  | committedAmount, createdAt, currency, reservedAmount, status |
+| PayterScreenTemplate |  | name, terminalIds, texts |
 | PeakProtectionSettings |  | peakLimitPowerKw, peakProtectionEnabled, peakProtectionNotificationEnabled, peakSafetyMarginKw |
 | PeakProtectionState |  | peakProtectionOperationalState |
+| PendingCostChange |  | priceGroup |
 | Performance |  | duration, status, usagePercentage |
 | PerificMeterIntegration |  | meterIdentifier, timeoutSeconds |
 | PeriodGroup |  | activeFrom, activeTo, description, id, recurringPeriods, tariffId |
 | Plan |  | active, applicableFor, applicationAudience, id, identifier, name, priceModel, prices, pricesWithVat, serviceConfig, serviceType, visibleInMarketPlace |
+| PlanChange | A plan after a create, update or unpublish, and whether the change has applied | changeStatus, plan |
+| PlanChangeStatus | Whether the change applied, waits for Monta's approval, or applies on a later date |  |
 | PlanPrice |  | currency |
 | PlanServiceConfigCustom |  | additionalFeeAbsolute, additionalFeePercentage, additionalStartingFee |
 | PlanServiceConfigTaxRefund |  | additionalFeeAbsolute, additionalFeePercentage, payoutPerKwh, priceIncludesVat |
+| PlanType | The kinds of plan a partner can create, as the Hub creates them; \[serverPath\] is the server's create route. |  |
 | PlansStats |  | totalMonthlyRevenue |
 | PowerLimitScheduleItem |  | dayOfWeek, endTime, powerLimitW, startTime |
 | Powerfox |  | deviceId |
 | Powerfox_1 |  | result |
 | Powerfox_2 |  | password, username |
-| PriceGroup |  | name |
+| PreAuthAmountInput | An amount as an integer in units of 10\^-\[decimals\] of the operator's currency, e.g. | amount, decimals |
+| PreAuthEstimate |  | bufferKwh, bufferPercentage, isDefault, kwh |
+| PreAuthEstimate_1 |  | bufferPercentage, bufferWh, energyWh, incremental, isDefault |
+| PreAuthIncremental |  | finalRaise, firstHoldFactor, maximumHoldMultiplier, raiseThresholdPercentage |
+| PreAuthIncremental_1 |  | finalRaise, firstHoldFactor, maximumHoldMultiplier, raiseThresholdPercentage |
+| PreAuthPaymentTerminal |  | raises |
+| PreAuthScenario | Who pays and how, which decides the settings that size a pre-auth. |  |
+| PreAuthScenario_1 | Who pays and how, which decides the settings that size a card pre-authorization. |  |
+| PreAuthSettings |  | estimate, feeAmount, operatorId, scenario, walletBalanceCap |
+| PreAuthWalletBalanceCap |  | inForce, inherited, source, value |
+| PreviewOutreachRequest | An audience to count before sending to it. | audience, category |
+| PriceGroup |  | appliedTo, createdAt, id, isRegulated, masterPrice, name, tariffs, type |
 | PriceGroupAppliedTo |  | chargePoints, sites, teamMembers |
+| PriceGroupApply |  | scope, status |
+| PriceGroupApplyScope | What an apply run was started for. |  |
+| PriceGroupApplyStatus | Where an apply run is. |  |
 | PriceGroupTag |  | createdAt, name |
-| PriceGroup_1 |  | appliedTo, createdAt, id, masterPrice, name, tariffs, type |
+| PriceGroup_1 |  | name |
 | PriceItem |  | currencyId, endTime, pricePerKWh, startTime |
+| PriceSimulation |  | chargePointId, currency, notIncluded, priceGroup, sessions |
+| PriceSimulationRequest |  | chargePointId, sessions |
+| PriceSimulationSampleSession |  | chargingMinutes, kwh, start |
+| PriceSimulationSession |  | breakdown, fullyChargedAt, kwh, start, total, unpluggedAt |
 | PricesForecast |  | currency, forecasts, operator, priceGroup |
 | PricesForecastEntry |  | name, pricePerKwh, time |
 | Pricing |  | dynamicPricing, endAtFullyCharged, id, master, price, type, updatedAt, vat |
-| PromotionCode |  | promotionCodeId, status, userId |
+| PromotionAllowance |  | promotionCode |
+| PromotionAllowanceDiscount |  | max, used |
+| PromotionAllowanceEnergy |  | maxKwh, remainingKwh, usedKwh |
+| PromotionCode |  | amount, amountFormatted, autoRedeemOnSignup, code, description, id, type |
+| PromotionCodeBalance | What a driver can still be given on one of your money-capped promotion codes they redeemed | promotionCodeId, remainingDiscountAmount |
+| PromotionCodeBalanceStatus | Where a redemption stands against its promotion code's money cap. |  |
 | PromotionCodeBulkResult |  | created, skippedExistingCodes |
-| PromotionCode_1 |  | amount, amountFormatted, autoRedeemOnSignup, code, description, id, type |
+| PromotionCodeCharge | A charge a promotion code discounted. | id |
+| PromotionCodeRedemption | A user's redemption of a promotion code, with the discount it has given and can still give | id, promotionCodeId, status, userId |
+| PromotionCodeWebhook | A step in a promotion code's life: the code, and the redemption and charge when the step has them | promotionCode |
 | PublicChargePoint |  | chargePointOperatorName, evseId, location |
+| PublicHoliday |  | countryId, date, isHoliday, isPublicHoliday, operatorId |
+| PublicOperator |  | allowNonAdminChangeRequests, defaultRoamingForChargeKeys, features, hasApiAccess, hasFleetAccess, hasVatNumber, id, identifier, isFrozen, isParent, isWhiteLabel, name, recordsMarketingConsent |
+| PublicOperatorFeatures |  | bilateralAgreement, theme |
+| PublicOperatorReference |  | id |
+| PublicSite | A site as anyone on the network sees it on the Monta map: only its public charge points, with the price span across them. | amenities, chargePoints, id, isOwnedByCaller, isPublic, name, operator, supportsAppStart |
+| PublicSiteChargePoint |  | connectorLabels, id, state |
+| PublicSiteChargePointState | A charge point's state as the public network sees it |  |
+| PublicSiteCurrency |  | decimals, identifier |
+| PublicSiteOperator |  | id, name |
+| PublicSitePrice | The span of what a visiting driver pays across the public charge points. | currency, isEstimate |
+| PublicSiteRating |  | average, count |
 | PublicUser |  | displayName, id |
 | PushPricesRequest |  | overlay, prices |
+| PutEmpPolicyCostCenter |  | costCenterId |
+| PutEmpPolicyNetworkRule |  | countries, parties, partyListMode |
 | ReasonDto |  | id, identifier, priority, reason, type |
 | Receipt |  | createdAt, entries, id, totalAmount, vat, version |
 | ReceiptEntry |  | amount, subAmount, title |
 | RecurringPeriod |  | dayOfWeek, endHour, endMinute, groupId, id, isHoliday, price, startHour, startMinute, tariffId |
 | RedeemPromotionCodeDto |  | promotionCodeId, userId |
 | RegisterComplianceRequest | French tax compliance data for an existing team or operator. | fiscal_registration |
+| RegisterGermanyComplianceRequest |  | company, compliance_identifiers, fiscal_registration |
+| RegisterNorwayComplianceRequest | Norwegian tax compliance data for an existing team or operator: the organisation number that finds the company in Brønnøysundregistrene, and the company's declaration. | compliance_identifiers, fiscal_registration |
 | RegularHours |  | periodBegin, periodEnd |
 | RegularHoursRequest |  | periodBegin, periodEnd |
+| RegulatedRate |  | name, tariffId |
+| RemoteCommand | One remote command Monta was asked to send to a charge point, and who asked for it | command, id, metadata, requestedAt, sender |
+| RemoteCommandSender | Who asked Monta to send the command | type |
+| RemoteCommandSenderType | Who asked Monta to send the command: `user` for a person signed in to the Hub or the Monta app, `api-key` for a Partner API key, and `system` for any other caller Monta recorded. |  |
+| RemoteCommandType | The command Monta was asked to send to the charge point: `start-charge` and `stop-charge` start and stop a charge remotely, `reboot` restarts the charge point, `unlock` releases its cable, `sync-charge-keys` pushes its local list of charge keys, and `update-firmware` asks it to install new firmware. |  |
+| RemoveOperatorListExclusions |  | entityIds |
 | ReportDto |  | createdAt, id, imageUrls, operatorId, relationId, relationType, state |
+| ResendRoamingConnectionCdrs |  | periodFrom, periodTo |
+| ResetChargePoint |  | type |
+| ResetChargePointConfirmation |  | status |
+| ResolveAllOperatorListProposals | Accept or reject every pending proposal of a filter list. | decision |
+| ResolveOperatorListProposals | The pending proposals of a filter list to accept or reject. | decision, proposalIds |
 | RevenueShareAgreement |  | code, status |
 | RevenueShareCalculation |  | id |
+| RevenueShareCalculationSession |  | calculationId, policyType |
 | RevenueSharePolicy |  | code, kind, moneyFlow, name, policyType, policyValue, seller, status |
 | RevenueShareSettlement |  | id, status |
+| RevenueShareUnpaidShareTotal |  | amount, currency |
+| RevenueShareUnpaidShares |  | totals |
+| RoamingCdrDelivery | Whether the CDR Monta sent for a roaming charge on your charge points reached each roaming partner. | chargeId, ocpiSessionId, partners |
+| RoamingCdrDeliveryBatch | CDR delivery for each charge asked for that has an OCPI CDR Monta sent. | data, missingChargeIds |
+| RoamingCdrDeliveryBatchRequest | The charges to read CDR delivery for, 1 to 200 at a time. | chargeIds |
+| RoamingCdrDeliveryEvent | What happened to a CDR Monta sent to a roaming partner on your behalf. | attempts, cdrId, partnerCountryCode, partnerPartyId |
+| RoamingCdrPartnerDelivery | The CDR's delivery to one roaming partner. |  |
+| RoamingCdrRepush | What came of asking to send a charge's CDR again. | chargeId, result |
+| RoamingCdrResendOutcome | Why a session's CDR was not queued. |  |
+| RoamingCdrResendSkip | A session in the period whose CDR was not queued. | outcome, sessionIdentification |
+| RoamingConnection | A self-managed OCPI connection between your operator and one roaming partner. | countryCode, createdAt, id, partyId, role, state |
+| RoamingConnectionHealth | When the partner's tokens, locations and tariffs last changed or were last pulled, and any pull still open. | openPulls, state |
+| RoamingConnectionLog | One OCPI message or event on a roaming connection. | id, occurredAt |
+| RoamingConnectionModuleAction |  | module |
+| RoamingConnectionOpenPull | A pull of the partner's data that is still open. | module, status |
+| RoamingConnectionRun | One pull, push, token import or CDR resend on a roaming connection, and what came of it. | id, status |
+| RoamingConnectionRunStarted | The run that started; read it with `GET /roaming-connection-runs/{runId}`. | runId |
+| RoamingExclusiveAgreement | An exclusive agreement of your operator: the accounts it covers have their roaming charge points published only to the agreement's eMSPs. | allAccounts, allEmsps, emspCount, id, status, teamIds |
+| RoamingExclusiveAgreementAccounts | The accounts an exclusive agreement covers, replacing its list. | teamIds |
+| RoamingOcpiPublication | Which OCPI partners should hold the charge point now. | audience, receivers |
+| RoamingOcpiTariff | The OCPI tariff the partner sent, as the partner identifies it. | id |
+| RoamingOutboundTariff | A tariff a roaming partner (CPO) sent Monta, which your drivers pay at the partner's EVSEs, as the price group Monta keeps for it. | fees, id, name, ocpiTariff, tariffs, type |
+| RoamingOutboundTariffParty | The roaming partner (CPO) that sent the tariff. | id |
+| RoamingParty | A roaming partner's OCPI party. | countryCode, partyId |
+| RoamingPublication | Where a charge point is published to roaming partners, and why. | chargePointId, countryFilteredPartners, exclusive, exclusiveAgreements, hubjectPublished, readyForRoaming, roaming |
+| RoamingPublicationAgreement | An exclusive agreement covering the charge point: only its eMSPs receive the charge point. | allEmsps, emsps, id |
+| RoamingTariffModifier | A price change that roaming tariff rules apply to a partner's price. | amountAc, amountDc, name, type |
+| RoamingTariffRule | Which tariff modifier applies to which of your drivers at which partner. | managementType |
+| RoamingTokenImport | A pull of a partner's tokens into a staged import. | connectionId, id, startedAt, status |
+| SaveChargerClaimMatch | Which serials a rule claims. | type |
+| SaveChargerClaimRule | The whole rule, on create and on update. | match, name, operatorTeamSettingId |
+| SaveShopProduct |  | fulfillment, prices, title, unit |
 | SavedPaymentMethod |  | type |
 | Saveeye |  | deviceId |
 | SaveeyeMqtt |  | deviceId |
@@ -1068,14 +2089,32 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | Schedule |  | createdAt, entryCount, id, name, teamId, timezone, visibility |
 | ScheduleEntry |  | dayOfWeek, from, id, to |
 | ScheduleOverride |  | endDay, endTime, startDay, startTime, type |
+| ScheduledPaymentMethodUpdate |  | appliesAt, paymentMethod |
+| SecondaryFeeCapCeiling | The most an operator's EVSEs may raise their per-session secondary fee cap to, next to the cap of the operator's country that applies when an EVSE sets none. | operatorId |
+| SecondaryFeeCapCountryDefault |  | cap, countryId |
+| SecondaryFeeCapCurrency |  | decimals, identifier |
+| SecondaryFeeCapMoney |  | amount, currency |
+| SendFieldServiceJobToPartner | The key of this send; the body is optional. |  |
 | SendMessageRequest | A message to send to one of your users. | body, channels |
+| SendOutreachRequest | One message to send to an audience of your users. | audience, body, category, channels |
 | SendWelcomeEmail |  | items |
 | SendWelcomeEmailItem |  | userId |
 | SendWelcomeEmailResult |  | data, meta |
+| ServicePeriod | A charge point (EVSE) taken out of service on purpose, with the reason why. | chargePointId, id, isOverdue, isRetroactive, revision |
+| ServicePeriodCreateResult |  | chargePointId |
+| ServicePeriodEnded |  | chargePointStillOutOfService, servicePeriod |
+| ServicePeriodNote |  | id |
+| ServicePeriodUser |  | id |
+| ServicePeriodsCreated |  | results |
+| SetChargingProfile |  | connectorId, profile |
 | SetChargingProfileConfirmation |  | status |
 | SetDefaultTeam |  | teamId |
 | SetManualChargeIntentRequest |  | priority, type |
 | SetNodeExternalPowerLimitRequest |  | expiresAt, limitW |
+| SetNotificationsPause |  | items |
+| SetNotificationsPauseItem |  | pausedUntil, userId |
+| SetNotificationsPauseResult |  | data, meta |
+| SetPayterScreenTemplateTerminals |  | terminalIds |
 | SetSiteActiveRequest |  | isActive |
 | SetSiteRequest |  | comment, name, siteConfig |
 | SetTeamChargeIntentRequest |  | type |
@@ -1083,22 +2122,56 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | Settings |  | circuitSettings, fuseProtectionSettings, peakProtectionSettings, solarChargingSettings |
 | SettingsChangeLogEntry |  | action, comment, createdAt, entityId, entityType, id, siteId |
 | ShellyMeterIntegration |  | timeoutSeconds, topicPrefix |
-| SignatureExplanation |  | receivedPayloadBytes, receivedPayloadString, signature, signatureAlgorithm, signatureWithPrefix, webhookSecret, webhookSecretBytes |
+| ShopOrder |  | contact, lines, shippingAddress |
+| ShopOrderLine |  | title |
+| ShopProduct |  | prices, title |
+| SignatureExplanation |  | receivedPayloadBytes, receivedPayloadString, signature, signature256, signature256Algorithm, signature256Header, signature256SignedPayload, signature256Timestamp, signatureAlgorithm, signatureHeaderSent, signatureWithPrefix, webhookSecret, webhookSecretBytes |
 | SignedData |  | endMeter, format |
 | SignedDataFormat | Enumerate the possible charge signed data formats |  |
+| SimCardMonthlyUsage | The data a SIM card used in one month (UTC). | dataUsedMb |
+| SimCardNetwork | The SIM card on the mobile network, as its app last sent it. |  |
+| SimCardNetworkStatus | The SIM card's state on the mobile network, as its provider last saw it. | status |
+| SimCardUpsert | What your app knows about a SIM card. |  |
+| SimCard_1 | A SIM card of one of your operators. | createdAt, iccid, id, source, updatedAt |
 | SimpleTeamMemberDto |  | id |
-| Site |  | comment, id, isActive, name, operatorId |
+| Site |  | connectors, createdAt, driverSupportVisibility, location, name, updatedAt, visibility |
 | SiteAmenities |  | data |
 | SiteAmenitiesUpdate |  | amenities |
+| SiteBusySocLimit | The site's busy SoC limit rules: the busier the site's DC charge points have been, the lower the default SoC limit they set on them. | enforced, occupancyWindowMinutes, rules |
+| SiteBusySocLimitUpdate |  | rules |
 | SiteConfig |  | rampUpProtectionEnabled |
 | SiteConfigRequest |  | defaultChargeIntent, gridConnectionType, rampUpProtectionEnabled, subPrioritization, timeZoneId, vehicleAwareRampUpDurationSeconds |
 | SiteDtoV20240701.PrivateDto |  | driverSupportVisibility, visibility |
 | SiteEnergyMix | Energy mix information for a site | energy_sources, environ_impact |
 | SiteImages |  | images |
+| SiteLayout | Where a site's charge points stand, as the Hub's location layout draws them: a grid of stalls laid over a satellite map or a schematic, with references such as entrances and payment terminals. | background, columns, placements, references, rows |
+| SiteLayoutBackground | * `map` - a satellite map, with stalls placed by `lat`/`lng` |  |
+| SiteLayoutPlacement | One charge point's stall on the grid | chargePointId, column, row |
+| SiteLayoutReference | A landmark drawn on the layout, such as an entrance | id, kind, label |
+| SiteLayoutReferenceEdge | The grid edge a landmark sits on |  |
+| SiteLayoutReferenceKind | What a landmark on the layout is |  |
+| SiteLayoutResponse |  | layout |
+| SiteLayoutUpdate |  | layout |
 | SiteListItem |  | chargePointIds, comment, currentPowerW, id, isActive, name, numberOfEvses, numberOfSubgroups, operatorId |
+| SiteOccupancies |  | data |
+| SiteOccupancy | One measurement of how occupied a site's DC charge points were | chargePointCount, chargingStationCount, measuredAt, occupancyPercent, occupancyWindowMinutes, visibility |
+| SiteOccupancyVisibility | * `public` - the site's public DC charge points |  |
+| SiteRoamingPublication | Where each charge point of a site is published to roaming partners. | data, siteId |
 | SiteStatisticsDto |  | fromDate, sessionSuccessRate, toDate, totalEnergyConsumed, totalSessions |
+| SiteTaxChargeComponent | * `energy` |  |
+| SiteTaxJurisdictionLevel | * `federal` |  |
+| SiteTaxLine | A tax rate on a site: charges at the site's charge points carry it, within the conditions the line sets | endsOn, excludedComponents, id, jurisdictionLevel, jurisdictionName, minEvsePowerKw, source, sourceRetrievedAt, startsOn, taxRate |
+| SiteTaxLineUpdate | One line to put on the site: an existing tax rate by `taxRateId`, or a new one in `newTaxRate` | source |
+| SiteTaxRate | A tax rate of the site's account or operator, as the Hub's tax rates list shows it | amount, description, id, ownerId, ownerType, rateType, taxType |
+| SiteTaxRateOwnerType | * `team` - the account |  |
+| SiteTaxRateType | * `percentage` - percentage points of the charge |  |
+| SiteTaxSource | * `manual` - entered by hand |  |
+| SiteTaxType | * `state-sales-tax` |  |
+| SiteTaxes |  | data |
+| SiteTaxesUpdate |  | taxes |
+| Site_1 |  | comment, id, isActive, name, operatorId |
 | Site_v2 |  | connectors, createdAt, location, name, operatorName, updatedAt |
-| Slice_TariffRecurringPeriodDto_ |  | content, pageable |
+| Slice_TariffRecurringPeriodDto_ |  | content, empty, numberOfElements, offset, pageNumber, pageable, size |
 | SnoozeAlert | Snoozes an alert. |  |
 | SolarChargingSettings |  | batteryProtectionEnabled, batteryProtectionLockTimeMinutes, minSurplusCurrentForChargingA, solarChargeByDefault, solarChargeGracePeriodSeconds, solarChargingEnabled |
 | SolarChargingState |  | solarChargeOperationalState |
@@ -1107,20 +2180,45 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | SolarForecastRequest |  | timeStart |
 | SolarForecastResponse |  | forecast |
 | SolarInverter |  | result |
-| SolarPanel |  | azimuth, declination, externalId, id, latitude, longitude, nodeId, peakProductionKw |
-| SolarPanel_1 |  | azimuth, declination, integrationUuid, latitude, longitude, peakProductionKw, productionModifier |
-| SolarPanel_2 |  | result |
-| SolarPanel_3 |  | azimuth, declination, peakProductionKw, productionModifier |
+| SolarPanel |  | azimuth, declination, integrationUuid, latitude, longitude, peakProductionKw, productionModifier |
+| SolarPanel_1 |  | result |
+| SolarPanel_2 |  | azimuth, declination, peakProductionKw, productionModifier |
+| SolarPanel_3 |  | azimuth, declination, externalId, id, latitude, longitude, nodeId, peakProductionKw |
 | Sort |  | orderBy |
-| Sort.Order |  | direction, ignoreCase, property |
+| Sort.Order |  | ascending, direction, ignoreCase, nullOrdering, property |
+| SpendCapUsage |  | limit, remaining, spendingLimitId, spendingLimitName, used |
+| SpendingLimit |  | id, name, operatorId, spendCaps, spendCapsEnabled |
+| SpendingLimitAssignment |  | id, spendingLimitId, subjectId |
+| SpendingLimitAssignmentCharge | A charge the subject completed, or one a spending limit refused. | energyKwh, startedAt |
+| SpendingLimitCapUsage |  | limit, remaining, used |
+| SpendingLimitCappedCharge |  | chargeId, evaluatedAt, id |
+| SpendingLimitChargeCountUsage |  | limit, resetsAt, used |
+| SpendingLimitConcurrentChargesUsage |  | active, limit |
+| SpendingLimitRejection |  | id, message, occurredAt, reason, spendingLimitId, spendingLimitName, subjectId |
+| SpendingLimitSpendCap |  | amount, rolloverPeriods |
+| SpendingLimitSpendCapInput | One spend cap of a spending limit being written, its amounts in minor units of the spending limit's currency. | amountMinor, period |
+| SpendingLimitSpendPoint | What the subject spent on one day, counted from midnight to midnight in the spending limit's time zone, the calendar its spend caps reset on | spentOn |
+| SpendingLimitSubjectPressure |  | assignmentId, limit, spendingLimitId, subjectId, used |
+| SpendingLimitSummary |  | blockedCount, governedCount, healthyCount, measuredCount, measurementComplete, overCount, topPressure, warningCount |
+| SpendingLimitUsage |  | spendCaps |
+| SpendingLimitWarning |  | id, limit, occurredAt, percentUsed, spendingLimitId, spendingLimitName, subjectId, thresholdPercent, used, windowStart |
 | SplitBillingItem |  | id, processed, teamId, userId |
 | SplitBillingSettlement |  | amount, status, total |
 | SponsorTeam |  | publicName |
+| SponsoredCharge | A reimbursed charge on a sponsored payout: what the payout pays for that charge | chargeId, sponsoredChargePointId, status |
 | SponsoredChargePoint |  | chargePoint, createdAt, payout, updatedAt |
-| SponsoredChargePointApprove |  | payForSubscriptions, payout, sponsoredChargePointIds |
+| SponsoredChargePointApprove |  | sponsoredChargePointIds |
 | SponsoredChargePointCostChangesReview |  | sponsoredChargePointIds |
 | SponsoredChargePointData |  | createdAt, location, updatedAt |
 | SponsoredChargePointReject |  | sponsoredChargePointIds |
+| SponsoredChargePointWaitingMember | A team member or invite enrolled in home reimbursement, by their own setting or their member group's, who has no sponsored charge point on that team yet | id, status, team, type |
+| SponsoredChargePointWaitingMemberGroup | A member group (team member profile), by id and name | id |
+| SponsoredChargePointWaitingMemberStatus | Why no sponsored charge point exists yet |  |
+| SponsoredChargePointWaitingMemberTeam | A team, by id and name | id |
+| SponsoredChargePointWaitingMemberType | What `id` refers to |  |
+| SponsoredChargeReject |  | reasonCode |
+| SponsoredChargeRejectionReason | Why a reimbursed charge is rejected |  |
+| SponsoredChargeStatus | Where a charge's reimbursement stands |  |
 | SpotPriceAdditionalPercentageComponentMetadata |  | type |
 | SpotPriceAdditionalPriceComponentMetadata |  | kwh, type |
 | SpotPriceComponentMetadata |  | type |
@@ -1130,6 +2228,7 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | StaticLimit |  | enabled |
 | StaticLimit_1 |  | result |
 | StaticLimit_2 |  | enabled |
+| StripeSettings |  | mode |
 | Stromleser |  | deviceId |
 | Stromleser_1 |  | result |
 | Stromleser_2 |  | deviceId, pin |
@@ -1137,6 +2236,10 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | Subscription |  | createdAt, customerType, state, updatedAt |
 | SubscriptionBillingPeriod | A billing period with start, end, and the amount in the subscription's currency. | amount, currency, end, start |
 | SubscriptionCancellationPreview | Preview of what would happen if the subscription was cancelled, without performing the cancellation. | endAt |
+| SubscriptionContact |  | displayName |
+| SubscriptionCoverage |  | cells |
+| SubscriptionCoverageCell |  | currentType, subscriptions, teamType |
+| SubscriptionCoverageSubscription |  | planService |
 | SubscriptionCustomerType | Enumerate the various subscription customer types |  |
 | SubscriptionPurchase |  | createdAt, currency, subscription, type |
 | SubscriptionPurchasePaymentAttempt |  | attemptedAt, status |
@@ -1144,10 +2247,12 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | SubscriptionPurchasePaymentFailureCode | Why a payment attempt failed. |  |
 | SubscriptionPurchasePaymentStatus | Where the purchase's payment stands. |  |
 | SubscriptionPurchaseTypeDto | Enumerate the possible purchase types for subscription purchases |  |
+| SubscriptionPurchaseUnit |  | resourceType |
+| SubscriptionPurchaseUnitResourceType | What a subscription purchase billed for. |  |
 | SubscriptionReconciliation | Refund or final purchase preview attached to a cancellation. | currentBillingPeriod, reconciliationPeriod, type |
 | SubscriptionServiceConfigCustom |  | additionalFeeAbsolute, additionalFeePercentage, additionalStartingFee, serviceType, subscriptionAdditionalFeeApplicationScope |
 | SubscriptionServiceConfigTaxRefund |  | additionalFeeAbsolute, payoutPerKwh, priceIncludesVat, serviceType |
-| SubscriptionStateReason | Why a subscription is paused. |  |
+| SubscriptionStateReason | Why a subscription is not live: why it is paused, or what a pending subscription waits for. |  |
 | SubscriptionStatsDto |  | active_count, cancelling_count, paused_count, pending_count, total_unpaid_amount, unpaid_count |
 | SubscriptionValidityPeriod | The validity period of the subscription, with optional from (start) and to (end) dates. |  |
 | TariffComplete |  | active, area, countryAreaId, countryId, createdAt, currencyId, description, externalId, id, name, pricesWithVat, tariffType, timeZone, zipCodes |
@@ -1156,62 +2261,110 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | TariffPeriodGroup_1 |  | activeFrom, activeTo, description |
 | TariffRecurringPeriod |  | dayOfWeek, price |
 | TariffRecurringPeriodCreateRequestDto |  | dayOfWeek, endHour, groupId, price, startHour, tariffId |
-| TaxRefundMetadata |  | type |
+| TariffWebhookPayload | A tariff as the v2 team tariff read returns it, sent by the tariffs webhook. | periodGroups, tariff |
+| TaxRefund | A tax refund paid under one of your subscriptions | amount, amountPerKwh, createdAt, diffKwh, id, operatorId, subscriptionId, totalKwh, updatedAt |
 | Team |  | address, createdAt, currency, id, isFrozen, joinCode, name, paymentMethod, type, updatedAt, userId |
 | TeamAutoWithdrawalOutcome | What happened to one team: |  |
 | TeamAutoWithdrawalReason | Why a team got its result: |  |
 | TeamAutoWithdrawalResult |  | autoWithdrawNextAt, reason, result, teamId |
 | TeamAutoWithdrawalSummary |  | alreadyOff, alreadyOn, disabled, enabled, failed, ineligible, invoiceWithdrawConflict, noBankAccount, notYours, requested |
+| TeamChargeKeyLimitCaps | A team's own charge key usage limit caps: the highest limits its charge keys may be given. | max |
+| TeamChargePointsCreated | The server's bulk add answers \`{data: \[...\]}\` without pagination; the gateway keeps that shape. | data |
+| TeamChecklistItem |  | context, key, status |
+| TeamCountryChangePreview |  | convertsWallet, currentCountry, currentCurrency, newCountry, newCurrency, teamId |
+| TeamCountryChangeRefusal |  | code |
+| TeamCountryChanged |  | country, currency, teamId |
+| TeamCountryReference |  | id |
+| TeamCurrencyReference |  | id, identifier |
+| TeamDeletionReadiness |  | checks, isDeletable, teamId |
 | TeamDto.TeamCategoryDto |  | identifier, name |
 | TeamDto.TeamTagDto |  | name |
+| TeamEmailDomain |  | addDirectly, domain, id, joinedMemberCount, teamId, usedForSso, verification |
+| TeamEmailDomainMemberGroup |  | id |
+| TeamEmpPolicy |  | components, id, name |
+| TeamEmpPolicyResponse |  | empPolicy |
 | TeamEvseGridStatusV2Response |  | id, isSubscribed, name, status |
 | TeamGridBulkFailure |  | chargePointId, errorCode, message |
 | TeamGridBulkResult |  | failed, succeeded |
 | TeamGridStatusV2Response |  | description, isSubscribed, name, subscribeCta, subscribedCount, subscribedCountText, title, totalCount, unsubscribeCta, unsubscribeDialogBody, unsubscribeDialogConfirm, unsubscribeDialogTitle |
+| TeamJoinCode |  | autoAcceptRequests, code, id, joinedMemberCount, paysPublicPrice, pendingRequestCount, replacesDefaultCode, teamId |
+| TeamJoinCodeReference |  | id |
 | TeamMember |  | access, canPayForChargesCountryIds, chargePointIds, id, role, state, teamWalletChargePaymentType |
-| TeamMemberAccess_1 | definitions: |  |
+| TeamMemberAccess | definitions: |  |
 | TeamMemberFeeDto |  | monthlyPrice, name |
 | TeamMemberProfile |  | id, name, role, teamWalletChargePaymentType |
+| TeamMemberProfileMembersPreview | What the same update of a member group's members would change. | chargeKeysChanging, membersAffected, membersWithReimbursements, reimbursementsChanging, reimbursementsEnding |
+| TeamMemberSpending |  | spendCaps, teamId, teamMemberId |
 | TeamOnboardingResult |  | status |
+| TeamOwnershipTransferReadiness |  | checks, isMovingOperator, isOwnerFixed, isTransferable, teamId |
+| TeamOwnershipTransferred |  | teamId |
 | TeamSettings |  | autoAcceptInvitationRequests, autoGenerateChargePointGroups, invoiceWithdraw, joinCode, selfRegisterChargeKeys, showMembersOnApp, teamId |
+| TeamSubscriptionStateCount |  | count, state, stateReason |
+| TeamTypeChangeReadiness |  | checks, currentType, isChangeable, teamId |
+| TeamTypeChanged |  | teamId, type |
 | TeamWalletChargePaymentType | On which chargers is the team member allowed to pay with Team Wallet? |  |
-| ThemeCreate |  | app_image, app_primary_color, app_secondary_color, name, portal_fav_icon, portal_image, portal_primary_color, portal_secondary_color |
-| ThemeDto |  | favIconUrl, logoUrl, name, operator, primaryColor, secondaryColor, title |
+| ThemeCreate |  | app_image, app_primary_color, app_secondary_color, name, portal_image, portal_primary_color, portal_secondary_color |
+| ThemeDto |  | logoUrl, name, operator, primaryColor, secondaryColor, title |
 | ThemeOperatorDto |  | identifier |
 | ThirdPartyIntegrationStatusDto | Status of a single third-party integration |  |
 | ThirdPartyIntegrationsDto | Status of third-party integrations for the calling operator | allStar |
 | TimePeriod |  | dailyPerformance, date |
 | Token |  | accessToken, accessTokenExpirationDate, refreshToken, refreshTokenExpirationDate |
+| TransferTeamOwnership |  | operatorId |
+| TriggerMessage |  | requestedMessage |
+| TriggerMessageConfirmation |  | status |
+| TriggerMessageType | The message to ask the charging station for: `status-notification` (the status of a connector, or of the charging station and each connector), `meter-values` (the latest meter values), `heartbeat`, `boot-notification`, `firmware-status-notification` (where a firmware update stands) or `diagnostics-status-notification` (where a diagnostics upload stands; sent as `LogStatusNotification` on OCPP 2.0.1). |  |
+| UpdateAdvenirPublishSettings | Enrol this charge point in the French ADVENIR programme, or withdraw it. |  |
 | UpdateAutoStart | Request body for changing auto-start state | state |
 | UpdateBankAccount |  | type |
+| UpdateBusinessSignupLink | Turns the operator's business sign-up on or off | enabled |
 | UpdateChangeLogComment |  | comment |
+| UpdateChargeKeyLimitCeilings | A sub-operator's charge key limit maximums, all three replaced at once. |  |
+| UpdateChargePointPreAuthSettings |  | feeAmount |
 | UpdateChargePointPublishSettings | Update payload for charge point publish settings. |  |
+| UpdateChargePointSecondaryFeeCap |  | amount |
 | UpdateChargingRule |  | isActive, isSponsored, name, settings, type |
+| UpdateCustomFieldDefinition | A field's `type` is fixed when the definition is created, because the values already stored under it are never rewritten. |  |
 | UpdateEvseRequest |  | updateExternalPowerLimit |
+| UpdateFeatureGroupRequest | A change to a feature group: only the fields sent change. |  |
+| UpdateFieldServiceJob | The job details to change; a field left out keeps its value. |  |
 | UpdateFirmware |  | location |
 | UpdateLocalPaymentTerminalDto |  | idTag, idTagPrefix, name, payingTeamId |
+| UpdateNayaxPaymentTerminal |  | serial |
 | UpdateOperatorList |  | name |
 | UpdateOperatorListItems |  | action, items |
 | UpdateOperatorTeam |  | operatorTeam |
+| UpdatePlan | Only the fields sent are changed; a field left out keeps its value. |  |
 | UpdatePowerLimitScheduleRequest |  | powerLimitSchedule |
+| UpdatePreAuthSettings | A change to an operator's pre-auth settings for one scenario: only the fields sent change, and \`null\` clears one. |  |
+| UpdatePriceGroupDiscount | A change to a price-group discount: only the fields sent change. |  |
 | UpdateProfileMembersAction | Action to perform on team members in the profile |  |
 | UpdateProfileMembersDto |  | action |
 | UpdateRfidChargeIntentRequest |  | scheduleOverrides |
 | UpdateScheduleEntry |  | day_of_week, from, to |
-| UpdateSubscription |  | discountAbsolute, discountPercentage, nextPurchaseAt |
+| UpdateSpendingLimit | A change to a spending limit: only the fields sent change. |  |
+| UpdateSubscription |  | discountAbsolute, discountPercentage |
 | UpdateTeamMemberFeeDto |  | monthly_price, name |
 | UpdateTeamTariff |  | active, area, countryId, currencyId, description, externalId, name, pricesWithVat, tariffType, timeZone |
 | UpdateTeamTariffPeriodGroup |  | activeFrom, activeTo, description, recurringPeriods |
 | UpdateTeamTariffRecurringPeriod |  | dayOfWeek, endHour, isHoliday, price, startHour |
 | UpdateTeamTariffRequest |  | periodGroups, tariff |
+| UploadedAppIcon |  | id, url, value |
 | UpsertChargePointTicket | Creates or updates the reference to an external ticket on a charge point. | status, title |
 | User |  | id |
+| UserActiveDays |  | dates, from, to |
+| UserConsents |  | marketing, terms |
+| UserDeletionCheck |  | context, key, status |
+| UserDeletionReadiness |  | checks, outcome |
+| UserMarketingConsent |  | status |
+| UserPromotionCodeBalances | A driver's redemptions of your money-capped promotion codes that still have discount left | promotionCodes, userId |
 | ValidateCodeRequestDto |  | code |
-| Vehicle |  | chargeIntent, vehicleIdTag |
 | VehicleBrand |  | name |
 | VehicleConnector |  | name, slug |
 | VehicleModel |  | brand, connectors, displayName, model |
-| Vehicle_2 |  | id |
+| VehicleModelFamily | The model a vehicle model's version belongs to, such as ID.3 | name |
+| Vehicle_1 |  | id |
+| Vehicle_2 |  | chargeIntent, vehicleIdTag |
 | VerificationOutcome | Whole-charge verification verdict, ordered by how much attention it demands: `flagged` > `inconclusive` > `noted` > `verified`. |  |
 | VerificationResult |  | category, details, detectedAt, id, outcome, outcomeLabel, resultKey, resultType, resultVersion, severity |
 | Version |  | createdAt, identifier |
@@ -1219,9 +2372,25 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | VisibilityType | definitions: |  |
 | Wallet |  | ownerType |
 | WalletTransaction |  | createdAt, fromCurrency, group, kind, state, toCurrency |
+| WalletTransactionAggregateAccount |  | lines, teamId |
+| WalletTransactionAggregateAmount |  | amount, currency |
+| WalletTransactionAggregateCurrency |  | decimals, identifier |
+| WalletTransactionAggregateLine |  | category, chargeCount, direction, grossAmount, id, kind, netAmount, taxTreatment, transactionCount, vatAmount, vatPercentage |
+| WalletTransactionAggregateLineTransaction |  | completedAt, grossAmount, netAmount, transactionId, vatAmount |
 | WalletTransactionDtoV20240701.WalletOwnerDto |  | type |
+| WalletTransactionLegalDocument |  | issuer |
+| WalletTransactionTaxBreakdown |  | taxTypeCode |
+| WalletTransactionTaxDetails |  | breakdown, currency |
+| WalletTransactionWebhookPayload | A wallet transaction as the wallet-transactions webhook sends it: the default-version transaction plus the beta classification fields. | createdAt, fromCurrency, group, kind, state, toCurrency |
 | WalletTransaction_1 |  | createdAt, fromCurrency, kind, state, toCurrency |
 | WebhookConfig |  | eventTypes, webhookSecret, webhookUrl |
 | WebhookEntry |  | createdAt, eventType, payload, status |
 | WebhookEntryPayload |  | entityType, eventType |
+| WebhookReplayCancelResult | What a cancel put back to failed. |  |
+| WebhookReplayPreview | How many failed entries a replay with the same filters would queue now. |  |
+| WebhookReplayProgress | Your latest replay's progress. |  |
+| WebhookSecretRotationResult | Your new webhook secret, returned this once only. | webhookSecret |
+| WebhookSwitchResult | Whether your webhooks are on. |  |
+| WebhookTestResult | What your webhook endpoint answered to a test request. | responseBody, sentAt |
+| WebhookTestTls | The TLS session of a test request to your webhook endpoint. | protocol |
 | WelcomeEmailItemResult |  | status |

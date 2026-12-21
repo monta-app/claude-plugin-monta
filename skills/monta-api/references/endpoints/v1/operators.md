@@ -6,9 +6,21 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 
 | Tool | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-operators | GET /api/v1/operators | Retrieve operators | page, perPage | R | [docs](https://developer.monta.com/api/v1/retrieve-operators) |
-| get-operator-third-party-integrations | GET /api/v1/operators/third-party-integrations | Retrieve third-party integration status for the calling operator |  | R | [docs](https://developer.monta.com/api/v1/retrieve-third-party-integration-status-for-the-calling-operator) |
-| post-operator-third-party-integrations | POST /api/v1/operators/third-party-integrations | Connect a third-party integration for the calling operator |  | M | [docs](https://developer.monta.com/api/v1/connect-a-third-party-integration-for-the-calling-operator) |
-| get-operator | GET /api/v1/operators/{id} | Retrieve an operator |  | R | [docs](https://developer.monta.com/api/v1/retrieve-an-operator) |
-| patch-operator | PATCH /api/v1/operators/{id} | Patch an operator |  | M | [docs](https://developer.monta.com/api/v1/patch-an-operator) |
-| get-operator-sub-operators | GET /api/v1/operators/{id}/sub-operators | Retrieve the sub-operators of an operator | page, perPage | R | [docs](https://developer.monta.com/api/v1/retrieve-the-sub-operators-of-an-operator) |
+| get-operators | GET /api/v1/operators | Retrieve operators | page, perPage | R | [docs](https://developer.monta.com/api/v1/operators) |
+| get-operator-third-party-integrations | GET /api/v1/operators/third-party-integrations | Retrieve third-party integration status for the calling operator |  | R | [docs](https://developer.monta.com/api/v1/operators/third-party-integrations/get) |
+| post-operator-third-party-integrations | POST /api/v1/operators/third-party-integrations | Connect a third-party integration for the calling operator |  | M | [docs](https://developer.monta.com/api/v1/operators/third-party-integrations/post) |
+| disconnect-operator-third-party-integration | POST /api/v1/operators/third-party-integrations/{name}/disconnect | Disconnect a third-party integration from an operator | operatorId | M | [docs](https://developer.monta.com/api/v1/operators/third-party-integrations/name/disconnect) |
+| get-operator | GET /api/v1/operators/{id} | Retrieve an operator |  | R | [docs](https://developer.monta.com/api/v1/operators/id/get) |
+| patch-operator | PATCH /api/v1/operators/{id} | Patch an operator |  | M | [docs](https://developer.monta.com/api/v1/operators/id/patch) |
+| get-operator-sub-operators | GET /api/v1/operators/{id}/sub-operators | Retrieve the sub-operators of an operator | page, perPage | R | [docs](https://developer.monta.com/api/v1/operators/id/sub-operators) |
+| get-operator-business-signup-link | GET /api/v1/operators/{operatorId}/business-signup-link | Retrieve an operator's business sign-up link |  | R | [docs](https://developer.monta.com/api/v1/operators/operatorId/business-signup-link/get) |
+| update-operator-business-signup-link | PATCH /api/v1/operators/{operatorId}/business-signup-link | Turn an operator's business sign-up on or off |  | M | [docs](https://developer.monta.com/api/v1/operators/operatorId/business-signup-link/patch) |
+| regenerate-operator-business-signup-link | POST /api/v1/operators/{operatorId}/business-signup-link/regenerate | Regenerate an operator's business sign-up link |  | M | [docs](https://developer.monta.com/api/v1/operators/operatorId/business-signup-link/regenerate) |
+| get-operator-business-signup-requests | GET /api/v1/operators/{operatorId}/business-signup-requests | Retrieve the requests businesses left on an operator's sign-up link | page, perPage | R | [docs](https://developer.monta.com/api/v1/operators/operatorId/business-signup-requests) |
+| get-operator-charge-key-limit-ceilings | GET /api/v1/operators/{operatorId}/charge-key-limit-ceilings | Retrieve an operator's charge key limit maximums |  | R | [docs](https://developer.monta.com/api/v1/operators/operatorId/charge-key-limit-ceilings/get) |
+| update-operator-charge-key-limit-ceilings | PUT /api/v1/operators/{operatorId}/charge-key-limit-ceilings | Set a sub-operator's charge key limit maximums |  | M | [docs](https://developer.monta.com/api/v1/operators/operatorId/charge-key-limit-ceilings/put) |
+| upload-operator-logo | POST /api/v1/operators/{operatorId}/logo | Upload an operator's logo |  | M | [docs](https://developer.monta.com/api/v1/operators/operatorId/logo) |
+| get-operator-public-profile | GET /api/v1/operators/{operatorId}/public-profile | Retrieve an operator's public profile |  | R | [docs](https://developer.monta.com/api/v1/operators/operatorId/public-profile) |
+| get-operator-roaming-readiness | GET /api/v1/operators/{operatorId}/roaming-readiness | Retrieve whether an operator may switch roaming on |  | R | [docs](https://developer.monta.com/api/v1/operators/operatorId/roaming-readiness) |
+| get-operator-secondary-fee-cap-ceiling | GET /api/v1/operators/{operatorId}/secondary-fee-cap-ceiling | Retrieve an operator's secondary fee cap ceiling |  | R | [docs](https://developer.monta.com/api/v1/operators/operatorId/secondary-fee-cap-ceiling) |
+| create-sub-operator | POST /api/v1/operators/{operatorId}/sub-operators | Create a sub-operator |  | M | [docs](https://developer.monta.com/api/v1/operators/operatorId/sub-operators) |

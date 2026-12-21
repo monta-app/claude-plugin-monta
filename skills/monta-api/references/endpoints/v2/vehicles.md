@@ -6,20 +6,20 @@ HTTP only with the `Monta-Version: v2` header, none of these is an MCP tool, see
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-vehicles | GET /api/v1/vehicles | Retrieve a list of vehicles | page, perPage, ownerId, ownerType | R | [docs](https://developer.monta.com/api/v2/retrieve-a-list-of-vehicles) |
-| create-vehicle | POST /api/v1/vehicles | Create a vehicle |  | M | [docs](https://developer.monta.com/api/v2/create-a-vehicle) |
-| get-vehicle-brands | GET /api/v1/vehicles/brands | Retrieve a list of vehicle brands | page, perPage, ownerId, ownerType | R | [docs](https://developer.monta.com/api/v2/retrieve-a-list-of-vehicle-brands) |
-| get-vehicle-connectors | GET /api/v1/vehicles/connectors | Retrieve a list of vehicle connectors | page, perPage, ownerId, ownerType | R | [docs](https://developer.monta.com/api/v2/retrieve-a-list-of-vehicle-connectors) |
-| get-vehicle-integration | GET /api/v1/vehicles/integration/{integrationId} | Retrieve a single vehicle integration | ownerId, ownerType | R | [docs](https://developer.monta.com/api/v2/retrieve-a-single-vehicle-integration) |
-| create-vehicle-authorization-link | POST /api/v1/vehicles/integrations/authorization-link | Create a vehicle authorization link |  | M | [docs](https://developer.monta.com/api/v2/create-a-vehicle-authorization-link) |
-| get-vehicle-models | GET /api/v1/vehicles/models | Retrieve a list of vehicle models | page, perPage, ownerId, ownerType | R | [docs](https://developer.monta.com/api/v2/retrieve-a-list-of-vehicle-models) |
-| get-vehicle-model | GET /api/v1/vehicles/models/{modelId} | Retrieve a single vehicle model |  | R | [docs](https://developer.monta.com/api/v2/retrieve-a-single-vehicle-model) |
-| get-vehicle | GET /api/v1/vehicles/{vehicleId} | Retrieve a single vehicle |  | R | [docs](https://developer.monta.com/api/v2/retrieve-a-single-vehicle) |
-| update-vehicle | PATCH /api/v1/vehicles/{vehicleId} | Update a vehicle |  | M | [docs](https://developer.monta.com/api/v2/update-a-vehicle) |
-| delete-vehicle | DELETE /api/v1/vehicles/{vehicleId} | Delete a vehicle |  | D | [docs](https://developer.monta.com/api/v2/delete-a-vehicle) |
-| unlink-vehicle-integrations | DELETE /api/v1/vehicles/{vehicleId}/integrations | Unlink vehicle integrations |  | D | [docs](https://developer.monta.com/api/v2/unlink-vehicle-integrations) |
-| connect-vehicle-integration | POST /api/v1/vehicles/{vehicleId}/integrations/{integrationId}/connect | Connect a vehicle integration |  | M | [docs](https://developer.monta.com/api/v2/connect-a-vehicle-integration) |
-| get-vehicle-users | GET /api/v1/vehicles/{vehicleId}/users | Retrieve the users a vehicle is shared with | page, perPage | R | [docs](https://developer.monta.com/api/v2/retrieve-the-users-a-vehicle-is-shared-with) |
-| add-vehicle-user | POST /api/v1/vehicles/{vehicleId}/users | Share a vehicle with a user | page, perPage | M | [docs](https://developer.monta.com/api/v2/share-a-vehicle-with-a-user) |
-| remove-vehicle-user | DELETE /api/v1/vehicles/{vehicleId}/users/{userId} | Remove a user from a shared vehicle | page, perPage | D | [docs](https://developer.monta.com/api/v2/remove-a-user-from-a-shared-vehicle) |
-| transfer-vehicle-ownership | POST /api/v1/vehicles/{vehicleId}/users/{userId}/transfer-ownership | Transfer vehicle ownership |  | D | [docs](https://developer.monta.com/api/v2/transfer-vehicle-ownership) |
+| get-vehicles | GET /api/v1/vehicles | Retrieve a list of vehicles | page, perPage, ownerId, ownerType | R | [docs](https://developer.monta.com/api/v2/vehicles/get) |
+| create-vehicle | POST /api/v1/vehicles | Create a vehicle |  | M | [docs](https://developer.monta.com/api/v2/vehicles/post) |
+| get-vehicle-brands | GET /api/v1/vehicles/brands | Retrieve a list of vehicle brands | page, perPage, ownerId, ownerType | R | [docs](https://developer.monta.com/api/v2/vehicles/brands) |
+| get-vehicle-connectors | GET /api/v1/vehicles/connectors | Retrieve a list of vehicle connectors | page, perPage, ownerId, ownerType | R | [docs](https://developer.monta.com/api/v2/vehicles/connectors) |
+| get-vehicle-integration | GET /api/v1/vehicles/integration/{integrationId} | Retrieve a single vehicle integration | ownerId, ownerType | R | [docs](https://developer.monta.com/api/v2/vehicles/integration/integrationId) |
+| create-vehicle-authorization-link | POST /api/v1/vehicles/integrations/authorization-link | Create a vehicle authorization link |  | M | [docs](https://developer.monta.com/api/v2/vehicles/integrations/authorization-link) |
+| get-vehicle-models | GET /api/v1/vehicles/models | Retrieve a list of vehicle models | page, perPage, ownerId, ownerType | R | [docs](https://developer.monta.com/api/v2/vehicles/models) |
+| get-vehicle-model | GET /api/v1/vehicles/models/{modelId} | Retrieve a single vehicle model |  | R | [docs](https://developer.monta.com/api/v2/vehicles/models/modelId) |
+| get-vehicle | GET /api/v1/vehicles/{vehicleId} | Retrieve a single vehicle |  | R | [docs](https://developer.monta.com/api/v2/vehicles/vehicleId/get) |
+| update-vehicle | PATCH /api/v1/vehicles/{vehicleId} | Update a vehicle |  | M | [docs](https://developer.monta.com/api/v2/vehicles/vehicleId/patch) |
+| delete-vehicle | DELETE /api/v1/vehicles/{vehicleId} | Delete a vehicle |  | D | [docs](https://developer.monta.com/api/v2/vehicles/vehicleId/delete) |
+| unlink-vehicle-integrations | DELETE /api/v1/vehicles/{vehicleId}/integrations | Unlink vehicle integrations |  | D | [docs](https://developer.monta.com/api/v2/vehicles/vehicleId/integrations) |
+| connect-vehicle-integration | POST /api/v1/vehicles/{vehicleId}/integrations/{integrationId}/connect | Connect a vehicle integration |  | M | [docs](https://developer.monta.com/api/v2/vehicles/vehicleId/integrations/integrationId/connect) |
+| get-vehicle-users | GET /api/v1/vehicles/{vehicleId}/users | Retrieve the users a vehicle is shared with | page, perPage | R | [docs](https://developer.monta.com/api/v2/vehicles/vehicleId/users/get) |
+| add-vehicle-user | POST /api/v1/vehicles/{vehicleId}/users | Share a vehicle with a user | page, perPage | M | [docs](https://developer.monta.com/api/v2/vehicles/vehicleId/users/post) |
+| remove-vehicle-user | DELETE /api/v1/vehicles/{vehicleId}/users/{userId} | Remove a user from a shared vehicle | page, perPage | D | [docs](https://developer.monta.com/api/v2/vehicles/vehicleId/users/userId) |
+| transfer-vehicle-ownership | POST /api/v1/vehicles/{vehicleId}/users/{userId}/transfer-ownership | Transfer vehicle ownership |  | D | [docs](https://developer.monta.com/api/v2/vehicles/vehicleId/users/userId/transfer-ownership) |

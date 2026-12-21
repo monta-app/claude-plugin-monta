@@ -6,8 +6,8 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 
 | Tool | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-charge-point-sensors | GET /api/v1/charge-point-sensors | Retrieve a list of charge points sensors | page, perPage, chargePointId, partnerExternalId, includeDeleted | R | [docs](https://developer.monta.com/api/v1/retrieve-a-list-of-charge-points-sensors) |
-| post-charge-point-sensor | POST /api/v1/charge-point-sensors | Create a charge point sensor |  | M | [docs](https://developer.monta.com/api/v1/create-a-charge-point-sensor) |
-| get-charge-point-sensor | GET /api/v1/charge-point-sensors/{chargePointSensorId} | Retrieve a single charge point sensor |  | R | [docs](https://developer.monta.com/api/v1/retrieve-a-single-charge-point-sensor) |
-| patch-charge-point-sensor | PATCH /api/v1/charge-point-sensors/{chargePointSensorId} | Patch an existing charge point sensor |  | M | [docs](https://developer.monta.com/api/v1/patch-an-existing-charge-point-sensor) |
-| delete-charge-point-sensor | DELETE /api/v1/charge-point-sensors/{chargePointSensorId} | Delete an existing charge point sensor |  | D | [docs](https://developer.monta.com/api/v1/delete-an-existing-charge-point-sensor) |
+| get-charge-point-sensors | GET /api/v1/charge-point-sensors | Retrieve a list of charge points sensors | page, perPage, chargePointId, partnerExternalId, includeDeleted | R | [docs](https://developer.monta.com/api/v1/charge-point-sensors/get) |
+| post-charge-point-sensor | POST /api/v1/charge-point-sensors | Create a charge point sensor |  | M | [docs](https://developer.monta.com/api/v1/charge-point-sensors/post) |
+| get-charge-point-sensor | GET /api/v1/charge-point-sensors/{chargePointSensorId} | Retrieve a single charge point sensor |  | R | [docs](https://developer.monta.com/api/v1/charge-point-sensors/chargePointSensorId/get) |
+| patch-charge-point-sensor | PATCH /api/v1/charge-point-sensors/{chargePointSensorId} | Patch an existing charge point sensor |  | M | [docs](https://developer.monta.com/api/v1/charge-point-sensors/chargePointSensorId/patch) |
+| delete-charge-point-sensor | DELETE /api/v1/charge-point-sensors/{chargePointSensorId} | Delete an existing charge point sensor |  | D | [docs](https://developer.monta.com/api/v1/charge-point-sensors/chargePointSensorId/delete) |
