@@ -6,4 +6,7 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 
 | Tool | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-prices-forecast | GET /api/v1/prices/forecast | Retrieve prices forecast. | chargePointId, priceGroupId, teamMemberId | R | [docs](https://developer.monta.com/api/v1/retrieve-prices-forecast) |
+| get-effective-price | GET /api/v1/prices/effective | Retrieve the price a driver would pay at a charge point | chargePointId, userId, payingTeamId, start, kwh | R | [docs](https://developer.monta.com/api/v1/prices/effective) |
+| get-prices-forecast | GET /api/v1/prices/forecast | Retrieve prices forecast | chargePointId, priceGroupId, teamMemberId | R | [docs](https://developer.monta.com/api/v1/prices/forecast) |
+| simulate-prices | POST /api/v1/prices/simulate | Simulate what sample charges would cost on a saved or draft price group |  | M | [docs](https://developer.monta.com/api/v1/prices/simulate) |
+| get-team-price-file | GET /api/v1/teams/{teamId}/price-file | Download a team's current prices for a driver as a CSV file | userId, payingTeamId, start, kwh, format, page | R | [docs](https://developer.monta.com/api/v1/teams/teamId/price-file) |

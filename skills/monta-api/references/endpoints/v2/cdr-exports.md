@@ -6,4 +6,4 @@ HTTP only with the `Monta-Version: v2` header, none of these is an MCP tool, see
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| post-cdr-export | POST /api/v1/cdr-exports | Request a CDR export |  | M | [docs](https://developer.monta.com/api/v2/request-a-cdr-export) |
+| post-cdr-export | POST /api/v1/cdr-exports | Request a CDR export |  | M | [docs](https://developer.monta.com/api/v2/cdr-exports) |

@@ -6,4 +6,4 @@ HTTP only with the `Monta-Version: v2` header, none of these is an MCP tool, see
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-current-consumer | GET /api/v1/consumers/me | Obtain information about current API Consumer |  | R | [docs](https://developer.monta.com/api/v2/obtain-information-about-current-api-consumer) |
+| get-current-consumer | GET /api/v1/consumers/me | Obtain information about current API Consumer |  | R | [docs](https://developer.monta.com/api/v2/consumers/me) |

@@ -6,11 +6,11 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 
 | Tool | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-installer-jobs | GET /api/v1/installer-jobs | Retrieve a list of installer jobs | page, perPage, from, to, siteId, teamId, includeDeleted | R | [docs](https://developer.monta.com/api/v1/retrieve-a-list-of-installer-jobs) |
-| post-installer-job | POST /api/v1/installer-jobs | Create an installer job |  | M | [docs](https://developer.monta.com/api/v1/create-an-installer-job) |
-| get-installer-job | GET /api/v1/installer-jobs/{installerJobId} | Retrieve a single installer job |  | R | [docs](https://developer.monta.com/api/v1/retrieve-a-single-installer-job) |
-| delete-installer-job | DELETE /api/v1/installer-jobs/{installerJobId} | Delete an existing installer job |  | D | [docs](https://developer.monta.com/api/v1/delete-an-existing-installer-job) |
-| archive-installer-job | POST /api/v1/installer-jobs/{installerJobId}/archive | Archive an installer job |  | M | [docs](https://developer.monta.com/api/v1/archive-an-installer-job) |
-| get-installer-job-charge-points | GET /api/v1/installer-jobs/{installerJobId}/charge-points | Retrieve the charge points of an installer job | page, perPage | R | [docs](https://developer.monta.com/api/v1/retrieve-the-charge-points-of-an-installer-job) |
-| patch-installer-job-charge-point | PATCH /api/v1/installer-jobs/{installerJobId}/charge-points/{chargePointId} | Update an installer job charge point |  | M | [docs](https://developer.monta.com/api/v1/update-an-installer-job-charge-point) |
-| post-installer-job-mark-complete | POST /api/v1/installer-jobs/{installerJobId}/mark-complete | Mark an installer job as complete |  | M | [docs](https://developer.monta.com/api/v1/mark-an-installer-job-as-complete) |
+| get-installer-jobs | GET /api/v1/installer-jobs | Retrieve a list of installer jobs | page, perPage, from, to, siteId, teamId, includeDeleted | R | [docs](https://developer.monta.com/api/v1/installer-jobs/get) |
+| post-installer-job | POST /api/v1/installer-jobs | Create an installer job |  | M | [docs](https://developer.monta.com/api/v1/installer-jobs/post) |
+| get-installer-job | GET /api/v1/installer-jobs/{installerJobId} | Retrieve a single installer job |  | R | [docs](https://developer.monta.com/api/v1/installer-jobs/installerJobId/get) |
+| delete-installer-job | DELETE /api/v1/installer-jobs/{installerJobId} | Delete an existing installer job |  | D | [docs](https://developer.monta.com/api/v1/installer-jobs/installerJobId/delete) |
+| archive-installer-job | POST /api/v1/installer-jobs/{installerJobId}/archive | Archive an installer job |  | M | [docs](https://developer.monta.com/api/v1/installer-jobs/installerJobId/archive) |
+| get-installer-job-charge-points | GET /api/v1/installer-jobs/{installerJobId}/charge-points | Retrieve the charge points of an installer job | page, perPage | R | [docs](https://developer.monta.com/api/v1/installer-jobs/installerJobId/charge-points) |
+| patch-installer-job-charge-point | PATCH /api/v1/installer-jobs/{installerJobId}/charge-points/{chargePointId} | Update an installer job charge point |  | M | [docs](https://developer.monta.com/api/v1/installer-jobs/installerJobId/charge-points/chargePointId) |
+| post-installer-job-mark-complete | POST /api/v1/installer-jobs/{installerJobId}/mark-complete | Mark an installer job as complete |  | M | [docs](https://developer.monta.com/api/v1/installer-jobs/installerJobId/mark-complete) |

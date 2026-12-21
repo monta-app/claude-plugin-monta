@@ -6,4 +6,5 @@ HTTP only with the `Monta-Version: v2` header, none of these is an MCP tool, see
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-receipt-by-charge | GET /api/v1/receipts/by-charge/{chargeId} | Retrieve a single receipt by charge id |  | R | [docs](https://developer.monta.com/api/v2/retrieve-a-single-receipt-by-charge-id) |
+| get-receipt-by-charge | GET /api/v1/receipts/by-charge/{chargeId} | Retrieve a single receipt by charge id |  | R | [docs](https://developer.monta.com/api/v2/receipts/by-charge/chargeId) |
+| get-receipt-by-transaction | GET /api/v1/receipts/by-transaction/{transactionId} | Retrieve the receipt of a single wallet transaction |  | R | [docs](https://developer.monta.com/api/v2/receipts/by-transaction/transactionId) |

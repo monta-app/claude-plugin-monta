@@ -8,76 +8,102 @@ Safety: **R** read-only, **M** mutating (confirm first), **D** destructive (conf
 
 | Tag | Operations | File |
 |---|---|---|
-| Alerts | 7 | [endpoints/v2/alerts.md](endpoints/v2/alerts.md) |
-| Audit Log | 2 | [endpoints/v2/audit-log.md](endpoints/v2/audit-log.md) |
+| AI | 2 | [endpoints/v2/ai.md](endpoints/v2/ai.md) |
+| Alert Notification Rules | 6 | [endpoints/v2/alert-notification-rules.md](endpoints/v2/alert-notification-rules.md) |
+| Alerts | 8 | [endpoints/v2/alerts.md](endpoints/v2/alerts.md) |
+| Audit Log | 3 | [endpoints/v2/audit-log.md](endpoints/v2/audit-log.md) |
 | Authentication | 2 | [endpoints/v2/authentication.md](endpoints/v2/authentication.md) |
+| CDR Disputes | 4 | [endpoints/v2/cdr-disputes.md](endpoints/v2/cdr-disputes.md) |
 | CDR Exports | 1 | [endpoints/v2/cdr-exports.md](endpoints/v2/cdr-exports.md) |
 | CDRs | 1 | [endpoints/v2/cdrs.md](endpoints/v2/cdrs.md) |
 | Charge Key Limit Caps | 3 | [endpoints/v2/charge-key-limit-caps.md](endpoints/v2/charge-key-limit-caps.md) |
-| Charge Keys | 9 | [endpoints/v2/charge-keys.md](endpoints/v2/charge-keys.md) |
+| Charge Keys | 18 | [endpoints/v2/charge-keys.md](endpoints/v2/charge-keys.md) |
 | Charge Point Brands | 2 | [endpoints/v2/charge-point-brands.md](endpoints/v2/charge-point-brands.md) |
 | Charge Point Connectors | 2 | [endpoints/v2/charge-point-connectors.md](endpoints/v2/charge-point-connectors.md) |
 | Charge Point Integrations | 4 | [endpoints/v2/charge-point-integrations.md](endpoints/v2/charge-point-integrations.md) |
 | Charge Point Models | 2 | [endpoints/v2/charge-point-models.md](endpoints/v2/charge-point-models.md) |
 | Charge Point Statistics | 2 | [endpoints/v2/charge-point-statistics.md](endpoints/v2/charge-point-statistics.md) |
-| Charge Points | 36 | [endpoints/v2/charge-points.md](endpoints/v2/charge-points.md) |
+| Charge Points | 55 | [endpoints/v2/charge-points.md](endpoints/v2/charge-points.md) |
 | Charge Points Charging Rules | 5 | [endpoints/v2/charge-points-charging-rules.md](endpoints/v2/charge-points-charging-rules.md) |
 | Charge Points Sensors | 5 | [endpoints/v2/charge-points-sensors.md](endpoints/v2/charge-points-sensors.md) |
-| Charges | 14 | [endpoints/v2/charges.md](endpoints/v2/charges.md) |
+| Charge Ratings | 2 | [endpoints/v2/charge-ratings.md](endpoints/v2/charge-ratings.md) |
+| Charger Claim Rules | 10 | [endpoints/v2/charger-claim-rules.md](endpoints/v2/charger-claim-rules.md) |
+| Charges | 17 | [endpoints/v2/charges.md](endpoints/v2/charges.md) |
 | Consumer | 1 | [endpoints/v2/consumer.md](endpoints/v2/consumer.md) |
-| Cost Centers | 5 | [endpoints/v2/cost-centers.md](endpoints/v2/cost-centers.md) |
+| Cost Centers | 6 | [endpoints/v2/cost-centers.md](endpoints/v2/cost-centers.md) |
 | Countries | 2 | [endpoints/v2/countries.md](endpoints/v2/countries.md) |
 | Country Areas | 2 | [endpoints/v2/country-areas.md](endpoints/v2/country-areas.md) |
 | Currencies | 2 | [endpoints/v2/currencies.md](endpoints/v2/currencies.md) |
+| Custom Field Definitions | 5 | [endpoints/v2/custom-field-definitions.md](endpoints/v2/custom-field-definitions.md) |
+| Custom fields | 20 | [endpoints/v2/custom-fields.md](endpoints/v2/custom-fields.md) |
 | Dashboard Statistics | 1 | [endpoints/v2/dashboard-statistics.md](endpoints/v2/dashboard-statistics.md) |
 | Deeplinks | 5 | [endpoints/v2/deeplinks.md](endpoints/v2/deeplinks.md) |
+| Driver Support Conversations | 2 | [endpoints/v2/driver-support-conversations.md](endpoints/v2/driver-support-conversations.md) |
+| Driver start passes | 1 | [endpoints/v2/driver-start-passes.md](endpoints/v2/driver-start-passes.md) |
 | E-invoices | 3 | [endpoints/v2/e-invoices.md](endpoints/v2/e-invoices.md) |
 | E-reports | 2 | [endpoints/v2/e-reports.md](endpoints/v2/e-reports.md) |
+| EMP Policies | 18 | [endpoints/v2/emp-policies.md](endpoints/v2/emp-policies.md) |
 | Energy Change Log | 3 | [endpoints/v2/energy-change-log.md](endpoints/v2/energy-change-log.md) |
 | Energy Charge Intents | 12 | [endpoints/v2/energy-charge-intents.md](endpoints/v2/energy-charge-intents.md) |
 | Energy Monitoring | 7 | [endpoints/v2/energy-monitoring.md](endpoints/v2/energy-monitoring.md) |
 | Energy Sites | 31 | [endpoints/v2/energy-sites.md](endpoints/v2/energy-sites.md) |
 | Energy Solar Panels | 7 | [endpoints/v2/energy-solar-panels.md](endpoints/v2/energy-solar-panels.md) |
 | Energy Vehicles | 1 | [endpoints/v2/energy-vehicles.md](endpoints/v2/energy-vehicles.md) |
-| Feature Groups | 4 | [endpoints/v2/feature-groups.md](endpoints/v2/feature-groups.md) |
+| Feature Groups | 9 | [endpoints/v2/feature-groups.md](endpoints/v2/feature-groups.md) |
+| Field Service | 9 | [endpoints/v2/field-service.md](endpoints/v2/field-service.md) |
+| Helpdesk tickets | 2 | [endpoints/v2/helpdesk-tickets.md](endpoints/v2/helpdesk-tickets.md) |
 | Insights | 4 | [endpoints/v2/insights.md](endpoints/v2/insights.md) |
 | Installer Jobs | 8 | [endpoints/v2/installer-jobs.md](endpoints/v2/installer-jobs.md) |
 | Invoices | 2 | [endpoints/v2/invoices.md](endpoints/v2/invoices.md) |
 | Issues | 7 | [endpoints/v2/issues.md](endpoints/v2/issues.md) |
+| Managed roaming | 6 | [endpoints/v2/managed-roaming.md](endpoints/v2/managed-roaming.md) |
 | Messages | 3 | [endpoints/v2/messages.md](endpoints/v2/messages.md) |
 | Nested teams | 7 | [endpoints/v2/nested-teams.md](endpoints/v2/nested-teams.md) |
+| OCPI (read-only) | 4 | [endpoints/v2/ocpi-read-only.md](endpoints/v2/ocpi-read-only.md) |
 | Onboarding Profiles | 5 | [endpoints/v2/onboarding-profiles.md](endpoints/v2/onboarding-profiles.md) |
-| Operator Lists | 11 | [endpoints/v2/operator-lists.md](endpoints/v2/operator-lists.md) |
-| Operators | 2 | [endpoints/v2/operators.md](endpoints/v2/operators.md) |
-| Payment Terminals | 8 | [endpoints/v2/payment-terminals.md](endpoints/v2/payment-terminals.md) |
-| Plans | 3 | [endpoints/v2/plans.md](endpoints/v2/plans.md) |
-| Price Groups | 13 | [endpoints/v2/price-groups.md](endpoints/v2/price-groups.md) |
+| Operator Lists | 18 | [endpoints/v2/operator-lists.md](endpoints/v2/operator-lists.md) |
+| Operators | 14 | [endpoints/v2/operators.md](endpoints/v2/operators.md) |
+| Outreach | 5 | [endpoints/v2/outreach.md](endpoints/v2/outreach.md) |
+| Parking Rules | 5 | [endpoints/v2/parking-rules.md](endpoints/v2/parking-rules.md) |
+| Payment Terminals | 22 | [endpoints/v2/payment-terminals.md](endpoints/v2/payment-terminals.md) |
+| Plans | 7 | [endpoints/v2/plans.md](endpoints/v2/plans.md) |
+| Pre-auth Settings | 2 | [endpoints/v2/pre-auth-settings.md](endpoints/v2/pre-auth-settings.md) |
+| Price Groups | 16 | [endpoints/v2/price-groups.md](endpoints/v2/price-groups.md) |
 | Price Groups Tags | 5 | [endpoints/v2/price-groups-tags.md](endpoints/v2/price-groups-tags.md) |
-| Prices Forecast | 1 | [endpoints/v2/prices-forecast.md](endpoints/v2/prices-forecast.md) |
-| Promotion Codes | 8 | [endpoints/v2/promotion-codes.md](endpoints/v2/promotion-codes.md) |
-| Receipts | 1 | [endpoints/v2/receipts.md](endpoints/v2/receipts.md) |
+| Prices Forecast | 4 | [endpoints/v2/prices-forecast.md](endpoints/v2/prices-forecast.md) |
+| Promotion Codes | 16 | [endpoints/v2/promotion-codes.md](endpoints/v2/promotion-codes.md) |
+| Public Holidays | 3 | [endpoints/v2/public-holidays.md](endpoints/v2/public-holidays.md) |
+| Receipts | 2 | [endpoints/v2/receipts.md](endpoints/v2/receipts.md) |
 | Report Reasons | 1 | [endpoints/v2/report-reasons.md](endpoints/v2/report-reasons.md) |
 | Reports | 2 | [endpoints/v2/reports.md](endpoints/v2/reports.md) |
-| Revenue Share | 15 | [endpoints/v2/revenue-share.md](endpoints/v2/revenue-share.md) |
+| Revenue Share | 19 | [endpoints/v2/revenue-share.md](endpoints/v2/revenue-share.md) |
+| Roaming Tariffs | 9 | [endpoints/v2/roaming-tariffs.md](endpoints/v2/roaming-tariffs.md) |
+| Roaming connections | 26 | [endpoints/v2/roaming-connections.md](endpoints/v2/roaming-connections.md) |
+| SIM Cards | 4 | [endpoints/v2/sim-cards.md](endpoints/v2/sim-cards.md) |
 | Schedules | 5 | [endpoints/v2/schedules.md](endpoints/v2/schedules.md) |
-| Sites | 16 | [endpoints/v2/sites.md](endpoints/v2/sites.md) |
+| Service Periods | 6 | [endpoints/v2/service-periods.md](endpoints/v2/service-periods.md) |
+| Shop Orders | 5 | [endpoints/v2/shop-orders.md](endpoints/v2/shop-orders.md) |
+| Shop Products | 10 | [endpoints/v2/shop-products.md](endpoints/v2/shop-products.md) |
+| Sites | 25 | [endpoints/v2/sites.md](endpoints/v2/sites.md) |
+| Spending Limits | 15 | [endpoints/v2/spending-limits.md](endpoints/v2/spending-limits.md) |
 | Split Billing | 3 | [endpoints/v2/split-billing.md](endpoints/v2/split-billing.md) |
-| Sponsored Charge Points | 9 | [endpoints/v2/sponsored-charge-points.md](endpoints/v2/sponsored-charge-points.md) |
-| Subscription Purchases | 2 | [endpoints/v2/subscription-purchases.md](endpoints/v2/subscription-purchases.md) |
-| Subscriptions | 12 | [endpoints/v2/subscriptions.md](endpoints/v2/subscriptions.md) |
+| Sponsored Charge Points | 13 | [endpoints/v2/sponsored-charge-points.md](endpoints/v2/sponsored-charge-points.md) |
+| Subscription Purchases | 3 | [endpoints/v2/subscription-purchases.md](endpoints/v2/subscription-purchases.md) |
+| Subscriptions | 17 | [endpoints/v2/subscriptions.md](endpoints/v2/subscriptions.md) |
 | Tariff | 4 | [endpoints/v2/tariff.md](endpoints/v2/tariff.md) |
 | Tariff Period Groups | 5 | [endpoints/v2/tariff-period-groups.md](endpoints/v2/tariff-period-groups.md) |
 | Tariff Recurring Periods | 5 | [endpoints/v2/tariff-recurring-periods.md](endpoints/v2/tariff-recurring-periods.md) |
-| Tax Compliance | 2 | [endpoints/v2/tax-compliance.md](endpoints/v2/tax-compliance.md) |
+| Tax Compliance | 10 | [endpoints/v2/tax-compliance.md](endpoints/v2/tax-compliance.md) |
+| Tax Refunds | 1 | [endpoints/v2/tax-refunds.md](endpoints/v2/tax-refunds.md) |
 | Team Member Fees | 6 | [endpoints/v2/team-member-fees.md](endpoints/v2/team-member-fees.md) |
-| Team Member Profiles (Member Groups) | 6 | [endpoints/v2/team-member-profiles-member-groups.md](endpoints/v2/team-member-profiles-member-groups.md) |
-| Team Members | 10 | [endpoints/v2/team-members.md](endpoints/v2/team-members.md) |
+| Team Member Profiles (Member Groups) | 7 | [endpoints/v2/team-member-profiles-member-groups.md](endpoints/v2/team-member-profiles-member-groups.md) |
+| Team Members | 11 | [endpoints/v2/team-members.md](endpoints/v2/team-members.md) |
 | Team bank accounts | 3 | [endpoints/v2/team-bank-accounts.md](endpoints/v2/team-bank-accounts.md) |
-| Teams | 27 | [endpoints/v2/teams.md](endpoints/v2/teams.md) |
-| Themes | 5 | [endpoints/v2/themes.md](endpoints/v2/themes.md) |
-| Users | 12 | [endpoints/v2/users.md](endpoints/v2/users.md) |
+| Teams | 53 | [endpoints/v2/teams.md](endpoints/v2/teams.md) |
+| Themes | 11 | [endpoints/v2/themes.md](endpoints/v2/themes.md) |
+| Users | 29 | [endpoints/v2/users.md](endpoints/v2/users.md) |
 | Vehicles | 17 | [endpoints/v2/vehicles.md](endpoints/v2/vehicles.md) |
 | Versions | 2 | [endpoints/v2/versions.md](endpoints/v2/versions.md) |
-| Wallet Transactions | 4 | [endpoints/v2/wallet-transactions.md](endpoints/v2/wallet-transactions.md) |
+| Wallet Transactions | 6 | [endpoints/v2/wallet-transactions.md](endpoints/v2/wallet-transactions.md) |
 | Wallets | 2 | [endpoints/v2/wallets.md](endpoints/v2/wallets.md) |
-| Webhooks | 7 | [endpoints/v2/webhooks.md](endpoints/v2/webhooks.md) |
+| Webhooks | 15 | [endpoints/v2/webhooks.md](endpoints/v2/webhooks.md) |

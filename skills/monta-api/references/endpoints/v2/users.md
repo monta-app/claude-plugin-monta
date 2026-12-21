@@ -6,15 +6,32 @@ HTTP only with the `Monta-Version: v2` header, none of these is an MCP tool, see
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-users | GET /api/v1/users | Retrieve users | page, perPage, email, phone, includeDeleted, fromUpdatedAt | R | [docs](https://developer.monta.com/api/v2/retrieve-users) |
-| create-user | POST /api/v1/users | Create a user |  | M | [docs](https://developer.monta.com/api/v2/create-a-user) |
-| send-users-welcome-email | POST /api/v1/users/welcome-email | Send the welcome email to users |  | M | [docs](https://developer.monta.com/api/v2/send-the-welcome-email-to-users) |
-| get-user | GET /api/v1/users/{userId} | Retrieve a user |  | R | [docs](https://developer.monta.com/api/v2/retrieve-a-user) |
-| patch-user | PATCH /api/v1/users/{userId} | Update a user |  | M | [docs](https://developer.monta.com/api/v2/update-a-user) |
-| delete-user | DELETE /api/v1/users/{userId} | Delete a user |  | D | [docs](https://developer.monta.com/api/v2/delete-a-user) |
-| get-user-charge-points | GET /api/v1/users/{userId}/charge-points | Retrieve charge-points for a user | page, perPage | R | [docs](https://developer.monta.com/api/v2/retrieve-charge-points-for-a-user) |
-| get-user-charges | GET /api/v1/users/{userId}/charges | Retrieve charges for a user | page, perPage | R | [docs](https://developer.monta.com/api/v2/retrieve-charges-for-a-user) |
-| patch-user-contacts | PATCH /api/v1/users/{userId}/contacts | Update contact information for a user |  | M | [docs](https://developer.monta.com/api/v2/update-contact-information-for-a-user) |
-| set-user-default-team | PUT /api/v1/users/{userId}/default-team | Set the default team for a user |  | M | [docs](https://developer.monta.com/api/v2/set-the-default-team-for-a-user) |
-| export-user-data | POST /api/v1/users/{userId}/export-data | Request export of user data |  | D | [docs](https://developer.monta.com/api/v2/request-export-of-user-data) |
-| get-user-teams | GET /api/v1/users/{userId}/teams | Retrieve teams for a user | page, perPage | R | [docs](https://developer.monta.com/api/v2/retrieve-teams-for-a-user) |
+| get-users | GET /api/v1/users | Retrieve users | phone, fromUpdatedAt, perPage, includeDeleted, email, page, customFields | R | [docs](https://developer.monta.com/api/v2/users/get) |
+| create-user | POST /api/v1/users | Create a user |  | M | [docs](https://developer.monta.com/api/v2/users/post) |
+| set-users-notifications-pause | POST /api/v1/users/notifications-pause | Pause, move or end the notifications pause of users |  | M | [docs](https://developer.monta.com/api/v2/users/notifications-pause) |
+| send-users-welcome-email | POST /api/v1/users/welcome-email | Send the welcome email to users |  | M | [docs](https://developer.monta.com/api/v2/users/welcome-email) |
+| get-user | GET /api/v1/users/{userId} | Retrieve a user |  | R | [docs](https://developer.monta.com/api/v2/users/userId/get) |
+| patch-user | PATCH /api/v1/users/{userId} | Update a user |  | M | [docs](https://developer.monta.com/api/v2/users/userId/patch) |
+| delete-user | DELETE /api/v1/users/{userId} | Delete a user |  | D | [docs](https://developer.monta.com/api/v2/users/userId/delete) |
+| get-user-active-days | GET /api/v1/users/{userId}/active-days | Retrieve the days a user was active in the app | from, to | R | [docs](https://developer.monta.com/api/v2/users/userId/active-days) |
+| delete-user-application-users | DELETE /api/v1/users/{userId}/application-users | Remove a user from your operator |  | D | [docs](https://developer.monta.com/api/v2/users/userId/application-users) |
+| block-user | POST /api/v1/users/{userId}/block | Block a user |  | D | [docs](https://developer.monta.com/api/v2/users/userId/block) |
+| get-user-charge-points | GET /api/v1/users/{userId}/charge-points | Retrieve charge-points for a user | page, perPage | R | [docs](https://developer.monta.com/api/v2/users/userId/charge-points) |
+| get-user-charges | GET /api/v1/users/{userId}/charges | Retrieve charges for a user | page, perPage | R | [docs](https://developer.monta.com/api/v2/users/userId/charges) |
+| get-user-consents | GET /api/v1/users/{userId}/consents | Retrieve the consents of a user |  | R | [docs](https://developer.monta.com/api/v2/users/userId/consents) |
+| patch-user-contacts | PATCH /api/v1/users/{userId}/contacts | Update contact information for a user |  | M | [docs](https://developer.monta.com/api/v2/users/userId/contacts) |
+| set-user-default-team | PUT /api/v1/users/{userId}/default-team | Set the default team for a user |  | M | [docs](https://developer.monta.com/api/v2/users/userId/default-team) |
+| get-user-deletion-readiness | GET /api/v1/users/{userId}/deletion-readiness | Check what deleting a user's data would do |  | R | [docs](https://developer.monta.com/api/v2/users/userId/deletion-readiness) |
+| get-user-devices | GET /api/v1/users/{userId}/devices | Retrieve the devices a user signs in from | page, perPage | R | [docs](https://developer.monta.com/api/v2/users/userId/devices) |
+| export-user-data | POST /api/v1/users/{userId}/export-data | Request export of user data |  | D | [docs](https://developer.monta.com/api/v2/users/userId/export-data) |
+| get-user-kwh-allowances | GET /api/v1/users/{userId}/kwh-allowances | Retrieve kWh allowances for a user | page, perPage | R | [docs](https://developer.monta.com/api/v2/users/userId/kwh-allowances) |
+| get-user-kwh-allowance-history | GET /api/v1/users/{userId}/kwh-allowances/{redemptionId}/history | Retrieve the usage history of a user's kWh allowance | page, perPage | R | [docs](https://developer.monta.com/api/v2/users/userId/kwh-allowances/redemptionId/history) |
+| get-user-login-methods | GET /api/v1/users/{userId}/login-methods | Retrieve the ways a user can sign in |  | R | [docs](https://developer.monta.com/api/v2/users/userId/login-methods) |
+| get-user-marketing-consent | GET /api/v1/users/{userId}/marketing-consent | Retrieve the marketing consent history of a user | page, perPage | R | [docs](https://developer.monta.com/api/v2/users/userId/marketing-consent) |
+| send-user-password-reset | POST /api/v1/users/{userId}/password-reset | Email a user a link to set a new password |  | M | [docs](https://developer.monta.com/api/v2/users/userId/password-reset) |
+| get-user-payment-methods | GET /api/v1/users/{userId}/payment-methods | Retrieve a user's saved payment methods |  | R | [docs](https://developer.monta.com/api/v2/users/userId/payment-methods) |
+| get-user-promotion-allowances | GET /api/v1/users/{userId}/promotion-allowances | Retrieve promotion allowances for a user | page, perPage | R | [docs](https://developer.monta.com/api/v2/users/userId/promotion-allowances) |
+| get-user-promotion-code-balances | GET /api/v1/users/{userId}/promotion-code-balances | Retrieve what a user has left on your money-capped promotion codes |  | R | [docs](https://developer.monta.com/api/v2/users/userId/promotion-code-balances) |
+| get-user-teams | GET /api/v1/users/{userId}/teams | Retrieve teams for a user | page, perPage | R | [docs](https://developer.monta.com/api/v2/users/userId/teams) |
+| unblock-user | POST /api/v1/users/{userId}/unblock | Unblock a user |  | M | [docs](https://developer.monta.com/api/v2/users/userId/unblock) |
+| get-user-usable-teams | GET /api/v1/users/{userId}/usable-teams | Retrieve the teams a user can charge, pay or be reimbursed with | page, perPage, usableFor | R | [docs](https://developer.monta.com/api/v2/users/userId/usable-teams) |

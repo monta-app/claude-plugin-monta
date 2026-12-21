@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.25/MicrosoftTeams.schema.json",
   "manifestVersion": "1.25",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "id": "c9f3c1f7-87be-4664-977e-334e91918e88",
   "developer": {
     "name": "Monta",
