@@ -27,7 +27,7 @@ test("starting a charge is mutating", () => {
   assert.equal(operationSafety("post", "start-charge"), "M");
 });
 
-test("resets, transfers, blocks, refunds and outreach sends are destructive whatever their method", () => {
+test("resets, transfers, blocks, refunds, power caps and outreach sends are destructive whatever their method", () => {
   const safety = [
     operationSafety("post", "reset-charge-point"),
     operationSafety("patch", "transfer-team-ownership"),
@@ -36,7 +36,9 @@ test("resets, transfers, blocks, refunds and outreach sends are destructive what
     operationSafety("post", "post-shop-order-fail"),
     operationSafety("post", "create-tax-refund"),
     operationSafety("post", "send-outreach"),
+    operationSafety("post", "post-payter-terminal-force-idle-screen"),
+    operationSafety("patch", "set-team-home-charge-power-override"),
   ];
 
-  assert.deepEqual(safety, ["D", "D", "D", "D", "D", "D", "D"]);
+  assert.deepEqual(safety, ["D", "D", "D", "D", "D", "D", "D", "D", "D"]);
 });
