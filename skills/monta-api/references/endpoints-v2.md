@@ -16,6 +16,7 @@ Safety: **R** read-only, **M** mutating (confirm first), **D** destructive (conf
 | CDR Disputes | 4 | [endpoints/v2/cdr-disputes.md](endpoints/v2/cdr-disputes.md) |
 | CDR Exports | 1 | [endpoints/v2/cdr-exports.md](endpoints/v2/cdr-exports.md) |
 | CDRs | 1 | [endpoints/v2/cdrs.md](endpoints/v2/cdrs.md) |
+| Charge Key Authorizations | 4 | [endpoints/v2/charge-key-authorizations.md](endpoints/v2/charge-key-authorizations.md) |
 | Charge Key Limit Caps | 3 | [endpoints/v2/charge-key-limit-caps.md](endpoints/v2/charge-key-limit-caps.md) |
 | Charge Keys | 18 | [endpoints/v2/charge-keys.md](endpoints/v2/charge-keys.md) |
 | Charge Point Brands | 2 | [endpoints/v2/charge-point-brands.md](endpoints/v2/charge-point-brands.md) |
@@ -65,7 +66,7 @@ Safety: **R** read-only, **M** mutating (confirm first), **D** destructive (conf
 | Operators | 22 | [endpoints/v2/operators.md](endpoints/v2/operators.md) |
 | Outreach | 5 | [endpoints/v2/outreach.md](endpoints/v2/outreach.md) |
 | Parking Rules | 5 | [endpoints/v2/parking-rules.md](endpoints/v2/parking-rules.md) |
-| Payment Terminals | 22 | [endpoints/v2/payment-terminals.md](endpoints/v2/payment-terminals.md) |
+| Payment Terminals | 28 | [endpoints/v2/payment-terminals.md](endpoints/v2/payment-terminals.md) |
 | Plans | 8 | [endpoints/v2/plans.md](endpoints/v2/plans.md) |
 | Pre-auth Settings | 2 | [endpoints/v2/pre-auth-settings.md](endpoints/v2/pre-auth-settings.md) |
 | Price Groups | 16 | [endpoints/v2/price-groups.md](endpoints/v2/price-groups.md) |
@@ -99,7 +100,7 @@ Safety: **R** read-only, **M** mutating (confirm first), **D** destructive (conf
 | Team Member Profiles (Member Groups) | 7 | [endpoints/v2/team-member-profiles-member-groups.md](endpoints/v2/team-member-profiles-member-groups.md) |
 | Team Members | 11 | [endpoints/v2/team-members.md](endpoints/v2/team-members.md) |
 | Team bank accounts | 3 | [endpoints/v2/team-bank-accounts.md](endpoints/v2/team-bank-accounts.md) |
-| Teams | 56 | [endpoints/v2/teams.md](endpoints/v2/teams.md) |
+| Teams | 64 | [endpoints/v2/teams.md](endpoints/v2/teams.md) |
 | Themes | 11 | [endpoints/v2/themes.md](endpoints/v2/themes.md) |
 | Users | 29 | [endpoints/v2/users.md](endpoints/v2/users.md) |
 | Vehicles | 17 | [endpoints/v2/vehicles.md](endpoints/v2/vehicles.md) |

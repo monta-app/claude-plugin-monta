@@ -124,6 +124,7 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | ChargeImportStatus | `queued` for import; `valid` on a dry run, which queues nothing; `failed`, with its `error`. |  |
 | ChargeIntent |  | scheduleOverrides, type |
 | ChargeIntentInstance |  | intentSource, priority, target, type |
+| ChargeKeyAuthorization | One attempt to authorize a charge key at a charge point, with its outcome. | channel, chargeKeyIdentifier, direction, id, occurredAt, reason, result, source |
 | ChargeKeyLimitCap | A set of charge key usage limit caps: the highest usage limits a charge key may be given. | max, recommended |
 | ChargeKeyLimitCeilingCurrency |  | decimals, identifier |
 | ChargeKeyLimitCeilingMoney |  | amount, currency |
@@ -226,6 +227,7 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | Consent |  | consentType |
 | ConsentRequest |  | consent_type |
 | Consumer |  | clientId, createdAt, name, operatorIds, scopes, teamIds |
+| ControlledCharge | A charge tracked and controlled by Home+ for a home | chargePointCpiIdentity, createdAt, fuseProtected, running, solar |
 | CostCenter |  | createdAt, externalId, name, updatedAt |
 | CostCenterAssignment |  | type |
 | CostCenterAssignmentType | What a cost center is assigned to. |  |
@@ -450,7 +452,12 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | HelpdeskTicketMessageKind | `created` is the ticket's opening, `message` a message shared on it, and `updated` a change you can see, whose `body` is a JSON object of the changed fields, such as `{"progress":"confirmed"}`. |  |
 | HelpdeskTicketState | `open` while Monta or you still act on the ticket; `closed` once it is completed or withdrawn. |  |
 | HelpdeskTicketStatus | Where the ticket is, as the Hub shows it: `received`, `in-review`, `needs-more-info` (Monta waits for your answer), `waiting-on-third-party`, `confirmed`, `answered`, `planned`, `in-progress`, `shipped`, `not-planned`, `withdrawn` (you withdrew it) or `rejected` (closed without action). |  |
+| HistoricalEvseMeterValues |  | chargePointId, points, stepSeconds |
 | HistoricalMeterValuesData |  | currentL1A, currentL2A, currentL3A, kwh, powerL1W, powerL2W, powerL3W, powerW, soc, time, voltageL1V, voltageL2V, voltageL3V |
+| HistoricalSmartMeterValues |  | homeIdentity, points, stepSeconds |
+| HomeChargePowerOverrideUpdate |  | powerLimitKw |
+| HomeChargerOption | One of the team's charge points, which can be attached to its home, and the Home+ features it supports | connectorId, ctClamps, id, solarCharge, teamId |
+| HomePhaseModeUpdate |  | phaseMode |
 | HomeState |  | chargePoints, homeIdentity, integrations, settings |
 | HomeStateDto |  | chargePoints, homeIdentity, integrations, settings |
 | IdleFeeComponentMetadata |  | from, to, type |
@@ -559,27 +566,31 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | OffsetBasedResponse_127 |  | data, meta |
 | OffsetBasedResponse_128 |  | data, meta |
 | OffsetBasedResponse_129 |  | data, meta |
+| OffsetBasedResponse_13 |  | data, meta |
 | OffsetBasedResponse_130 |  | data, meta |
 | OffsetBasedResponse_131 |  | data, meta |
 | OffsetBasedResponse_132 |  | data, meta |
 | OffsetBasedResponse_133 |  | data, meta |
 | OffsetBasedResponse_134 |  | data, meta |
+| OffsetBasedResponse_135 |  | data, meta |
 | OffsetBasedResponse_136 |  | data, meta |
 | OffsetBasedResponse_137 |  | data, meta |
 | OffsetBasedResponse_138 |  | data, meta |
-| OffsetBasedResponse_139 |  | data, meta |
-| OffsetBasedResponse_14 |  | data, meta |
 | OffsetBasedResponse_140 |  | data, meta |
 | OffsetBasedResponse_141 |  | data, meta |
 | OffsetBasedResponse_142 |  | data, meta |
 | OffsetBasedResponse_143 |  | data, meta |
 | OffsetBasedResponse_144 |  | data, meta |
+| OffsetBasedResponse_145 |  | data, meta |
 | OffsetBasedResponse_146 |  | data, meta |
 | OffsetBasedResponse_147 |  | data, meta |
 | OffsetBasedResponse_148 |  | data, meta |
-| OffsetBasedResponse_149 |  | data, meta |
 | OffsetBasedResponse_15 |  | data, meta |
 | OffsetBasedResponse_150 |  | data, meta |
+| OffsetBasedResponse_151 |  | data, meta |
+| OffsetBasedResponse_152 |  | data, meta |
+| OffsetBasedResponse_153 |  | data, meta |
+| OffsetBasedResponse_154 |  | data, meta |
 | OffsetBasedResponse_16 |  | data, meta |
 | OffsetBasedResponse_17 |  | data, meta |
 | OffsetBasedResponse_18 |  | data, meta |
@@ -594,8 +605,8 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | OffsetBasedResponse_26 |  | data, meta |
 | OffsetBasedResponse_27 |  | data, meta |
 | OffsetBasedResponse_28 |  | data, meta |
+| OffsetBasedResponse_29 |  | data, meta |
 | OffsetBasedResponse_3 |  | data, meta |
-| OffsetBasedResponse_30 |  | data, meta |
 | OffsetBasedResponse_31 |  | data, meta |
 | OffsetBasedResponse_32 |  | data, meta |
 | OffsetBasedResponse_33 |  | data, meta |
@@ -662,10 +673,10 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | OffsetBasedResponse_91 |  | data, meta |
 | OffsetBasedResponse_92 |  | data, meta |
 | OffsetBasedResponse_93 |  | data, meta |
+| OffsetBasedResponse_94 |  | data, meta |
 | OffsetBasedResponse_95 |  | data, meta |
 | OffsetBasedResponse_96 |  | data, meta |
 | OffsetBasedResponse_97 |  | data, meta |
-| OffsetBasedResponse_98 |  | data, meta |
 | OffsetBasedResponse_99 |  | data, meta |
 | OnboardingProfile |  | name, steps |
 | OnboardingStep |  | step |
@@ -747,10 +758,15 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | PatchTeamJoinCode | Changes only the fields sent. |  |
 | PayingTeam |  | publicName |
 | PaymentMethodChange |  | type |
+| PaymentSessionStarted |  | paymentSessionId |
 | PaymentTerminal |  | chargePointIds, createdAt, id, name, serial, siteIds, type |
 | PaymentTerminalProvider |  | countryCode, partyId |
 | PaymentTerminalSession |  | committedAmount, createdAt, currency, reservedAmount, status |
+| PayterScreenLanguage |  | locale |
 | PayterScreenTemplate |  | name, terminalIds, texts |
+| PayterScreenTemplateDefaults |  | languages, texts |
+| PayterScreenTextDefaults |  | defaults, key, optionalPlaceholders, placeholders |
+| PayterTestTransaction |  | sessionId |
 | PeakProtectionSettings |  | peakLimitPowerKw, peakProtectionEnabled, peakProtectionNotificationEnabled, peakSafetyMarginKw |
 | PeakProtectionState |  | peakProtectionOperationalState |
 | PendingCostChange |  | priceGroup |
@@ -1321,6 +1337,7 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | ChargeImportStatus | `queued` for import; `valid` on a dry run, which queues nothing; `failed`, with its `error`. |  |
 | ChargeIntent |  | scheduleOverrides, type |
 | ChargeIntentInstance |  | intentSource, priority, target, type |
+| ChargeKeyAuthorization | One attempt to authorize a charge key at a charge point, with its outcome. | channel, chargeKeyIdentifier, direction, id, occurredAt, reason, result, source |
 | ChargeKeyBulkDryRun |  | identifiers |
 | ChargeKeyBulkDryRunResult |  | results |
 | ChargeKeyBulkDryRunResultRow |  | identifier |
@@ -1451,6 +1468,7 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | Consent |  | consentType |
 | ConsentRequest |  | consent_type |
 | Consumer |  | clientId, createdAt, name, operatorIds, scopes, teamIds |
+| ControlledCharge | A charge tracked and controlled by Home+ for a home | chargePointCpiIdentity, createdAt, fuseProtected, running, solar |
 | CostCenter |  | createdAt, externalId, name, updatedAt |
 | CostCenterAssignment |  | type |
 | CostCenterAssignmentType | What a cost center is assigned to. |  |
@@ -1680,7 +1698,12 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | HelpdeskTicketMessageKind | `created` is the ticket's opening, `message` a message shared on it, and `updated` a change you can see, whose `body` is a JSON object of the changed fields, such as `{"progress":"confirmed"}`. |  |
 | HelpdeskTicketState | `open` while Monta or you still act on the ticket; `closed` once it is completed or withdrawn. |  |
 | HelpdeskTicketStatus | Where the ticket is, as the Hub shows it: `received`, `in-review`, `needs-more-info` (Monta waits for your answer), `waiting-on-third-party`, `confirmed`, `answered`, `planned`, `in-progress`, `shipped`, `not-planned`, `withdrawn` (you withdrew it) or `rejected` (closed without action). |  |
+| HistoricalEvseMeterValues |  | chargePointId, points, stepSeconds |
 | HistoricalMeterValuesData |  | currentL1A, currentL2A, currentL3A, kwh, powerL1W, powerL2W, powerL3W, powerW, soc, time, voltageL1V, voltageL2V, voltageL3V |
+| HistoricalSmartMeterValues |  | homeIdentity, points, stepSeconds |
+| HomeChargePowerOverrideUpdate |  | powerLimitKw |
+| HomeChargerOption | One of the team's charge points, which can be attached to its home, and the Home+ features it supports | connectorId, ctClamps, id, solarCharge, teamId |
+| HomePhaseModeUpdate |  | phaseMode |
 | HomeState |  | chargePoints, homeIdentity, integrations, settings |
 | HomeStateDto |  | chargePoints, homeIdentity, integrations, settings |
 | IdleFeeComponentMetadata |  | from, to, type |
@@ -1772,10 +1795,10 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | OffsetBasedResponse_109 |  | data, meta |
 | OffsetBasedResponse_11 |  | data, meta |
 | OffsetBasedResponse_110 |  | data, meta |
+| OffsetBasedResponse_111 |  | data, meta |
 | OffsetBasedResponse_112 |  | data, meta |
 | OffsetBasedResponse_113 |  | data, meta |
 | OffsetBasedResponse_114 |  | data, meta |
-| OffsetBasedResponse_115 |  | data, meta |
 | OffsetBasedResponse_116 |  | data, meta |
 | OffsetBasedResponse_117 |  | data, meta |
 | OffsetBasedResponse_118 |  | data, meta |
@@ -1807,13 +1830,17 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | OffsetBasedResponse_141 |  | data, meta |
 | OffsetBasedResponse_142 |  | data, meta |
 | OffsetBasedResponse_143 |  | data, meta |
+| OffsetBasedResponse_144 |  | data, meta |
 | OffsetBasedResponse_145 |  | data, meta |
 | OffsetBasedResponse_146 |  | data, meta |
 | OffsetBasedResponse_147 |  | data, meta |
-| OffsetBasedResponse_148 |  | data, meta |
 | OffsetBasedResponse_149 |  | data, meta |
 | OffsetBasedResponse_15 |  | data, meta |
 | OffsetBasedResponse_150 |  | data, meta |
+| OffsetBasedResponse_151 |  | data, meta |
+| OffsetBasedResponse_152 |  | data, meta |
+| OffsetBasedResponse_153 |  | data, meta |
+| OffsetBasedResponse_154 |  | data, meta |
 | OffsetBasedResponse_16 |  | data, meta |
 | OffsetBasedResponse_17 |  | data, meta |
 | OffsetBasedResponse_18 |  | data, meta |
@@ -1855,10 +1882,10 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | OffsetBasedResponse_50 |  | data, meta |
 | OffsetBasedResponse_51 |  | data, meta |
 | OffsetBasedResponse_52 |  | data, meta |
+| OffsetBasedResponse_53 |  | data, meta |
 | OffsetBasedResponse_54 |  | data, meta |
 | OffsetBasedResponse_55 |  | data, meta |
 | OffsetBasedResponse_56 |  | data, meta |
-| OffsetBasedResponse_57 |  | data, meta |
 | OffsetBasedResponse_58 |  | data, meta |
 | OffsetBasedResponse_59 |  | data, meta |
 | OffsetBasedResponse_6 |  | data, meta |
@@ -1883,6 +1910,7 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | OffsetBasedResponse_77 |  | data, meta |
 | OffsetBasedResponse_78 |  | data, meta |
 | OffsetBasedResponse_79 |  | data, meta |
+| OffsetBasedResponse_8 |  | data, meta |
 | OffsetBasedResponse_80 |  | data, meta |
 | OffsetBasedResponse_81 |  | data, meta |
 | OffsetBasedResponse_82 |  | data, meta |
@@ -1893,14 +1921,13 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | OffsetBasedResponse_87 |  | data, meta |
 | OffsetBasedResponse_88 |  | data, meta |
 | OffsetBasedResponse_89 |  | data, meta |
-| OffsetBasedResponse_9 |  | data, meta |
 | OffsetBasedResponse_90 |  | data, meta |
 | OffsetBasedResponse_91 |  | data, meta |
 | OffsetBasedResponse_92 |  | data, meta |
+| OffsetBasedResponse_93 |  | data, meta |
 | OffsetBasedResponse_94 |  | data, meta |
 | OffsetBasedResponse_95 |  | data, meta |
 | OffsetBasedResponse_96 |  | data, meta |
-| OffsetBasedResponse_97 |  | data, meta |
 | OffsetBasedResponse_98 |  | data, meta |
 | OffsetBasedResponse_99 |  | data, meta |
 | OnboardingProfile |  | name, steps |
@@ -1981,10 +2008,15 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | PatchTeamJoinCode | Changes only the fields sent. |  |
 | PayingTeam |  | publicName |
 | PaymentMethodChange |  | type |
+| PaymentSessionStarted |  | paymentSessionId |
 | PaymentTerminal |  | chargePointIds, createdAt, id, name, serial, siteIds, type |
 | PaymentTerminalProvider |  | countryCode, partyId |
 | PaymentTerminalSession |  | committedAmount, createdAt, currency, reservedAmount, status |
+| PayterScreenLanguage |  | locale |
 | PayterScreenTemplate |  | name, terminalIds, texts |
+| PayterScreenTemplateDefaults |  | languages, texts |
+| PayterScreenTextDefaults |  | defaults, key, optionalPlaceholders, placeholders |
+| PayterTestTransaction |  | sessionId |
 | PeakProtectionSettings |  | peakLimitPowerKw, peakProtectionEnabled, peakProtectionNotificationEnabled, peakSafetyMarginKw |
 | PeakProtectionState |  | peakProtectionOperationalState |
 | PendingCostChange |  | priceGroup |
