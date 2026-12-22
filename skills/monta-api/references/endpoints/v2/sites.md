@@ -29,5 +29,7 @@ HTTP only with the `Monta-Version: v2` header, none of these is an MCP tool, see
 | create-site-occupancy | POST /api/v1/sites/{siteId}/occupancies | Measure the occupancy of a (charge) site now |  | M | [docs](https://developer.monta.com/api/v2/sites/siteId/occupancies/post) |
 | update-site-opening-hours | PUT /api/v1/sites/{siteId}/opening-hours | Update the opening hours of a (charge) site |  | M | [docs](https://developer.monta.com/api/v2/sites/siteId/opening-hours) |
 | get-public-site | GET /api/v1/sites/{siteId}/public | Retrieve the public view of any (charge) site on the network |  | R | [docs](https://developer.monta.com/api/v2/sites/siteId/public) |
+| get-site-smart-queue | GET /api/v1/sites/{siteId}/smart-queue | Retrieve the SmartQueue of a (charge) site |  | R | [docs](https://developer.monta.com/api/v2/sites/siteId/smart-queue) |
+| update-site-smart-queue-rules | PUT /api/v1/sites/{siteId}/smart-queue/rules | Replace the SmartQueue rules of a (charge) site |  | M | [docs](https://developer.monta.com/api/v2/sites/siteId/smart-queue/rules) |
 | get-site-taxes | GET /api/v1/sites/{siteId}/taxes | Retrieve the tax lines of a (charge) site |  | R | [docs](https://developer.monta.com/api/v2/sites/siteId/taxes/get) |
 | update-site-taxes | PUT /api/v1/sites/{siteId}/taxes | Replace the tax lines of a (charge) site |  | M | [docs](https://developer.monta.com/api/v2/sites/siteId/taxes/put) |

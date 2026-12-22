@@ -6,7 +6,8 @@ HTTP only with the `Monta-Version: v2` header, none of these is an MCP tool, see
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-sponsored-charge-points | GET /api/v1/sponsored-charge-points | Retrieve a list of sponsored charge points | page, perPage, chargePointId, teamId, includeDeleted, hasPendingCostChange | R | [docs](https://developer.monta.com/api/v2/sponsored-charge-points/get) |
+| get-reimbursement-clawbacks | GET /api/v1/reimbursement-clawbacks | List reimbursement clawbacks | page, perPage, status, teamId, createdAtFrom, createdAtTo | R | [docs](https://developer.monta.com/api/v2/reimbursement-clawbacks) |
+| get-sponsored-charge-points | GET /api/v1/sponsored-charge-points | Retrieve a list of sponsored charge points | page, perPage, chargePointId, teamId, userId, includeDeleted, hasPendingCostChange | R | [docs](https://developer.monta.com/api/v2/sponsored-charge-points/get) |
 | post-sponsored-charge-point | POST /api/v1/sponsored-charge-points | Create a sponsored charge point |  | M | [docs](https://developer.monta.com/api/v2/sponsored-charge-points/post) |
 | approve-sponsored-charge-point | POST /api/v1/sponsored-charge-points/approve | Approve a sponsored charge point |  | M | [docs](https://developer.monta.com/api/v2/sponsored-charge-points/approve) |
 | approve-cost-changes | POST /api/v1/sponsored-charge-points/approve-cost-changes | Approve cost changes |  | M | [docs](https://developer.monta.com/api/v2/sponsored-charge-points/approve-cost-changes) |

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.7
+
+- Regenerate the Monta API references from the latest OpenAPI spec.
+
 ## 0.2.6
 
 - Regenerate the Monta API references from the latest OpenAPI spec.
