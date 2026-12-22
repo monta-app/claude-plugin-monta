@@ -34,8 +34,9 @@ test("resets, transfers, blocks, refunds and outreach sends are destructive what
     operationSafety("post", "transfer-charge-key-to-user"),
     operationSafety("post", "block-user"),
     operationSafety("post", "post-shop-order-fail"),
+    operationSafety("post", "create-tax-refund"),
     operationSafety("post", "send-outreach"),
   ];
 
-  assert.deepEqual(safety, ["D", "D", "D", "D", "D", "D"]);
+  assert.deepEqual(safety, ["D", "D", "D", "D", "D", "D", "D"]);
 });
