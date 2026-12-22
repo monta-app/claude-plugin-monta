@@ -6,5 +6,5 @@ HTTP only with the `Monta-Version: v2` header, none of these is an MCP tool, see
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-reports | GET /api/v1/reports | Retrieve a list of reports for charge point(s) | page, perPage, chargePointId, state, fromDate, toDate, priority, reasonIdentifier | R | [docs](https://developer.monta.com/api/v2/reports) |
+| get-reports | GET /api/v1/reports | Retrieve a list of reports for charge point(s) | page, perPage, chargePointId, teamId, state, fromDate, toDate, priority, reasonIdentifier | R | [docs](https://developer.monta.com/api/v2/reports) |
 | get-report | GET /api/v1/reports/{reportId} | Retrieve a report related to a charge point |  | R | [docs](https://developer.monta.com/api/v2/reports/reportId) |
