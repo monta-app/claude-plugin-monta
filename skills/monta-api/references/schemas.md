@@ -284,6 +284,7 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | CreateSubscription |  | customerType |
 | CreateTariffPricesRequest |  | end, start |
 | CreateTariffRequest |  | area, countryId, currencyId, description, externalId, name, pricesWithVat, timeZone, zipCodes |
+| CreateTaxRefund | A manual tax refund to pay under one of your subscriptions | diffKwh, subscriptionId |
 | CreateTeamDto |  | address, contactEmail, name, type |
 | CreateTeamEmailDomain |  | domain |
 | CreateTeamJoinCode |  | code |
@@ -400,6 +401,7 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | FeatureGroupDto |  | id, name |
 | FeatureGroupFeatureStatus | One capability's status in a feature group | name, status |
 | FeatureGroupFeatureStatusInput | The status to give one capability in a feature group | name, status |
+| FeatureGroupPlan | A plan that carries a feature group | id, name |
 | FeatureStatusInput | The statuses a partner may set; unlike \[FeatureConfigurationType\] it has no \`unknown\` fallback to send. |  |
 | FieldServiceChecklistTemplate | A checklist template a job's steps can be copied from: one of your operator's, or a Monta default. | id, name, type |
 | FieldServiceFailureCategory | What failed. |  |
@@ -559,9 +561,9 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | OffsetBasedResponse_129 |  | data, meta |
 | OffsetBasedResponse_130 |  | data, meta |
 | OffsetBasedResponse_131 |  | data, meta |
+| OffsetBasedResponse_132 |  | data, meta |
 | OffsetBasedResponse_133 |  | data, meta |
 | OffsetBasedResponse_134 |  | data, meta |
-| OffsetBasedResponse_135 |  | data, meta |
 | OffsetBasedResponse_136 |  | data, meta |
 | OffsetBasedResponse_137 |  | data, meta |
 | OffsetBasedResponse_138 |  | data, meta |
@@ -569,12 +571,15 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | OffsetBasedResponse_14 |  | data, meta |
 | OffsetBasedResponse_140 |  | data, meta |
 | OffsetBasedResponse_141 |  | data, meta |
+| OffsetBasedResponse_142 |  | data, meta |
 | OffsetBasedResponse_143 |  | data, meta |
 | OffsetBasedResponse_144 |  | data, meta |
-| OffsetBasedResponse_145 |  | data, meta |
 | OffsetBasedResponse_146 |  | data, meta |
 | OffsetBasedResponse_147 |  | data, meta |
+| OffsetBasedResponse_148 |  | data, meta |
+| OffsetBasedResponse_149 |  | data, meta |
 | OffsetBasedResponse_15 |  | data, meta |
+| OffsetBasedResponse_150 |  | data, meta |
 | OffsetBasedResponse_16 |  | data, meta |
 | OffsetBasedResponse_17 |  | data, meta |
 | OffsetBasedResponse_18 |  | data, meta |
@@ -655,8 +660,8 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | OffsetBasedResponse_9 |  | data, meta |
 | OffsetBasedResponse_90 |  | data, meta |
 | OffsetBasedResponse_91 |  | data, meta |
+| OffsetBasedResponse_92 |  | data, meta |
 | OffsetBasedResponse_93 |  | data, meta |
-| OffsetBasedResponse_94 |  | data, meta |
 | OffsetBasedResponse_95 |  | data, meta |
 | OffsetBasedResponse_96 |  | data, meta |
 | OffsetBasedResponse_97 |  | data, meta |
@@ -684,6 +689,7 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | OpenDataTariffRestriction | OCPI 2.2.1 TariffRestrictions object |  |
 | Operator |  | identifier, name |
 | OperatorAdjustmentTransaction |  | fromWalletId, toWalletId |
+| OperatorDetails |  | identifier, name |
 | OperatorList |  | id, itemCount, itemCounts, name, operatorId, source |
 | OperatorListExclusion | An entity a filter list's sync won't add back, because it was removed from the list by hand or its proposed addition was rejected. | entityId, entityType, id, reason |
 | OperatorListExclusionsQueued |  | queued |
@@ -716,7 +722,9 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | Outreach | One message your operator sent to an audience of its users. | category, channels, id, sentAt |
 | OutreachAudience | Who an outreach goes to. | type |
 | OutreachPreview | How many an outreach to this audience would reach, sending nothing. |  |
+| OutreachReadsOnDay |  | day |
 | OutreachRecipient | One user an outreach was sent to, and its delivery to them. | deliveryResults |
+| OutreachSender | Who sent an outreach. | type |
 | Page_TariffRecurringPeriodDto_ |  | totalPages, totalSize |
 | Pageable |  | mode, number, size, sort |
 | Pair_String.BigDecimal_ |  | first, second |
@@ -752,6 +760,7 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | Plan |  | active, applicableFor, applicationAudience, id, identifier, name, priceModel, prices, pricesWithVat, serviceConfig, serviceType, visibleInMarketPlace |
 | PlanChange | A plan after a create, update or unpublish, and whether the change has applied | changeStatus, plan |
 | PlanChangeStatus | Whether the change applied, waits for Monta's approval, or applies on a later date |  |
+| PlanContact | An admin of an account subscribed to a plan | userId |
 | PlanPrice |  | currency |
 | PlanServiceConfigCustom |  | additionalFeeAbsolute, additionalFeePercentage, additionalStartingFee |
 | PlanServiceConfigTaxRefund |  | additionalFeeAbsolute, additionalFeePercentage, payoutPerKwh, priceIncludesVat |
@@ -826,6 +835,8 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | RegularHours |  | periodBegin, periodEnd |
 | RegularHoursRequest |  | periodBegin, periodEnd |
 | RegulatedRate |  | name, tariffId |
+| ReimbursementClawback | Money taken back from a driver for a reimbursed charge that shouldn't have been reimbursed | attempts, id, status |
+| ReimbursementClawbackParty | A team or a user named on a clawback | id |
 | RemoteCommand | One remote command Monta was asked to send to a charge point, and who asked for it | command, id, metadata, requestedAt, sender |
 | RemoteCommandSender | Who asked Monta to send the command | type |
 | RemoteCommandSenderType | Who asked Monta to send the command: `user` for a person signed in to the Hub or the Monta app, `api-key` for a Partner API key, and `system` for any other caller Monta recorded. |  |
@@ -873,7 +884,9 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | RoamingTokenImport | A pull of a partner's tokens into a staged import. | connectionId, id, startedAt, status |
 | SaveChargerClaimMatch | Which serials a rule claims. | type |
 | SaveChargerClaimRule | The whole rule, on create and on update. | match, name, operatorTeamSettingId |
+| SaveSecurityContact | The whole security contact, replacing the one saved. | emails |
 | SaveShopProduct |  | fulfillment, prices, title, unit |
+| SaveSmartQueueRules | Replaces all three rules. |  |
 | SavedPaymentMethod |  | type |
 | Saveeye |  | deviceId |
 | SaveeyeMqtt |  | deviceId |
@@ -886,9 +899,14 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | SecondaryFeeCapCountryDefault |  | cap, countryId |
 | SecondaryFeeCapCurrency |  | decimals, identifier |
 | SecondaryFeeCapMoney |  | amount, currency |
+| SecurityContact | Who Monta reaches about security incidents and other security matters of an Enterprise top-level operator, as the Monta Hub's Security contact card shows it. | channels, isOverdue |
+| SecurityContactCannotReceiveTextsSource | Who marked the phone as unable to receive texts |  |
+| SecurityContactChannel | One email address or the phone of a security contact | id, type, value |
+| SecurityContactChannelType | Whether a security contact channel is an email address or the phone |  |
 | SendFieldServiceJobToPartner | The key of this send; the body is optional. |  |
 | SendMessageRequest | A message to send to one of your users. | body, channels |
 | SendOutreachRequest | One message to send to an audience of your users. | audience, body, category, channels |
+| SendTeamEmailDomainVerificationEmail |  | localPart |
 | SendWelcomeEmail |  | items |
 | SendWelcomeEmailItem |  | userId |
 | SendWelcomeEmailResult |  | data, meta |
@@ -948,6 +966,7 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | SiteOccupancy | One measurement of how occupied a site's DC charge points were | chargePointCount, chargingStationCount, measuredAt, occupancyPercent, occupancyWindowMinutes, visibility |
 | SiteOccupancyVisibility | * `public` - the site's public DC charge points |  |
 | SiteRoamingPublication | Where each charge point of a site is published to roaming partners. | data, siteId |
+| SiteSmartQueue | A site's SmartQueue: its rules and the drivers waiting in it | drivers, rules |
 | SiteStatisticsDto |  | fromDate, sessionSuccessRate, toDate, totalEnergyConsumed, totalSessions |
 | SiteTaxChargeComponent | * `energy` |  |
 | SiteTaxJurisdictionLevel | * `federal` |  |
@@ -962,6 +981,10 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | SiteTaxesUpdate |  | taxes |
 | Site_1 |  | comment, id, isActive, name, operatorId |
 | Slice_TariffRecurringPeriodDto_ |  | content, empty, numberOfElements, offset, pageNumber, pageable, size |
+| SmartQueueChargePoint | A charge point held for a driver | id |
+| SmartQueueDriver | A driver in a site's SmartQueue | missedTurns, position, state |
+| SmartQueueRules | The SmartQueue rules of a site | acceptWindowMin, maxMisses, missBehaviour, perSiteRules, saved |
+| SmartQueueSavedRules | The SmartQueue rules a site saved; `null` means the default |  |
 | SnoozeAlert | Snoozes an alert. |  |
 | SolarChargingSettings |  | batteryProtectionEnabled, batteryProtectionLockTimeMinutes, minSurplusCurrentForChargingA, solarChargeByDefault, solarChargeGracePeriodSeconds, solarChargingEnabled |
 | SolarChargingState |  | solarChargeOperationalState |
@@ -1154,6 +1177,8 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | Vehicle_2 |  | chargeIntent, vehicleIdTag |
 | VerificationOutcome | Whole-charge verification verdict, ordered by how much attention it demands: `flagged` > `inconclusive` > `noted` > `verified`. |  |
 | VerificationResult |  | category, details, detectedAt, id, outcome, outcomeLabel, resultKey, resultType, resultVersion, severity |
+| VerifySecurityContactCode | The 6-digit code texted to the security contact's phone | code |
+| VerifyTeamEmailDomainCode |  | code |
 | VioconMeterIntegration |  | meterIdentifier, timeoutSeconds |
 | VisibilityType | definitions: |  |
 | Wallet |  | ownerType |
@@ -1483,6 +1508,7 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | CreateSponsoredChargePointDto |  | chargePointId, payoutSchedule, sponsoringTeamId, userId |
 | CreateSubOperator |  | name |
 | CreateSubscription |  | customerType |
+| CreateTaxRefund | A manual tax refund to pay under one of your subscriptions | diffKwh, subscriptionId |
 | CreateTeamDto |  | address, contactEmail, name, type |
 | CreateTeamEmailDomain |  | domain |
 | CreateTeamJoinCode |  | code |
@@ -1609,6 +1635,7 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | FeatureGroupDto |  | id, name |
 | FeatureGroupFeatureStatus | One capability's status in a feature group | name, status |
 | FeatureGroupFeatureStatusInput | The status to give one capability in a feature group | name, status |
+| FeatureGroupPlan | A plan that carries a feature group | id, name |
 | FeatureStatusInput | The statuses a partner may set; unlike \[FeatureConfigurationType\] it has no \`unknown\` fallback to send. |  |
 | FieldServiceChecklistTemplate | A checklist template a job's steps can be copied from: one of your operator's, or a Monta default. | id, name, type |
 | FieldServiceFailureCategory | What failed. |  |
@@ -1741,10 +1768,10 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | OffsetBasedResponse_105 |  | data, meta |
 | OffsetBasedResponse_106 |  | data, meta |
 | OffsetBasedResponse_107 |  | data, meta |
+| OffsetBasedResponse_108 |  | data, meta |
 | OffsetBasedResponse_109 |  | data, meta |
 | OffsetBasedResponse_11 |  | data, meta |
 | OffsetBasedResponse_110 |  | data, meta |
-| OffsetBasedResponse_111 |  | data, meta |
 | OffsetBasedResponse_112 |  | data, meta |
 | OffsetBasedResponse_113 |  | data, meta |
 | OffsetBasedResponse_114 |  | data, meta |
@@ -1777,13 +1804,16 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | OffsetBasedResponse_139 |  | data, meta |
 | OffsetBasedResponse_14 |  | data, meta |
 | OffsetBasedResponse_140 |  | data, meta |
+| OffsetBasedResponse_141 |  | data, meta |
 | OffsetBasedResponse_142 |  | data, meta |
 | OffsetBasedResponse_143 |  | data, meta |
-| OffsetBasedResponse_144 |  | data, meta |
 | OffsetBasedResponse_145 |  | data, meta |
 | OffsetBasedResponse_146 |  | data, meta |
 | OffsetBasedResponse_147 |  | data, meta |
+| OffsetBasedResponse_148 |  | data, meta |
+| OffsetBasedResponse_149 |  | data, meta |
 | OffsetBasedResponse_15 |  | data, meta |
+| OffsetBasedResponse_150 |  | data, meta |
 | OffsetBasedResponse_16 |  | data, meta |
 | OffsetBasedResponse_17 |  | data, meta |
 | OffsetBasedResponse_18 |  | data, meta |
@@ -1824,7 +1854,7 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | OffsetBasedResponse_5 |  | data, meta |
 | OffsetBasedResponse_50 |  | data, meta |
 | OffsetBasedResponse_51 |  | data, meta |
-| OffsetBasedResponse_53 |  | data, meta |
+| OffsetBasedResponse_52 |  | data, meta |
 | OffsetBasedResponse_54 |  | data, meta |
 | OffsetBasedResponse_55 |  | data, meta |
 | OffsetBasedResponse_56 |  | data, meta |
@@ -1865,8 +1895,8 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | OffsetBasedResponse_89 |  | data, meta |
 | OffsetBasedResponse_9 |  | data, meta |
 | OffsetBasedResponse_90 |  | data, meta |
+| OffsetBasedResponse_91 |  | data, meta |
 | OffsetBasedResponse_92 |  | data, meta |
-| OffsetBasedResponse_93 |  | data, meta |
 | OffsetBasedResponse_94 |  | data, meta |
 | OffsetBasedResponse_95 |  | data, meta |
 | OffsetBasedResponse_96 |  | data, meta |
@@ -1927,7 +1957,9 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | Outreach | One message your operator sent to an audience of its users. | category, channels, id, sentAt |
 | OutreachAudience | Who an outreach goes to. | type |
 | OutreachPreview | How many an outreach to this audience would reach, sending nothing. |  |
+| OutreachReadsOnDay |  | day |
 | OutreachRecipient | One user an outreach was sent to, and its delivery to them. | deliveryResults |
+| OutreachSender | Who sent an outreach. | type |
 | Page_TariffRecurringPeriodDto_ |  | totalPages, totalSize |
 | Pageable |  | mode, number, size, sort |
 | ParkingApp | An app drivers can pay for parking in | name |
@@ -1962,6 +1994,7 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | Plan |  | active, applicableFor, applicationAudience, id, identifier, name, priceModel, prices, pricesWithVat, serviceConfig, serviceType, visibleInMarketPlace |
 | PlanChange | A plan after a create, update or unpublish, and whether the change has applied | changeStatus, plan |
 | PlanChangeStatus | Whether the change applied, waits for Monta's approval, or applies on a later date |  |
+| PlanContact | An admin of an account subscribed to a plan | userId |
 | PlanPrice |  | currency |
 | PlanServiceConfigCustom |  | additionalFeeAbsolute, additionalFeePercentage, additionalStartingFee |
 | PlanServiceConfigTaxRefund |  | additionalFeeAbsolute, additionalFeePercentage, payoutPerKwh, priceIncludesVat |
@@ -2034,6 +2067,8 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | RegularHours |  | periodBegin, periodEnd |
 | RegularHoursRequest |  | periodBegin, periodEnd |
 | RegulatedRate |  | name, tariffId |
+| ReimbursementClawback | Money taken back from a driver for a reimbursed charge that shouldn't have been reimbursed | attempts, id, status |
+| ReimbursementClawbackParty | A team or a user named on a clawback | id |
 | RemoteCommand | One remote command Monta was asked to send to a charge point, and who asked for it | command, id, metadata, requestedAt, sender |
 | RemoteCommandSender | Who asked Monta to send the command | type |
 | RemoteCommandSenderType | Who asked Monta to send the command: `user` for a person signed in to the Hub or the Monta app, `api-key` for a Partner API key, and `system` for any other caller Monta recorded. |  |
@@ -2081,7 +2116,9 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | RoamingTokenImport | A pull of a partner's tokens into a staged import. | connectionId, id, startedAt, status |
 | SaveChargerClaimMatch | Which serials a rule claims. | type |
 | SaveChargerClaimRule | The whole rule, on create and on update. | match, name, operatorTeamSettingId |
+| SaveSecurityContact | The whole security contact, replacing the one saved. | emails |
 | SaveShopProduct |  | fulfillment, prices, title, unit |
+| SaveSmartQueueRules | Replaces all three rules. |  |
 | SavedPaymentMethod |  | type |
 | Saveeye |  | deviceId |
 | SaveeyeMqtt |  | deviceId |
@@ -2094,9 +2131,14 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | SecondaryFeeCapCountryDefault |  | cap, countryId |
 | SecondaryFeeCapCurrency |  | decimals, identifier |
 | SecondaryFeeCapMoney |  | amount, currency |
+| SecurityContact | Who Monta reaches about security incidents and other security matters of an Enterprise top-level operator, as the Monta Hub's Security contact card shows it. | channels, isOverdue |
+| SecurityContactCannotReceiveTextsSource | Who marked the phone as unable to receive texts |  |
+| SecurityContactChannel | One email address or the phone of a security contact | id, type, value |
+| SecurityContactChannelType | Whether a security contact channel is an email address or the phone |  |
 | SendFieldServiceJobToPartner | The key of this send; the body is optional. |  |
 | SendMessageRequest | A message to send to one of your users. | body, channels |
 | SendOutreachRequest | One message to send to an audience of your users. | audience, body, category, channels |
+| SendTeamEmailDomainVerificationEmail |  | localPart |
 | SendWelcomeEmail |  | items |
 | SendWelcomeEmailItem |  | userId |
 | SendWelcomeEmailResult |  | data, meta |
@@ -2157,6 +2199,7 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | SiteOccupancy | One measurement of how occupied a site's DC charge points were | chargePointCount, chargingStationCount, measuredAt, occupancyPercent, occupancyWindowMinutes, visibility |
 | SiteOccupancyVisibility | * `public` - the site's public DC charge points |  |
 | SiteRoamingPublication | Where each charge point of a site is published to roaming partners. | data, siteId |
+| SiteSmartQueue | A site's SmartQueue: its rules and the drivers waiting in it | drivers, rules |
 | SiteStatisticsDto |  | fromDate, sessionSuccessRate, toDate, totalEnergyConsumed, totalSessions |
 | SiteTaxChargeComponent | * `energy` |  |
 | SiteTaxJurisdictionLevel | * `federal` |  |
@@ -2172,6 +2215,10 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | Site_1 |  | comment, id, isActive, name, operatorId |
 | Site_v2 |  | connectors, createdAt, location, name, operatorName, updatedAt |
 | Slice_TariffRecurringPeriodDto_ |  | content, empty, numberOfElements, offset, pageNumber, pageable, size |
+| SmartQueueChargePoint | A charge point held for a driver | id |
+| SmartQueueDriver | A driver in a site's SmartQueue | missedTurns, position, state |
+| SmartQueueRules | The SmartQueue rules of a site | acceptWindowMin, maxMisses, missBehaviour, perSiteRules, saved |
+| SmartQueueSavedRules | The SmartQueue rules a site saved; `null` means the default |  |
 | SnoozeAlert | Snoozes an alert. |  |
 | SolarChargingSettings |  | batteryProtectionEnabled, batteryProtectionLockTimeMinutes, minSurplusCurrentForChargingA, solarChargeByDefault, solarChargeGracePeriodSeconds, solarChargingEnabled |
 | SolarChargingState |  | solarChargeOperationalState |
@@ -2367,6 +2414,8 @@ Component schemas of the Monta API spec: the first sentence of each description 
 | Vehicle_2 |  | chargeIntent, vehicleIdTag |
 | VerificationOutcome | Whole-charge verification verdict, ordered by how much attention it demands: `flagged` > `inconclusive` > `noted` > `verified`. |  |
 | VerificationResult |  | category, details, detectedAt, id, outcome, outcomeLabel, resultKey, resultType, resultVersion, severity |
+| VerifySecurityContactCode | The 6-digit code texted to the security contact's phone | code |
+| VerifyTeamEmailDomainCode |  | code |
 | Version |  | createdAt, identifier |
 | VioconMeterIntegration |  | meterIdentifier, timeoutSeconds |
 | VisibilityType | definitions: |  |

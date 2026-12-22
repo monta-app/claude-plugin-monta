@@ -7,6 +7,7 @@ const DESTRUCTIVE_OPERATION_IDS = [
   "bulk-unblock-charge-keys",
   "clear-charging-profile",
   "create-ocpp-config",
+  "create-tax-refund",
   "deactivate-charge-point",
   "export-user-data",
   "freeze-team",

@@ -6,4 +6,5 @@ HTTP only with the `Monta-Version: v2` header, none of these is an MCP tool, see
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-tax-refunds | GET /api/v1/tax-refunds | List tax refunds with the charge each one refunds | createdAtFrom, ids, subscriptionId, chargeId, operatorId, perPage, after, before | R | [docs](https://developer.monta.com/api/v2/tax-refunds) |
+| get-tax-refunds | GET /api/v1/tax-refunds | List tax refunds with the charge each one refunds | createdAtFrom, ids, subscriptionId, chargeId, operatorId, perPage, after, before | R | [docs](https://developer.monta.com/api/v2/tax-refunds/get) |
+| create-tax-refund | POST /api/v1/tax-refunds | Create a manual tax refund |  | D | [docs](https://developer.monta.com/api/v2/tax-refunds/post) |
