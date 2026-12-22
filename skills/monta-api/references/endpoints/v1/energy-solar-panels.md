@@ -6,10 +6,10 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 
 | Tool | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| getSolarPanels | GET /api/v1/energy/sites/{siteId}/nodes/{nodeId}/solar-panels | List solar panels for a node |  | R | [docs](https://developer.monta.com/api/v1/list-solar-panels-for-a-node) |
-| createSolarPanel | POST /api/v1/energy/sites/{siteId}/nodes/{nodeId}/solar-panels | Create a solar panel |  | M | [docs](https://developer.monta.com/api/v1/create-a-solar-panel) |
-| getSolarPanel | GET /api/v1/energy/sites/{siteId}/nodes/{nodeId}/solar-panels/{solarPanelId} | Get a solar panel by ID |  | R | [docs](https://developer.monta.com/api/v1/get-a-solar-panel-by-id) |
-| updateSolarPanel | PATCH /api/v1/energy/sites/{siteId}/nodes/{nodeId}/solar-panels/{solarPanelId} | Update a solar panel |  | M | [docs](https://developer.monta.com/api/v1/update-a-solar-panel) |
-| deleteSolarPanel | DELETE /api/v1/energy/sites/{siteId}/nodes/{nodeId}/solar-panels/{solarPanelId} | Delete a solar panel |  | D | [docs](https://developer.monta.com/api/v1/delete-a-solar-panel) |
-| getSolarForecast | POST /api/v1/energy/sites/{siteId}/nodes/{nodeId}/solar-panels/{solarPanelId}/forecast | Get solar forecast for a panel |  | M | [docs](https://developer.monta.com/api/v1/get-solar-forecast-for-a-panel) |
-| refreshSolarForecast | POST /api/v1/energy/sites/{siteId}/nodes/{nodeId}/solar-panels/{solarPanelId}/forecast/refresh | Refresh solar forecast for a panel |  | M | [docs](https://developer.monta.com/api/v1/refresh-solar-forecast-for-a-panel) |
+| getSolarPanels | GET /api/v1/energy/sites/{siteId}/nodes/{nodeId}/solar-panels | List solar panels for a node |  | R | [docs](https://developer.monta.com/api/v1/energy/sites/siteId/nodes/nodeId/solar-panels/get) |
+| createSolarPanel | POST /api/v1/energy/sites/{siteId}/nodes/{nodeId}/solar-panels | Create a solar panel |  | M | [docs](https://developer.monta.com/api/v1/energy/sites/siteId/nodes/nodeId/solar-panels/post) |
+| getSolarPanel | GET /api/v1/energy/sites/{siteId}/nodes/{nodeId}/solar-panels/{solarPanelId} | Get a solar panel by ID |  | R | [docs](https://developer.monta.com/api/v1/energy/sites/siteId/nodes/nodeId/solar-panels/solarPanelId/get) |
+| updateSolarPanel | PATCH /api/v1/energy/sites/{siteId}/nodes/{nodeId}/solar-panels/{solarPanelId} | Update a solar panel |  | M | [docs](https://developer.monta.com/api/v1/energy/sites/siteId/nodes/nodeId/solar-panels/solarPanelId/patch) |
+| deleteSolarPanel | DELETE /api/v1/energy/sites/{siteId}/nodes/{nodeId}/solar-panels/{solarPanelId} | Delete a solar panel |  | D | [docs](https://developer.monta.com/api/v1/energy/sites/siteId/nodes/nodeId/solar-panels/solarPanelId/delete) |
+| getSolarForecast | POST /api/v1/energy/sites/{siteId}/nodes/{nodeId}/solar-panels/{solarPanelId}/forecast | Get solar forecast for a panel |  | M | [docs](https://developer.monta.com/api/v1/energy/sites/siteId/nodes/nodeId/solar-panels/solarPanelId/forecast) |
+| refreshSolarForecast | POST /api/v1/energy/sites/{siteId}/nodes/{nodeId}/solar-panels/{solarPanelId}/forecast/refresh | Refresh solar forecast for a panel |  | M | [docs](https://developer.monta.com/api/v1/energy/sites/siteId/nodes/nodeId/solar-panels/solarPanelId/forecast/refresh) |

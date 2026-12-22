@@ -6,5 +6,6 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 
 | Tool | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-subscription-purchases | GET /api/v1/subscription-purchases | Retrieve a list of subscription purchases | page, perPage, subscriptionId, includeDeleted | R | [docs](https://developer.monta.com/api/v1/retrieve-a-list-of-subscription-purchases) |
-| get-subscription-purchase | GET /api/v1/subscription-purchases/{subscriptionPurchaseId} | Retrieve a subscription purchase |  | R | [docs](https://developer.monta.com/api/v1/retrieve-a-subscription-purchase) |
+| get-subscription-purchases | GET /api/v1/subscription-purchases | Retrieve a list of subscription purchases | page, perPage, subscriptionId, includeDeleted | R | [docs](https://developer.monta.com/api/v1/subscription-purchases) |
+| get-subscription-purchase | GET /api/v1/subscription-purchases/{subscriptionPurchaseId} | Retrieve a subscription purchase |  | R | [docs](https://developer.monta.com/api/v1/subscription-purchases/subscriptionPurchaseId) |
+| get-subscription-purchase-units | GET /api/v1/subscription-purchases/{subscriptionPurchaseId}/units | Retrieve the units a subscription purchase billed | page, perPage | R | [docs](https://developer.monta.com/api/v1/subscription-purchases/subscriptionPurchaseId/units) |

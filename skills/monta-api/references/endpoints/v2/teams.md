@@ -6,30 +6,56 @@ HTTP only with the `Monta-Version: v2` header, none of these is an MCP tool, see
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-operator-team-settings | GET /api/v1/operator-team-settings | Retrieve the account templates of your operator | page, perPage | R | [docs](https://developer.monta.com/api/v2/retrieve-the-account-templates-of-your-operator) |
-| get-teams-v2 | GET /api/v1/teams | Search teams using cursor-based pagination | search, operatorId, perPage, after, before, customFields | R | [docs](https://developer.monta.com/api/v2/search-teams-using-cursor-based-pagination) |
-| post-team | POST /api/v1/teams | Create a team |  | M | [docs](https://developer.monta.com/api/v2/create-a-team) |
-| bulk-set-team-auto-withdrawal | POST /api/v1/teams/auto-withdrawal/bulk | Switch automatic withdrawal on or off for up to 50 teams |  | M | [docs](https://developer.monta.com/api/v2/switch-automatic-withdrawal-on-or-off-for-up-to-50-teams) |
-| bulk-team-onboarding | POST /api/v1/teams/onboarding-steps/bulk | Bulk-enable app onboarding across teams |  | M | [docs](https://developer.monta.com/api/v2/bulk-enable-app-onboarding-across-teams) |
-| get-team | GET /api/v1/teams/{id} | Retrieve a team |  | R | [docs](https://developer.monta.com/api/v2/retrieve-a-team) |
-| patch-team | PATCH /api/v1/teams/{id} | Patch an existing team |  | M | [docs](https://developer.monta.com/api/v2/patch-an-existing-team) |
-| delete-team | DELETE /api/v1/teams/{id} | Delete an existing team |  | D | [docs](https://developer.monta.com/api/v2/delete-an-existing-team) |
-| freeze-team | POST /api/v1/teams/{id}/freeze | Freeze a team |  | D | [docs](https://developer.monta.com/api/v2/freeze-a-team) |
-| patch-team-operator-team | PATCH /api/v1/teams/{id}/operator-team | Update operator team status |  | M | [docs](https://developer.monta.com/api/v2/update-operator-team-status) |
-| get-team-settings | GET /api/v1/teams/{id}/settings | Retrieve a team's settings |  | R | [docs](https://developer.monta.com/api/v2/retrieve-a-teams-settings) |
-| unfreeze-team | POST /api/v1/teams/{id}/unfreeze | Unfreeze a team |  | D | [docs](https://developer.monta.com/api/v2/unfreeze-a-team) |
-| get-team-charge-points | GET /api/v1/teams/{teamId}/charge-points | List charge points for a team | pageable | R | [docs](https://developer.monta.com/api/v2/list-charge-points-for-a-team) |
-| get-team-grid-status | GET /api/v1/teams/{teamId}/grid | Get PowerBank status |  | R | [docs](https://developer.monta.com/api/v2/get-powerbank-status-2) |
-| auto-subscribe-team-grid | PATCH /api/v1/teams/{teamId}/grid | Subscribe to PowerBank |  | M | [docs](https://developer.monta.com/api/v2/subscribe-to-powerbank-2) |
-| unsubscribe-team-grid | DELETE /api/v1/teams/{teamId}/grid | Unsubscribe from PowerBank |  | D | [docs](https://developer.monta.com/api/v2/unsubscribe-from-powerbank-2) |
-| get-team-evse-grid-statuses | GET /api/v1/teams/{teamId}/grid/evses | Get PowerBank status per charge point |  | R | [docs](https://developer.monta.com/api/v2/get-powerbank-status-per-charge-point) |
-| getHome | GET /api/v1/teams/{teamId}/home | Get home state |  | R | [docs](https://developer.monta.com/api/v2/get-home-state) |
-| deleteHome | DELETE /api/v1/teams/{teamId}/home | Delete home state |  | D | [docs](https://developer.monta.com/api/v2/delete-home-state) |
-| postChargers | POST /api/v1/teams/{teamId}/home/chargers | Sets chargers that belong to the home state |  | M | [docs](https://developer.monta.com/api/v2/sets-chargers-that-belong-to-the-home-state) |
-| getConsent | GET /api/v1/teams/{teamId}/home/consent | Retrieve consent for home state |  | R | [docs](https://developer.monta.com/api/v2/retrieve-consent-for-home-state) |
-| postConsent | POST /api/v1/teams/{teamId}/home/consent | Tick consent for home state |  | M | [docs](https://developer.monta.com/api/v2/tick-consent-for-home-state) |
-| postIntegrations | POST /api/v1/teams/{teamId}/home/integrations | Create integrations for home state | montaUserId | M | [docs](https://developer.monta.com/api/v2/create-integrations-for-home-state) |
-| patchIntegrations | PATCH /api/v1/teams/{teamId}/home/integrations | Update integrations for home state | montaUserId | M | [docs](https://developer.monta.com/api/v2/update-integrations-for-home-state) |
-| getEnodeLink | GET /api/v1/teams/{teamId}/home/integrations/enode/inverter/link | Get Enode registration link | montaUserId | R | [docs](https://developer.monta.com/api/v2/get-enode-registration-link) |
-| deleteIntegration | DELETE /api/v1/teams/{teamId}/home/integrations/{integrationSlug} | Delete integration from home state |  | D | [docs](https://developer.monta.com/api/v2/delete-integration-from-home-state) |
-| patchSettings | PATCH /api/v1/teams/{teamId}/home/settings | Update settings for home state |  | M | [docs](https://developer.monta.com/api/v2/update-settings-for-home-state) |
+| update-team-email-domain | PATCH /api/v1/email-domains/{emailDomainId} | Update a team's email domain | teamId | M | [docs](https://developer.monta.com/api/v2/email-domains/emailDomainId/patch) |
+| delete-team-email-domain | DELETE /api/v1/email-domains/{emailDomainId} | Remove an email domain from a team | teamId | D | [docs](https://developer.monta.com/api/v2/email-domains/emailDomainId/delete) |
+| invite-team-email-domain-users | POST /api/v1/email-domains/{emailDomainId}/invite-all | Invite every user on a team's email domain | teamId | M | [docs](https://developer.monta.com/api/v2/email-domains/emailDomainId/invite-all) |
+| update-team-join-code | PATCH /api/v1/join-codes/{joinCodeId} | Update a team's join code | teamId | M | [docs](https://developer.monta.com/api/v2/join-codes/joinCodeId/patch) |
+| delete-team-join-code | DELETE /api/v1/join-codes/{joinCodeId} | Delete a team's join code | teamId | D | [docs](https://developer.monta.com/api/v2/join-codes/joinCodeId/delete) |
+| get-operator-team-settings | GET /api/v1/operator-team-settings | Retrieve the account templates of your operator | page, perPage | R | [docs](https://developer.monta.com/api/v2/operator-team-settings/get) |
+| create-operator-team-setting | POST /api/v1/operator-team-settings | Create an account template |  | M | [docs](https://developer.monta.com/api/v2/operator-team-settings/post) |
+| get-default-operator-team-setting | GET /api/v1/operator-team-settings/default | Retrieve the default account template for a kind of account | operatorId, teamType | R | [docs](https://developer.monta.com/api/v2/operator-team-settings/default) |
+| get-operator-team-setting | GET /api/v1/operator-team-settings/{operatorTeamSettingId} | Retrieve an account template |  | R | [docs](https://developer.monta.com/api/v2/operator-team-settings/operatorTeamSettingId/get) |
+| update-operator-team-setting | PATCH /api/v1/operator-team-settings/{operatorTeamSettingId} | Update an account template |  | M | [docs](https://developer.monta.com/api/v2/operator-team-settings/operatorTeamSettingId/patch) |
+| delete-operator-team-setting | DELETE /api/v1/operator-team-settings/{operatorTeamSettingId} | Delete an account template |  | D | [docs](https://developer.monta.com/api/v2/operator-team-settings/operatorTeamSettingId/delete) |
+| get-team-categories | GET /api/v1/team-categories | Retrieve the categories a team takes |  | R | [docs](https://developer.monta.com/api/v2/team-categories) |
+| get-teams-v2 | GET /api/v1/teams | Search teams using cursor-based pagination | search, operatorId, perPage, after, before, customFields, subscriptionStates, type | R | [docs](https://developer.monta.com/api/v2/teams/get) |
+| post-team | POST /api/v1/teams | Create a team |  | M | [docs](https://developer.monta.com/api/v2/teams/post) |
+| bulk-set-team-auto-withdrawal | POST /api/v1/teams/auto-withdrawal/bulk | Switch automatic withdrawal on or off for up to 50 teams |  | M | [docs](https://developer.monta.com/api/v2/teams/auto-withdrawal/bulk) |
+| bulk-team-onboarding | POST /api/v1/teams/onboarding-steps/bulk | Bulk-enable app onboarding across teams |  | M | [docs](https://developer.monta.com/api/v2/teams/onboarding-steps/bulk) |
+| get-team | GET /api/v1/teams/{id} | Retrieve a team |  | R | [docs](https://developer.monta.com/api/v2/teams/id/get) |
+| patch-team | PATCH /api/v1/teams/{id} | Patch an existing team |  | M | [docs](https://developer.monta.com/api/v2/teams/id/patch) |
+| delete-team | DELETE /api/v1/teams/{id} | Delete an existing team |  | D | [docs](https://developer.monta.com/api/v2/teams/id/delete) |
+| freeze-team | POST /api/v1/teams/{id}/freeze | Freeze a team |  | D | [docs](https://developer.monta.com/api/v2/teams/id/freeze) |
+| upload-team-logo | POST /api/v1/teams/{id}/logo | Upload a team's logo |  | M | [docs](https://developer.monta.com/api/v2/teams/id/logo/post) |
+| delete-team-logo | DELETE /api/v1/teams/{id}/logo | Remove a team's logo |  | D | [docs](https://developer.monta.com/api/v2/teams/id/logo/delete) |
+| patch-team-operator-team | PATCH /api/v1/teams/{id}/operator-team | Update operator team status |  | M | [docs](https://developer.monta.com/api/v2/teams/id/operator-team) |
+| get-team-settings | GET /api/v1/teams/{id}/settings | Retrieve a team's settings |  | R | [docs](https://developer.monta.com/api/v2/teams/id/settings) |
+| unfreeze-team | POST /api/v1/teams/{id}/unfreeze | Unfreeze a team |  | D | [docs](https://developer.monta.com/api/v2/teams/id/unfreeze) |
+| change-team-type | POST /api/v1/teams/{teamId}/change-type | Change a team's type |  | M | [docs](https://developer.monta.com/api/v2/teams/teamId/change-type) |
+| get-team-charge-points | GET /api/v1/teams/{teamId}/charge-points | List charge points for a team | page, perPage | R | [docs](https://developer.monta.com/api/v2/teams/teamId/charge-points) |
+| create-team-charge-points-bulk | POST /api/v1/teams/{teamId}/charge-points/bulk | Add a multi-socket unit's charge points to a team |  | M | [docs](https://developer.monta.com/api/v2/teams/teamId/charge-points/bulk) |
+| get-team-country-change-preview | GET /api/v1/teams/{teamId}/country-change | Preview moving a team to another country | countryId | R | [docs](https://developer.monta.com/api/v2/teams/teamId/country-change/get) |
+| change-team-country | POST /api/v1/teams/{teamId}/country-change | Move a team to another country |  | M | [docs](https://developer.monta.com/api/v2/teams/teamId/country-change/post) |
+| get-team-deletion-readiness | GET /api/v1/teams/{teamId}/deletion-readiness | Retrieve whether a team can be deleted |  | R | [docs](https://developer.monta.com/api/v2/teams/teamId/deletion-readiness) |
+| get-team-email-domains | GET /api/v1/teams/{teamId}/email-domains | Retrieve a team's email domains |  | R | [docs](https://developer.monta.com/api/v2/teams/teamId/email-domains/get) |
+| create-team-email-domain | POST /api/v1/teams/{teamId}/email-domains | Claim an email domain for a team |  | M | [docs](https://developer.monta.com/api/v2/teams/teamId/email-domains/post) |
+| get-team-grid-status | GET /api/v1/teams/{teamId}/grid | Get the Grid Services status of an account's charging stations |  | R | [docs](https://developer.monta.com/api/v2/teams/teamId/grid/get) |
+| auto-subscribe-team-grid | PATCH /api/v1/teams/{teamId}/grid | Subscribe all of an account's charging stations to Grid Services |  | M | [docs](https://developer.monta.com/api/v2/teams/teamId/grid/patch) |
+| unsubscribe-team-grid | DELETE /api/v1/teams/{teamId}/grid | Unsubscribe all of an account's charging stations from Grid Services |  | D | [docs](https://developer.monta.com/api/v2/teams/teamId/grid/delete) |
+| get-team-evse-grid-statuses | GET /api/v1/teams/{teamId}/grid/evses | Get Grid Services status per charge point |  | R | [docs](https://developer.monta.com/api/v2/teams/teamId/grid/evses) |
+| getHome | GET /api/v1/teams/{teamId}/home | Get home state |  | R | [docs](https://developer.monta.com/api/v2/teams/teamId/home/get) |
+| deleteHome | DELETE /api/v1/teams/{teamId}/home | Delete home state |  | D | [docs](https://developer.monta.com/api/v2/teams/teamId/home/delete) |
+| postChargers | POST /api/v1/teams/{teamId}/home/chargers | Sets chargers that belong to the home state |  | M | [docs](https://developer.monta.com/api/v2/teams/teamId/home/chargers) |
+| getConsent | GET /api/v1/teams/{teamId}/home/consent | Retrieve consent for home state |  | R | [docs](https://developer.monta.com/api/v2/teams/teamId/home/consent/get) |
+| postConsent | POST /api/v1/teams/{teamId}/home/consent | Tick consent for home state |  | M | [docs](https://developer.monta.com/api/v2/teams/teamId/home/consent/post) |
+| postIntegrations | POST /api/v1/teams/{teamId}/home/integrations | Create integrations for home state | montaUserId | M | [docs](https://developer.monta.com/api/v2/teams/teamId/home/integrations/post) |
+| patchIntegrations | PATCH /api/v1/teams/{teamId}/home/integrations | Update integrations for home state | montaUserId | M | [docs](https://developer.monta.com/api/v2/teams/teamId/home/integrations/patch) |
+| getEnodeLink | GET /api/v1/teams/{teamId}/home/integrations/enode/inverter/link | Get Enode registration link | montaUserId | R | [docs](https://developer.monta.com/api/v2/teams/teamId/home/integrations/enode/inverter/link) |
+| deleteIntegration | DELETE /api/v1/teams/{teamId}/home/integrations/{integrationSlug} | Delete integration from home state |  | D | [docs](https://developer.monta.com/api/v2/teams/teamId/home/integrations/integrationSlug) |
+| patchSettings | PATCH /api/v1/teams/{teamId}/home/settings | Update settings for home state |  | M | [docs](https://developer.monta.com/api/v2/teams/teamId/home/settings) |
+| get-team-join-codes | GET /api/v1/teams/{teamId}/join-codes | Retrieve a team's join codes | page, perPage | R | [docs](https://developer.monta.com/api/v2/teams/teamId/join-codes/get) |
+| create-team-join-code | POST /api/v1/teams/{teamId}/join-codes | Create a join code for a team |  | M | [docs](https://developer.monta.com/api/v2/teams/teamId/join-codes/post) |
+| transfer-team-default-join-code | POST /api/v1/teams/{teamId}/join-codes/transfer-default | Move a team's own join code into its join codes |  | M | [docs](https://developer.monta.com/api/v2/teams/teamId/join-codes/transfer-default) |
+| transfer-team-ownership | PATCH /api/v1/teams/{teamId}/transfer-ownership | Transfer a team to another operator or owner |  | D | [docs](https://developer.monta.com/api/v2/teams/teamId/transfer-ownership) |
+| get-team-ownership-transfer-readiness | GET /api/v1/teams/{teamId}/transfer-ownership/readiness | Retrieve whether a team can be transferred | operatorId, newOwnerId | R | [docs](https://developer.monta.com/api/v2/teams/teamId/transfer-ownership/readiness) |
+| get-team-type-change-readiness | GET /api/v1/teams/{teamId}/type-change-readiness | Retrieve whether a team can change type |  | R | [docs](https://developer.monta.com/api/v2/teams/teamId/type-change-readiness) |

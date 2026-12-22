@@ -6,7 +6,9 @@ HTTP only with the `Monta-Version: v2` header, none of these is an MCP tool, see
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-wallet-transactions-v2 | GET /api/v1/wallet-transactions | Retrieve your wallet transactions | operatorId, teamId, fromDate, toDate, referenceId, referenceType, state, kind, perPage, before, after | R | [docs](https://developer.monta.com/api/v2/retrieve-your-wallet-transactions) |
-| get-wallet-transactions-invoice | GET /api/v1/wallet-transactions/invoices/{invoiceId} | Retrieve wallet transactions for an invoice | teamId, pageable | R | [docs](https://developer.monta.com/api/v2/retrieve-wallet-transactions-for-an-invoice) |
-| post-operator-adjustment-transaction | POST /api/v1/wallet-transactions/operator-adjustment-transaction | Post an operator adjustment transaction |  | M | [docs](https://developer.monta.com/api/v2/post-an-operator-adjustment-transaction) |
-| get-wallet-transaction | GET /api/v1/wallet-transactions/{transactionId} | Retrieve a single wallet transaction |  | R | [docs](https://developer.monta.com/api/v2/retrieve-a-single-wallet-transaction) |
+| get-wallet-transaction-aggregates | GET /api/v1/wallet-transaction-aggregates | Retrieve an operator's monthly invoice lines per account | month, operatorId, teamId, perPage, after | R | [docs](https://developer.monta.com/api/v2/wallet-transaction-aggregates) |
+| get-wallet-transaction-aggregate-line-transactions | GET /api/v1/wallet-transaction-aggregates/lines/{lineId}/transactions | Retrieve the wallet transactions one invoice line sums | perPage, after | R | [docs](https://developer.monta.com/api/v2/wallet-transaction-aggregates/lines/lineId/transactions) |
+| get-wallet-transactions-v2 | GET /api/v1/wallet-transactions | Retrieve your wallet transactions | operatorId, teamId, walletId, fromDate, toDate, referenceId, referenceType, state, kind, perPage, before, after, includeInternalTransactions | R | [docs](https://developer.monta.com/api/v2/wallet-transactions) |
+| get-wallet-transactions-invoice | GET /api/v1/wallet-transactions/invoices/{invoiceId} | Retrieve wallet transactions for an invoice | page, perPage, teamId | R | [docs](https://developer.monta.com/api/v2/wallet-transactions/invoices/invoiceId) |
+| post-operator-adjustment-transaction | POST /api/v1/wallet-transactions/operator-adjustment-transaction | Post an operator adjustment transaction |  | M | [docs](https://developer.monta.com/api/v2/wallet-transactions/operator-adjustment-transaction) |
+| get-wallet-transaction | GET /api/v1/wallet-transactions/{transactionId} | Retrieve a single wallet transaction |  | R | [docs](https://developer.monta.com/api/v2/wallet-transactions/transactionId) |

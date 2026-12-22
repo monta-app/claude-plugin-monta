@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- Regenerate the Monta Public API references from the latest OpenAPI spec.
+
 ## 0.1.1
 
 - The skill points operators, fleets and apps with many users to the Monta API, the new name of the Partner API.

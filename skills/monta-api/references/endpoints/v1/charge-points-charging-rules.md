@@ -6,8 +6,8 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 
 | Tool | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-charge-point-charging-rules | GET /api/v1/charge-points/{chargePointId}/charging-rules | Retrieve the list of charging rules for a charge point | page, perPage | R | [docs](https://developer.monta.com/api/v1/retrieve-the-list-of-charging-rules-for-a-charge-point) |
-| post-charge-point-charging-rule | POST /api/v1/charge-points/{chargePointId}/charging-rules | Create a charging rule for a charge point |  | M | [docs](https://developer.monta.com/api/v1/create-a-charging-rule-for-a-charge-point) |
-| get-charge-point-charging-rule | GET /api/v1/charge-points/{chargePointId}/charging-rules/{chargingRuleId} | Retrieve a single charge point charging rule |  | R | [docs](https://developer.monta.com/api/v1/retrieve-a-single-charge-point-charging-rule) |
-| put-charge-point-charging-rule | PUT /api/v1/charge-points/{chargePointId}/charging-rules/{chargingRuleId} | Update a charging rule for a charge point |  | M | [docs](https://developer.monta.com/api/v1/update-a-charging-rule-for-a-charge-point) |
-| delete-charge-point-charging-rule | DELETE /api/v1/charge-points/{chargePointId}/charging-rules/{chargingRuleId} | Delete a charging rule for a charge point |  | D | [docs](https://developer.monta.com/api/v1/delete-a-charging-rule-for-a-charge-point) |
+| get-charge-point-charging-rules | GET /api/v1/charge-points/{chargePointId}/charging-rules | Retrieve the list of charging rules for a charge point | page, perPage | R | [docs](https://developer.monta.com/api/v1/charge-points/chargePointId/charging-rules/get) |
+| post-charge-point-charging-rule | POST /api/v1/charge-points/{chargePointId}/charging-rules | Create a charging rule for a charge point |  | M | [docs](https://developer.monta.com/api/v1/charge-points/chargePointId/charging-rules/post) |
+| get-charge-point-charging-rule | GET /api/v1/charge-points/{chargePointId}/charging-rules/{chargingRuleId} | Retrieve a single charge point charging rule |  | R | [docs](https://developer.monta.com/api/v1/charge-points/chargePointId/charging-rules/chargingRuleId/get) |
+| put-charge-point-charging-rule | PUT /api/v1/charge-points/{chargePointId}/charging-rules/{chargingRuleId} | Update a charging rule for a charge point |  | M | [docs](https://developer.monta.com/api/v1/charge-points/chargePointId/charging-rules/chargingRuleId/put) |
+| delete-charge-point-charging-rule | DELETE /api/v1/charge-points/{chargePointId}/charging-rules/{chargingRuleId} | Delete a charging rule for a charge point |  | D | [docs](https://developer.monta.com/api/v1/charge-points/chargePointId/charging-rules/chargingRuleId/delete) |
