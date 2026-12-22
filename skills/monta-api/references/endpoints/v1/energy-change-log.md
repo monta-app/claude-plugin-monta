@@ -6,6 +6,6 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 
 | Tool | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| getChangeLog | GET /api/v1/energy/sites/{siteId}/change-log | Get settings change log for a site | entityType, entityId, limit, offset | R | [docs](https://developer.monta.com/api/v1/get-settings-change-log-for-a-site) |
-| getChangeLogCount | GET /api/v1/energy/sites/{siteId}/change-log/count | Count settings change log entries for a site | entityType, entityId | R | [docs](https://developer.monta.com/api/v1/count-settings-change-log-entries-for-a-site) |
-| updateComment | PATCH /api/v1/energy/sites/{siteId}/change-log/{entryId} | Update a change log entry comment |  | M | [docs](https://developer.monta.com/api/v1/update-a-change-log-entry-comment) |
+| getChangeLog | GET /api/v1/energy/sites/{siteId}/change-log | Get settings change log for a site | entityType, entityId, limit, offset | R | [docs](https://developer.monta.com/api/v1/energy/sites/siteId/change-log) |
+| getChangeLogCount | GET /api/v1/energy/sites/{siteId}/change-log/count | Count settings change log entries for a site | entityType, entityId | R | [docs](https://developer.monta.com/api/v1/energy/sites/siteId/change-log/count) |
+| updateComment | PATCH /api/v1/energy/sites/{siteId}/change-log/{entryId} | Update a change log entry comment |  | M | [docs](https://developer.monta.com/api/v1/energy/sites/siteId/change-log/entryId) |

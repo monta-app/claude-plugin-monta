@@ -13,7 +13,6 @@ Component schemas of the Monta Public API spec: the first sentence of each descr
 | Charge |  | createdAt, humanReadableId, state, updatedAt |
 | ChargePoint |  | connectors, createdAt, location, updatedAt, visibility |
 | Connector |  | identifier, name |
-| Country |  | code, currencyCode, currencyName, id, name |
 | Currency |  | identifier, name |
 | DatexIIAddress | Postal address |  |
 | DatexIIAddressLine | A single line of an address | text, type |
@@ -58,8 +57,6 @@ Component schemas of the Monta Public API spec: the first sentence of each descr
 | DatexIITimeBasedApplicability | The time window in which a price applies (DATEX II AFIR TimeBasedApplicability) |  |
 | DatexIIVehicleCharacteristics | Vehicle type and dimension constraints |  |
 | DatexIIWidthCharacteristic | Vehicle width constraint | comparisonOperator |
-| DetectLocationResponse |  | availableCountries, detectedCountry, detectedLanguage, isReliable |
-| DetectedCountry |  | code, currencyCode, currencyName, id, isSanctioned, name |
 | KwhConsumption |  | time |
 | MontaPage.Meta |  | currentPage, itemCount, perPage, totalItemCount, totalPageCount |
 | MontaPage_ChargeDto_ |  | data, meta |

@@ -6,7 +6,7 @@ HTTP only with the `Monta-Version: v2` header, none of these is an MCP tool, see
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-team-tariffs | GET /api/v1/tariffs/{teamId} | Retrieve tariffs for a team | periodGroupsYear, name | R | [docs](https://developer.monta.com/api/v2/retrieve-tariffs-for-a-team) |
-| create-team-tariff | POST /api/v1/tariffs/{teamId} | Create a tariff for a team |  | M | [docs](https://developer.monta.com/api/v2/create-a-tariff-for-a-team) |
-| get-team-tariff | GET /api/v1/tariffs/{teamId}/{tariffId} | Retrieve a tariff for a team |  | R | [docs](https://developer.monta.com/api/v2/retrieve-a-tariff-for-a-team) |
-| update-team-tariff | PUT /api/v1/tariffs/{teamId}/{tariffId} | Update a tariff for a team |  | M | [docs](https://developer.monta.com/api/v2/update-a-tariff-for-a-team) |
+| get-team-tariffs | GET /api/v1/tariffs/{teamId} | Retrieve tariffs for a team | name, periodGroupsYear | R | [docs](https://developer.monta.com/api/v2/tariffs/teamId/get) |
+| create-team-tariff | POST /api/v1/tariffs/{teamId} | Create a tariff for a team |  | M | [docs](https://developer.monta.com/api/v2/tariffs/teamId/post) |
+| get-team-tariff | GET /api/v1/tariffs/{teamId}/{tariffId} | Retrieve a tariff for a team |  | R | [docs](https://developer.monta.com/api/v2/tariffs/teamId/tariffId/get) |
+| update-team-tariff | PUT /api/v1/tariffs/{teamId}/{tariffId} | Update a tariff for a team |  | M | [docs](https://developer.monta.com/api/v2/tariffs/teamId/tariffId/put) |

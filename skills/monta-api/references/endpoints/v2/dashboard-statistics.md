@@ -6,4 +6,4 @@ HTTP only with the `Monta-Version: v2` header, none of these is an MCP tool, see
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-dashboard-network-overview | GET /api/v1/dashboard-statistics/network-overview | Retrieve a network overview of charge point states | currentType, visibility | R | [docs](https://developer.monta.com/api/v2/retrieve-a-network-overview-of-charge-point-states) |
+| get-dashboard-network-overview | GET /api/v1/dashboard-statistics/network-overview | Retrieve a network overview of charge point states | currentType, visibility | R | [docs](https://developer.monta.com/api/v2/dashboard-statistics/network-overview) |

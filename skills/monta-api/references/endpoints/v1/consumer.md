@@ -6,4 +6,4 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 
 | Tool | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-current-consumer | GET /api/v1/consumers/me | Obtain information about current API Consumer |  | R | [docs](https://developer.monta.com/api/v1/obtain-information-about-current-api-consumer-2) |
+| get-current-consumer | GET /api/v1/consumers/me | Obtain information about current API Consumer |  | R | [docs](https://developer.monta.com/api/v1/consumers/me) |

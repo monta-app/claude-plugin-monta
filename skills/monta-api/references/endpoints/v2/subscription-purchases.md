@@ -6,5 +6,6 @@ HTTP only with the `Monta-Version: v2` header, none of these is an MCP tool, see
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-subscription-purchases | GET /api/v1/subscription-purchases | Retrieve a list of subscription purchases | page, perPage, subscriptionId, includeDeleted | R | [docs](https://developer.monta.com/api/v2/retrieve-a-list-of-subscription-purchases) |
-| get-subscription-purchase | GET /api/v1/subscription-purchases/{subscriptionPurchaseId} | Retrieve a subscription purchase |  | R | [docs](https://developer.monta.com/api/v2/retrieve-a-subscription-purchase) |
+| get-subscription-purchases | GET /api/v1/subscription-purchases | Retrieve a list of subscription purchases | page, perPage, subscriptionId, includeDeleted | R | [docs](https://developer.monta.com/api/v2/subscription-purchases) |
+| get-subscription-purchase | GET /api/v1/subscription-purchases/{subscriptionPurchaseId} | Retrieve a subscription purchase |  | R | [docs](https://developer.monta.com/api/v2/subscription-purchases/subscriptionPurchaseId) |
+| get-subscription-purchase-units | GET /api/v1/subscription-purchases/{subscriptionPurchaseId}/units | Retrieve the units a subscription purchase billed | page, perPage | R | [docs](https://developer.monta.com/api/v2/subscription-purchases/subscriptionPurchaseId/units) |
