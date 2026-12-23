@@ -7,4 +7,5 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 | Tool | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
 | get-charge-ratings | GET /api/v1/charge-ratings | List drivers' ratings of charge sessions | chargePointId, siteId, teamId, ratingFrom, ratingTo, hasComment, createdAtFrom, createdAtTo, perPage, after, before | R | [docs](https://developer.monta.com/api/v1/charge-ratings) |
+| get-charge-ratings-benchmark | GET /api/v1/charge-ratings/benchmark | Compare your charge ratings with the network's |  | R | [docs](https://developer.monta.com/api/v1/charge-ratings/benchmark) |
 | get-charge-rating | GET /api/v1/charge-ratings/{ratingId} | Retrieve a driver's rating of a charge session |  | R | [docs](https://developer.monta.com/api/v1/charge-ratings/ratingId) |

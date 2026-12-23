@@ -25,12 +25,13 @@ Safety: **R** read-only, **M** mutating (confirm first), **D** destructive (conf
 | Charge Point Integrations | 4 | [endpoints/v1/charge-point-integrations.md](endpoints/v1/charge-point-integrations.md) |
 | Charge Point Models | 2 | [endpoints/v1/charge-point-models.md](endpoints/v1/charge-point-models.md) |
 | Charge Point Statistics | 2 | [endpoints/v1/charge-point-statistics.md](endpoints/v1/charge-point-statistics.md) |
-| Charge Points | 52 | [endpoints/v1/charge-points.md](endpoints/v1/charge-points.md) |
+| Charge Points | 55 | [endpoints/v1/charge-points.md](endpoints/v1/charge-points.md) |
 | Charge Points Charging Rules | 5 | [endpoints/v1/charge-points-charging-rules.md](endpoints/v1/charge-points-charging-rules.md) |
 | Charge Points Sensors | 5 | [endpoints/v1/charge-points-sensors.md](endpoints/v1/charge-points-sensors.md) |
-| Charge Ratings | 2 | [endpoints/v1/charge-ratings.md](endpoints/v1/charge-ratings.md) |
+| Charge Ratings | 3 | [endpoints/v1/charge-ratings.md](endpoints/v1/charge-ratings.md) |
+| Charge Verification | 12 | [endpoints/v1/charge-verification.md](endpoints/v1/charge-verification.md) |
 | Charger Claim Rules | 10 | [endpoints/v1/charger-claim-rules.md](endpoints/v1/charger-claim-rules.md) |
-| Charges | 17 | [endpoints/v1/charges.md](endpoints/v1/charges.md) |
+| Charges | 22 | [endpoints/v1/charges.md](endpoints/v1/charges.md) |
 | Consumer | 1 | [endpoints/v1/consumer.md](endpoints/v1/consumer.md) |
 | Cost Centers | 6 | [endpoints/v1/cost-centers.md](endpoints/v1/cost-centers.md) |
 | Countries | 2 | [endpoints/v1/countries.md](endpoints/v1/countries.md) |
@@ -49,7 +50,7 @@ Safety: **R** read-only, **M** mutating (confirm first), **D** destructive (conf
 | Energy Sites | 31 | [endpoints/v1/energy-sites.md](endpoints/v1/energy-sites.md) |
 | Energy Solar Panels | 7 | [endpoints/v1/energy-solar-panels.md](endpoints/v1/energy-solar-panels.md) |
 | Energy Vehicles | 1 | [endpoints/v1/energy-vehicles.md](endpoints/v1/energy-vehicles.md) |
-| Feature Groups | 10 | [endpoints/v1/feature-groups.md](endpoints/v1/feature-groups.md) |
+| Feature Groups | 13 | [endpoints/v1/feature-groups.md](endpoints/v1/feature-groups.md) |
 | Field Service | 9 | [endpoints/v1/field-service.md](endpoints/v1/field-service.md) |
 | Helpdesk tickets | 2 | [endpoints/v1/helpdesk-tickets.md](endpoints/v1/helpdesk-tickets.md) |
 | Insights | 4 | [endpoints/v1/insights.md](endpoints/v1/insights.md) |
@@ -62,7 +63,7 @@ Safety: **R** read-only, **M** mutating (confirm first), **D** destructive (conf
 | OCPI (read-only) | 4 | [endpoints/v1/ocpi-read-only.md](endpoints/v1/ocpi-read-only.md) |
 | Onboarding Profiles | 5 | [endpoints/v1/onboarding-profiles.md](endpoints/v1/onboarding-profiles.md) |
 | Operator Lists | 18 | [endpoints/v1/operator-lists.md](endpoints/v1/operator-lists.md) |
-| Operators | 26 | [endpoints/v1/operators.md](endpoints/v1/operators.md) |
+| Operators | 31 | [endpoints/v1/operators.md](endpoints/v1/operators.md) |
 | Outreach | 5 | [endpoints/v1/outreach.md](endpoints/v1/outreach.md) |
 | Parking Rules | 5 | [endpoints/v1/parking-rules.md](endpoints/v1/parking-rules.md) |
 | Payment Terminals | 28 | [endpoints/v1/payment-terminals.md](endpoints/v1/payment-terminals.md) |
@@ -79,7 +80,7 @@ Safety: **R** read-only, **M** mutating (confirm first), **D** destructive (conf
 | Revenue Share | 19 | [endpoints/v1/revenue-share.md](endpoints/v1/revenue-share.md) |
 | Roaming Tariffs | 9 | [endpoints/v1/roaming-tariffs.md](endpoints/v1/roaming-tariffs.md) |
 | Roaming connections | 20 | [endpoints/v1/roaming-connections.md](endpoints/v1/roaming-connections.md) |
-| SIM Cards | 4 | [endpoints/v1/sim-cards.md](endpoints/v1/sim-cards.md) |
+| SIM Cards | 8 | [endpoints/v1/sim-cards.md](endpoints/v1/sim-cards.md) |
 | Schedules | 5 | [endpoints/v1/schedules.md](endpoints/v1/schedules.md) |
 | Service Periods | 6 | [endpoints/v1/service-periods.md](endpoints/v1/service-periods.md) |
 | Shop Orders | 5 | [endpoints/v1/shop-orders.md](endpoints/v1/shop-orders.md) |
@@ -100,7 +101,7 @@ Safety: **R** read-only, **M** mutating (confirm first), **D** destructive (conf
 | Team Members | 11 | [endpoints/v1/team-members.md](endpoints/v1/team-members.md) |
 | Team bank accounts | 3 | [endpoints/v1/team-bank-accounts.md](endpoints/v1/team-bank-accounts.md) |
 | Teams | 63 | [endpoints/v1/teams.md](endpoints/v1/teams.md) |
-| Themes | 11 | [endpoints/v1/themes.md](endpoints/v1/themes.md) |
+| Themes | 12 | [endpoints/v1/themes.md](endpoints/v1/themes.md) |
 | Users | 29 | [endpoints/v1/users.md](endpoints/v1/users.md) |
 | Vehicles | 17 | [endpoints/v1/vehicles.md](endpoints/v1/vehicles.md) |
 | Wallet Transactions | 6 | [endpoints/v1/wallet-transactions.md](endpoints/v1/wallet-transactions.md) |

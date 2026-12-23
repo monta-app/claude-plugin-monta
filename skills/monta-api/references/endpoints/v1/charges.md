@@ -9,6 +9,11 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 | get-charges | GET /api/v1/charges | Retrieve a list of charges | page, perPage, teamId, operatorId, chargePointId, siteId, state, fromDate, toDate, fromUpdatedDate, fromCompletedDate, toCompletedDate, chargeAuthType, chargeAuthId, vehicleId, partnerExternalId, operatorRole, excludeConsumption | R | [docs](https://developer.monta.com/api/v1/charges/get) |
 | start-charge | POST /api/v1/charges | Start a charge |  | M | [docs](https://developer.monta.com/api/v1/charges/post) |
 | import-charges | POST /api/v1/charges/import | Import finished charge sessions from another system |  | M | [docs](https://developer.monta.com/api/v1/charges/import) |
+| create-charge-import-job | POST /api/v1/charges/import-jobs | Start an import job for more finished charge sessions than one request holds |  | M | [docs](https://developer.monta.com/api/v1/charges/import-jobs) |
+| get-charge-import-job | GET /api/v1/charges/import-jobs/{jobId} | Retrieve an import job with its counts |  | R | [docs](https://developer.monta.com/api/v1/charges/import-jobs/jobId) |
+| complete-charge-import-job | POST /api/v1/charges/import-jobs/{jobId}/complete | Complete an import job once every page is sent |  | M | [docs](https://developer.monta.com/api/v1/charges/import-jobs/jobId/complete) |
+| get-charge-import-job-errors | GET /api/v1/charges/import-jobs/{jobId}/errors | List the sessions an import job refused | page, perPage | R | [docs](https://developer.monta.com/api/v1/charges/import-jobs/jobId/errors) |
+| add-charge-import-job-page | POST /api/v1/charges/import-jobs/{jobId}/pages | Add a page of finished charge sessions to an import job |  | M | [docs](https://developer.monta.com/api/v1/charges/import-jobs/jobId/pages) |
 | get-charge | GET /api/v1/charges/{chargeId} | Retrieve a single charge |  | R | [docs](https://developer.monta.com/api/v1/charges/chargeId/get) |
 | patch-charge | PATCH /api/v1/charges/{chargeId} | Patch an existing charge |  | M | [docs](https://developer.monta.com/api/v1/charges/chargeId/patch) |
 | get-charge-breakdown | GET /api/v1/charges/{chargeId}/breakdown | Retrieve a charge price and cost breakdown |  | R | [docs](https://developer.monta.com/api/v1/charges/chargeId/breakdown) |
