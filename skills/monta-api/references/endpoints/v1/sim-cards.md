@@ -6,7 +6,11 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 
 | Tool | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-sim-cards | GET /api/v1/sim-cards | Retrieve a list of SIM cards | page, perPage, operatorId, iccid | R | [docs](https://developer.monta.com/api/v1/sim-cards) |
-| put-sim-card | PUT /api/v1/sim-cards/{iccid} | Add or update a SIM card by its ICCID |  | M | [docs](https://developer.monta.com/api/v1/sim-cards/iccid) |
+| get-sim-cards | GET /api/v1/sim-cards | Retrieve a list of SIM cards | page, perPage, operatorId, iccid, deviceType, deviceId | R | [docs](https://developer.monta.com/api/v1/sim-cards) |
+| get-sim-card-settings | GET /api/v1/sim-cards/settings | Retrieve whether charging stations' SIM cards are recorded | operatorId | R | [docs](https://developer.monta.com/api/v1/sim-cards/settings) |
+| get-sim-card | GET /api/v1/sim-cards/{iccid} | Retrieve a SIM card by its ICCID | operatorId | R | [docs](https://developer.monta.com/api/v1/sim-cards/iccid/get) |
+| put-sim-card | PUT /api/v1/sim-cards/{iccid} | Add or update a SIM card by its ICCID |  | M | [docs](https://developer.monta.com/api/v1/sim-cards/iccid/put) |
+| get-sim-card-events | GET /api/v1/sim-cards/{iccid}/events | Retrieve a SIM card's history | page, perPage, operatorId | R | [docs](https://developer.monta.com/api/v1/sim-cards/iccid/events) |
 | put-sim-card-network | PUT /api/v1/sim-cards/{iccid}/network | Send a SIM card's network status |  | M | [docs](https://developer.monta.com/api/v1/sim-cards/iccid/network) |
+| get-sim-card-usage | GET /api/v1/sim-cards/{iccid}/usage | Retrieve a SIM card's monthly data usage | operatorId | R | [docs](https://developer.monta.com/api/v1/sim-cards/iccid/usage) |
 | put-sim-card-usage | PUT /api/v1/sim-cards/{iccid}/usage/{month} | Send a SIM card's data use for a month |  | M | [docs](https://developer.monta.com/api/v1/sim-cards/iccid/usage/month) |
