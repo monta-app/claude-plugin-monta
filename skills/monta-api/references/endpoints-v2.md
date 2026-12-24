@@ -30,7 +30,7 @@ Safety: **R** read-only, **M** mutating (confirm first), **D** destructive (conf
 | Charge Ratings | 3 | [endpoints/v2/charge-ratings.md](endpoints/v2/charge-ratings.md) |
 | Charge Verification | 12 | [endpoints/v2/charge-verification.md](endpoints/v2/charge-verification.md) |
 | Charger Claim Rules | 10 | [endpoints/v2/charger-claim-rules.md](endpoints/v2/charger-claim-rules.md) |
-| Charges | 22 | [endpoints/v2/charges.md](endpoints/v2/charges.md) |
+| Charges | 23 | [endpoints/v2/charges.md](endpoints/v2/charges.md) |
 | Consumer | 1 | [endpoints/v2/consumer.md](endpoints/v2/consumer.md) |
 | Cost Centers | 6 | [endpoints/v2/cost-centers.md](endpoints/v2/cost-centers.md) |
 | Countries | 2 | [endpoints/v2/countries.md](endpoints/v2/countries.md) |
@@ -42,7 +42,7 @@ Safety: **R** read-only, **M** mutating (confirm first), **D** destructive (conf
 | Deeplinks | 5 | [endpoints/v2/deeplinks.md](endpoints/v2/deeplinks.md) |
 | Driver Support Conversations | 2 | [endpoints/v2/driver-support-conversations.md](endpoints/v2/driver-support-conversations.md) |
 | Driver start passes | 1 | [endpoints/v2/driver-start-passes.md](endpoints/v2/driver-start-passes.md) |
-| E-invoices | 3 | [endpoints/v2/e-invoices.md](endpoints/v2/e-invoices.md) |
+| E-invoices | 4 | [endpoints/v2/e-invoices.md](endpoints/v2/e-invoices.md) |
 | E-reports | 2 | [endpoints/v2/e-reports.md](endpoints/v2/e-reports.md) |
 | EMP Policies | 18 | [endpoints/v2/emp-policies.md](endpoints/v2/emp-policies.md) |
 | Energy Change Log | 3 | [endpoints/v2/energy-change-log.md](endpoints/v2/energy-change-log.md) |
@@ -53,6 +53,7 @@ Safety: **R** read-only, **M** mutating (confirm first), **D** destructive (conf
 | Energy Vehicles | 1 | [endpoints/v2/energy-vehicles.md](endpoints/v2/energy-vehicles.md) |
 | Feature Groups | 13 | [endpoints/v2/feature-groups.md](endpoints/v2/feature-groups.md) |
 | Field Service | 9 | [endpoints/v2/field-service.md](endpoints/v2/field-service.md) |
+| Grid Services | 2 | [endpoints/v2/grid-services.md](endpoints/v2/grid-services.md) |
 | Helpdesk tickets | 2 | [endpoints/v2/helpdesk-tickets.md](endpoints/v2/helpdesk-tickets.md) |
 | Insights | 4 | [endpoints/v2/insights.md](endpoints/v2/insights.md) |
 | Installer Jobs | 8 | [endpoints/v2/installer-jobs.md](endpoints/v2/installer-jobs.md) |
@@ -64,11 +65,11 @@ Safety: **R** read-only, **M** mutating (confirm first), **D** destructive (conf
 | OCPI (read-only) | 4 | [endpoints/v2/ocpi-read-only.md](endpoints/v2/ocpi-read-only.md) |
 | Onboarding Profiles | 5 | [endpoints/v2/onboarding-profiles.md](endpoints/v2/onboarding-profiles.md) |
 | Operator Lists | 18 | [endpoints/v2/operator-lists.md](endpoints/v2/operator-lists.md) |
-| Operators | 27 | [endpoints/v2/operators.md](endpoints/v2/operators.md) |
+| Operators | 32 | [endpoints/v2/operators.md](endpoints/v2/operators.md) |
 | Outreach | 5 | [endpoints/v2/outreach.md](endpoints/v2/outreach.md) |
 | Parking Rules | 5 | [endpoints/v2/parking-rules.md](endpoints/v2/parking-rules.md) |
 | Payment Terminals | 28 | [endpoints/v2/payment-terminals.md](endpoints/v2/payment-terminals.md) |
-| Plans | 8 | [endpoints/v2/plans.md](endpoints/v2/plans.md) |
+| Plans | 9 | [endpoints/v2/plans.md](endpoints/v2/plans.md) |
 | Pre-auth Settings | 2 | [endpoints/v2/pre-auth-settings.md](endpoints/v2/pre-auth-settings.md) |
 | Price Groups | 16 | [endpoints/v2/price-groups.md](endpoints/v2/price-groups.md) |
 | Price Groups Tags | 5 | [endpoints/v2/price-groups-tags.md](endpoints/v2/price-groups-tags.md) |
@@ -79,7 +80,7 @@ Safety: **R** read-only, **M** mutating (confirm first), **D** destructive (conf
 | Report Reasons | 1 | [endpoints/v2/report-reasons.md](endpoints/v2/report-reasons.md) |
 | Reports | 2 | [endpoints/v2/reports.md](endpoints/v2/reports.md) |
 | Revenue Share | 19 | [endpoints/v2/revenue-share.md](endpoints/v2/revenue-share.md) |
-| Roaming Tariffs | 9 | [endpoints/v2/roaming-tariffs.md](endpoints/v2/roaming-tariffs.md) |
+| Roaming Tariffs | 10 | [endpoints/v2/roaming-tariffs.md](endpoints/v2/roaming-tariffs.md) |
 | Roaming connections | 26 | [endpoints/v2/roaming-connections.md](endpoints/v2/roaming-connections.md) |
 | SIM Cards | 8 | [endpoints/v2/sim-cards.md](endpoints/v2/sim-cards.md) |
 | Schedules | 5 | [endpoints/v2/schedules.md](endpoints/v2/schedules.md) |
@@ -101,10 +102,10 @@ Safety: **R** read-only, **M** mutating (confirm first), **D** destructive (conf
 | Team Member Profiles (Member Groups) | 7 | [endpoints/v2/team-member-profiles-member-groups.md](endpoints/v2/team-member-profiles-member-groups.md) |
 | Team Members | 11 | [endpoints/v2/team-members.md](endpoints/v2/team-members.md) |
 | Team bank accounts | 3 | [endpoints/v2/team-bank-accounts.md](endpoints/v2/team-bank-accounts.md) |
-| Teams | 64 | [endpoints/v2/teams.md](endpoints/v2/teams.md) |
+| Teams | 65 | [endpoints/v2/teams.md](endpoints/v2/teams.md) |
 | Themes | 12 | [endpoints/v2/themes.md](endpoints/v2/themes.md) |
 | Users | 29 | [endpoints/v2/users.md](endpoints/v2/users.md) |
-| Vehicles | 17 | [endpoints/v2/vehicles.md](endpoints/v2/vehicles.md) |
+| Vehicles | 20 | [endpoints/v2/vehicles.md](endpoints/v2/vehicles.md) |
 | Versions | 2 | [endpoints/v2/versions.md](endpoints/v2/versions.md) |
 | Wallet Transactions | 6 | [endpoints/v2/wallet-transactions.md](endpoints/v2/wallet-transactions.md) |
 | Wallets | 2 | [endpoints/v2/wallets.md](endpoints/v2/wallets.md) |

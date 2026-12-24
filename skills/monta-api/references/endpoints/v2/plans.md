@@ -14,3 +14,4 @@ HTTP only with the `Monta-Version: v2` header, none of these is an MCP tool, see
 | delete-plan | DELETE /api/v1/plans/{id} | Delete a plan |  | D | [docs](https://developer.monta.com/api/v2/plans/id/delete) |
 | get-plan-contacts | GET /api/v1/plans/{id}/contacts | Retrieve the contacts of a plan | page, perPage, search | R | [docs](https://developer.monta.com/api/v2/plans/id/contacts) |
 | unpublish-plan | POST /api/v1/plans/{id}/unpublish | Unpublish a plan |  | M | [docs](https://developer.monta.com/api/v2/plans/id/unpublish) |
+| get-plan-transactions | GET /api/v1/plans/{planId}/transactions | List a plan's wallet transactions | perPage, after, createdAtFrom, createdAtTo | R | [docs](https://developer.monta.com/api/v2/plans/planId/transactions) |

@@ -11,6 +11,7 @@ HTTP only with the `Monta-Version: v2` header, none of these is an MCP tool, see
 | get-roaming-tariff-modifier | GET /api/v1/roaming-tariff-modifiers/{modifierId} | Retrieve a roaming tariff modifier |  | R | [docs](https://developer.monta.com/api/v2/roaming-tariff-modifiers/modifierId/get) |
 | patch-roaming-tariff-modifier | PATCH /api/v1/roaming-tariff-modifiers/{modifierId} | Update a roaming tariff modifier |  | M | [docs](https://developer.monta.com/api/v2/roaming-tariff-modifiers/modifierId/patch) |
 | delete-roaming-tariff-modifier | DELETE /api/v1/roaming-tariff-modifiers/{modifierId} | Delete a roaming tariff modifier |  | D | [docs](https://developer.monta.com/api/v2/roaming-tariff-modifiers/modifierId/delete) |
+| get-roaming-tariff-modifier-usages | GET /api/v1/roaming-tariff-modifiers/{modifierId}/usages | List what uses a roaming tariff modifier | page, perPage | R | [docs](https://developer.monta.com/api/v2/roaming-tariff-modifiers/modifierId/usages) |
 | get-roaming-tariff-rules | GET /api/v1/roaming-tariff-rules | Retrieve a list of roaming tariff rules | page, perPage, search, managementType | R | [docs](https://developer.monta.com/api/v2/roaming-tariff-rules/get) |
 | post-roaming-tariff-rules | POST /api/v1/roaming-tariff-rules | Create roaming tariff rules |  | M | [docs](https://developer.monta.com/api/v2/roaming-tariff-rules/post) |
 | patch-roaming-tariff-rule | PATCH /api/v1/roaming-tariff-rules/{ruleId} | Update a roaming tariff rule |  | M | [docs](https://developer.monta.com/api/v2/roaming-tariff-rules/ruleId/patch) |
