@@ -22,6 +22,11 @@ test("slugs drop diacritics, quotes and punctuation like the docs site does", ()
   assert.equal(slugify("Get the driver’s Ålborg CDRs (v2)!"), "get-the-drivers-alborg-cdrs-v2");
 });
 
+test("slugs never start or end with a dash", () => {
+  assert.equal(slugify("--(Charge points)!!"), "charge-points");
+  assert.equal(slugify("!!!"), "");
+});
+
 test("each operation links the page the docs index lists for its method and path", () => {
   assert.deepEqual(docsUrls(docsIndex), [
     "https://developer.monta.com/api/v1/charge-points/id/logs",
