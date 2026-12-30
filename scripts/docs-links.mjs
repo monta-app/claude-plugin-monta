@@ -8,7 +8,7 @@ export const slugify = (text) =>
     .toLowerCase()
     .replaceAll(/['‘’“”]/g, "")
     .replaceAll(/[^\p{L}\p{N}]+/gu, "-")
-    .replaceAll(/^-+|-+$/g, "");
+    .replaceAll(/^-|-$/g, "");
 
 export const slugifyWithCounter = () => {
   const counts = new Map();

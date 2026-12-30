@@ -30,8 +30,9 @@ test("slugs turn every run of punctuation and spaces into one dash", () => {
   assert.equal(slugify("Charge points / EVSEs & sites -- v2"), "charge-points-evses-sites-v2");
 });
 
-test("slugs trim dashes from both ends", () => {
-  assert.equal(slugify("--- (Teams) ---"), "teams");
+test("slugs never start or end with a dash", () => {
+  assert.equal(slugify("--(Charge points)!!"), "charge-points");
+  assert.equal(slugify("!!!"), "");
 });
 
 test("each operation links the page the docs index lists for its method and path", () => {
