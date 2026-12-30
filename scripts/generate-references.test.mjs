@@ -96,6 +96,16 @@ test("pipes inside table cells are escaped", () => {
   assert.match(row, / Charge point logs \\\| OCPP messages /);
 });
 
+test("a summary over several lines becomes one line in its table cell", () => {
+  const v1Spec = { paths: { "/a": { get: { tags: ["Teams"], operationId: "get-a", summary: "  Retrieve \t\n\n  the teams  \r\n of an operator \n" } } } };
+  const v1DocsIndex = parseDocsIndex("GET /a | A | https://developer.monta.com/api/v1/a");
+
+  const teamsFile = renderReferences(PARTNER_REFERENCES, [v1Spec, {}], [v1DocsIndex, new Map()])["endpoints/v1/teams.md"];
+  const row = teamsFile.split("\n").find((line) => line.includes("get-a"));
+
+  assert.equal(row, "| get-a | GET /a | Retrieve the teams of an operator |  | R | [docs](https://developer.monta.com/api/v1/a) |");
+});
+
 test("the endpoint files leave out deprecated operations", () => {
   const filesWithDeprecated = endpointFiles.filter(([, content]) => /get-auth-information|resolve-report|get-afir-charge-points/.test(content));
 
