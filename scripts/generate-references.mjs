@@ -101,7 +101,7 @@ const byText = (a, b) => {
 
 const byPathThenMethod = (a, b) => byText(a.path, b.path) || METHODS.indexOf(a.method) - METHODS.indexOf(b.method);
 
-const escapeCell = (text) => text.replace(/\s*\n\s*/g, " ").replaceAll("|", "\\|").trim();
+const escapeCell = (text) => text.replaceAll(/\s*\n\s*/g, " ").replaceAll("|", "\\|").trim();
 
 const tableRow = (cells) => `| ${cells.map(escapeCell).join(" | ")} |`;
 

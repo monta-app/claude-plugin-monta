@@ -96,6 +96,18 @@ test("pipes inside table cells are escaped", () => {
   assert.match(row, / Charge point logs \\\| OCPP messages /);
 });
 
+test("every line break inside a table cell becomes one space", () => {
+  const v1Spec = {
+    paths: {
+      "/a": { get: { tags: ["Teams"], operationId: "get-a", summary: "First line  \n  second line\nthird line\n\nfourth | line" } },
+    },
+  };
+
+  const teamsFile = renderReferences(PARTNER_REFERENCES, [v1Spec, {}], [new Map(), new Map()])["endpoints/v1/teams.md"];
+
+  assert.ok(teamsFile.split("\n").includes("| get-a | GET /a | First line second line third line fourth \\| line |  | R |  |"));
+});
+
 test("the endpoint files leave out deprecated operations", () => {
   const filesWithDeprecated = endpointFiles.filter(([, content]) => /get-auth-information|resolve-report|get-afir-charge-points/.test(content));
 

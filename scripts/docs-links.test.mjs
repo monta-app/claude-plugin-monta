@@ -22,6 +22,18 @@ test("slugs drop diacritics, quotes and punctuation like the docs site does", ()
   assert.equal(slugify("Get the driver’s Ålborg CDRs (v2)!"), "get-the-drivers-alborg-cdrs-v2");
 });
 
+test("slugs drop every diacritic and quote, not only the first", () => {
+  assert.equal(slugify("Café crème “driver’s” ‘owner's’ Ørsted Åse"), "cafe-creme-drivers-owners-ørsted-ase");
+});
+
+test("slugs turn every run of punctuation and spaces into one dash", () => {
+  assert.equal(slugify("Charge points / EVSEs & sites -- v2"), "charge-points-evses-sites-v2");
+});
+
+test("slugs trim dashes from both ends", () => {
+  assert.equal(slugify("--- (Teams) ---"), "teams");
+});
+
 test("each operation links the page the docs index lists for its method and path", () => {
   assert.deepEqual(docsUrls(docsIndex), [
     "https://developer.monta.com/api/v1/charge-points/id/logs",

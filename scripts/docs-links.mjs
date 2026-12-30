@@ -4,11 +4,11 @@ export const METHODS = ["get", "put", "post", "patch", "delete", "options", "hea
 export const slugify = (text) =>
   text
     .normalize("NFKD")
-    .replace(/\p{Diacritic}/gu, "")
+    .replaceAll(/\p{Diacritic}/gu, "")
     .toLowerCase()
-    .replace(/['‘’“”]/g, "")
-    .replace(/[^\p{L}\p{N}]+/gu, "-")
-    .replace(/^-+|-+$/g, "");
+    .replaceAll(/['‘’“”]/g, "")
+    .replaceAll(/[^\p{L}\p{N}]+/gu, "-")
+    .replaceAll(/^-+|-+$/g, "");
 
 export const slugifyWithCounter = () => {
   const counts = new Map();
