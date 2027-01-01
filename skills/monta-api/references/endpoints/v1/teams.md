@@ -36,6 +36,7 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 | get-team-settings | GET /api/v1/teams/{id}/settings | Retrieve a team's settings |  | R | [docs](https://developer.monta.com/api/v1/teams/id/settings) |
 | unfreeze-team | POST /api/v1/teams/{id}/unfreeze | Unfreeze a team |  | D | [docs](https://developer.monta.com/api/v1/teams/id/unfreeze) |
 | change-team-type | POST /api/v1/teams/{teamId}/change-type | Change a team's type |  | M | [docs](https://developer.monta.com/api/v1/teams/teamId/change-type) |
+| get-team-charge-key-limit-ceilings | GET /api/v1/teams/{teamId}/charge-key-limit-ceilings | Retrieve a team's charge key limit maximums |  | R | [docs](https://developer.monta.com/api/v1/teams/teamId/charge-key-limit-ceilings) |
 | create-team-charge-points-bulk | POST /api/v1/teams/{teamId}/charge-points/bulk | Add a multi-socket unit's charge points to a team |  | M | [docs](https://developer.monta.com/api/v1/teams/teamId/charge-points/bulk) |
 | get-team-country-change-preview | GET /api/v1/teams/{teamId}/country-change | Preview moving a team to another country | countryId | R | [docs](https://developer.monta.com/api/v1/teams/teamId/country-change/get) |
 | change-team-country | POST /api/v1/teams/{teamId}/country-change | Move a team to another country |  | M | [docs](https://developer.monta.com/api/v1/teams/teamId/country-change/post) |

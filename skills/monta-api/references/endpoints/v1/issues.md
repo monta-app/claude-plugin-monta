@@ -6,10 +6,11 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 
 | Tool | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
-| get-issues | GET /api/v1/issues | Retrieve a list of issues | operatorId, status, lastEventFrom | R | [docs](https://developer.monta.com/api/v1/issues/get) |
+| get-issues | GET /api/v1/issues | Retrieve a list of issues | operatorId, status, lastEventFrom, chargePointId, chargingStationId, siteId, predicted | R | [docs](https://developer.monta.com/api/v1/issues/get) |
 | post-issue | POST /api/v1/issues | Report an issue |  | M | [docs](https://developer.monta.com/api/v1/issues/post) |
 | get-issue | GET /api/v1/issues/{issueId} | Retrieve a single issue, including its recent events | operatorId | R | [docs](https://developer.monta.com/api/v1/issues/issueId) |
 | get-issue-comments | GET /api/v1/issues/{issueId}/comments | Retrieve the comments on an issue | operatorId | R | [docs](https://developer.monta.com/api/v1/issues/issueId/comments/get) |
 | post-issue-comment | POST /api/v1/issues/{issueId}/comments | Comment on an issue | operatorId | M | [docs](https://developer.monta.com/api/v1/issues/issueId/comments/post) |
+| dismiss-issue | POST /api/v1/issues/{issueId}/dismiss | Dismiss a predicted issue | operatorId | M | [docs](https://developer.monta.com/api/v1/issues/issueId/dismiss) |
 | resolve-issue | POST /api/v1/issues/{issueId}/resolve | Resolve an issue | operatorId | M | [docs](https://developer.monta.com/api/v1/issues/issueId/resolve) |
 | get-issue-sources | GET /api/v1/issues/{issueId}/sources | Retrieve the event-source breakdown for an issue | operatorId | R | [docs](https://developer.monta.com/api/v1/issues/issueId/sources) |
