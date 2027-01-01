@@ -13,6 +13,7 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 | get-operator-list | GET /api/v1/operator-lists/{listId} | Retrieve an operator list |  | R | [docs](https://developer.monta.com/api/v1/operator-lists/listId/get) |
 | update-operator-list | PATCH /api/v1/operator-lists/{listId} | Update an operator list |  | M | [docs](https://developer.monta.com/api/v1/operator-lists/listId/patch) |
 | delete-operator-list | DELETE /api/v1/operator-lists/{listId} | Delete an operator list |  | D | [docs](https://developer.monta.com/api/v1/operator-lists/listId/delete) |
+| change-operator-list-type | POST /api/v1/operator-lists/{listId}/change-type | Change the entity type an operator list holds |  | M | [docs](https://developer.monta.com/api/v1/operator-lists/listId/change-type) |
 | get-operator-list-exclusions | GET /api/v1/operator-lists/{listId}/exclusions | Retrieve the exclusions of a filter list | page, perPage | R | [docs](https://developer.monta.com/api/v1/operator-lists/listId/exclusions) |
 | remove-operator-list-exclusions | POST /api/v1/operator-lists/{listId}/exclusions/remove | Lift exclusions of a filter list |  | M | [docs](https://developer.monta.com/api/v1/operator-lists/listId/exclusions/remove) |
 | remove-all-operator-list-exclusions | POST /api/v1/operator-lists/{listId}/exclusions/remove-all | Lift all exclusions of a filter list |  | M | [docs](https://developer.monta.com/api/v1/operator-lists/listId/exclusions/remove-all) |
@@ -21,6 +22,7 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 | get-operator-list-proposals | GET /api/v1/operator-lists/{listId}/proposals | Retrieve the proposals of a filter list | status, action, page, perPage | R | [docs](https://developer.monta.com/api/v1/operator-lists/listId/proposals) |
 | resolve-operator-list-proposals | POST /api/v1/operator-lists/{listId}/proposals/resolve | Accept or reject chosen proposals of a filter list |  | M | [docs](https://developer.monta.com/api/v1/operator-lists/listId/proposals/resolve) |
 | resolve-all-operator-list-proposals | POST /api/v1/operator-lists/{listId}/proposals/resolve-all | Accept or reject every pending proposal of a filter list |  | M | [docs](https://developer.monta.com/api/v1/operator-lists/listId/proposals/resolve-all) |
+| resolve-operator-list | GET /api/v1/operator-lists/{listId}/resolve | Resolve every member of an operator list | expandTeams | R | [docs](https://developer.monta.com/api/v1/operator-lists/listId/resolve) |
 | sync-operator-list | POST /api/v1/operator-lists/{listId}/sync | Trigger a sync of a filter list |  | M | [docs](https://developer.monta.com/api/v1/operator-lists/listId/sync) |
 | get-operator-list-sync-runs | GET /api/v1/operator-lists/{listId}/sync-runs | Retrieve the sync runs of a filter list | page, perPage | R | [docs](https://developer.monta.com/api/v1/operator-lists/listId/sync-runs) |
 | get-operator-list-sync-run | GET /api/v1/operator-lists/{listId}/sync-runs/{runId} | Retrieve a single sync run |  | R | [docs](https://developer.monta.com/api/v1/operator-lists/listId/sync-runs/runId) |

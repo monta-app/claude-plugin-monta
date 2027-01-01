@@ -8,12 +8,14 @@ The Tool column is the MCP tool name, see `../../endpoints.md`. Safety: **R** re
 |---|---|---|---|---|---|
 | getSites | GET /api/v1/energy/sites | Get all sites | includeDeleted | R | [docs](https://developer.monta.com/api/v1/energy/sites/get) |
 | createSite | POST /api/v1/energy/sites | Create a new site |  | M | [docs](https://developer.monta.com/api/v1/energy/sites/post) |
-| search-energy-sites | GET /api/v1/energy/sites/search | Search sites | search, page, perPage | R | [docs](https://developer.monta.com/api/v1/energy/sites/search) |
+| search-energy-sites | GET /api/v1/energy/sites/search | Search sites | search, phpSiteId, page, perPage | R | [docs](https://developer.monta.com/api/v1/energy/sites/search) |
 | getSite | GET /api/v1/energy/sites/{siteId} | Get a site by ID |  | R | [docs](https://developer.monta.com/api/v1/energy/sites/siteId/get) |
 | updateSite | PATCH /api/v1/energy/sites/{siteId} | Update a site |  | M | [docs](https://developer.monta.com/api/v1/energy/sites/siteId/patch) |
 | deleteSite | DELETE /api/v1/energy/sites/{siteId} | Delete a site |  | D | [docs](https://developer.monta.com/api/v1/energy/sites/siteId/delete) |
 | setSiteActive | PATCH /api/v1/energy/sites/{siteId}/active | Set site active status |  | M | [docs](https://developer.monta.com/api/v1/energy/sites/siteId/active) |
 | searchAvailableEvses | GET /api/v1/energy/sites/{siteId}/evses/search | Search available EVSEs for a site | searchQuery, operatorId | R | [docs](https://developer.monta.com/api/v1/energy/sites/siteId/evses/search) |
+| set-energy-site-location | PUT /api/v1/energy/sites/{siteId}/location | Link an energy site to a location |  | M | [docs](https://developer.monta.com/api/v1/energy/sites/siteId/location) |
+| get-energy-site-logs | GET /api/v1/energy/sites/{siteId}/logs | Get an energy site's logs | startAt, endAt, search, level, perPage, after, before | R | [docs](https://developer.monta.com/api/v1/energy/sites/siteId/logs) |
 | createNode | POST /api/v1/energy/sites/{siteId}/nodes | Create a node in a site |  | M | [docs](https://developer.monta.com/api/v1/energy/sites/siteId/nodes) |
 | updateNode | PATCH /api/v1/energy/sites/{siteId}/nodes/{nodeId} | Update a node |  | M | [docs](https://developer.monta.com/api/v1/energy/sites/siteId/nodes/nodeId/patch) |
 | deleteNode | DELETE /api/v1/energy/sites/{siteId}/nodes/{nodeId} | Delete a node |  | D | [docs](https://developer.monta.com/api/v1/energy/sites/siteId/nodes/nodeId/delete) |

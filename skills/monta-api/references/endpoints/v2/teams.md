@@ -36,6 +36,7 @@ HTTP only with the `Monta-Version: v2` header, none of these is an MCP tool, see
 | get-team-settings | GET /api/v1/teams/{id}/settings | Retrieve a team's settings |  | R | [docs](https://developer.monta.com/api/v2/teams/id/settings) |
 | unfreeze-team | POST /api/v1/teams/{id}/unfreeze | Unfreeze a team |  | D | [docs](https://developer.monta.com/api/v2/teams/id/unfreeze) |
 | change-team-type | POST /api/v1/teams/{teamId}/change-type | Change a team's type |  | M | [docs](https://developer.monta.com/api/v2/teams/teamId/change-type) |
+| get-team-charge-key-limit-ceilings | GET /api/v1/teams/{teamId}/charge-key-limit-ceilings | Retrieve a team's charge key limit maximums |  | R | [docs](https://developer.monta.com/api/v2/teams/teamId/charge-key-limit-ceilings) |
 | get-team-charge-points | GET /api/v1/teams/{teamId}/charge-points | List charge points for a team | page, perPage | R | [docs](https://developer.monta.com/api/v2/teams/teamId/charge-points) |
 | create-team-charge-points-bulk | POST /api/v1/teams/{teamId}/charge-points/bulk | Add a multi-socket unit's charge points to a team |  | M | [docs](https://developer.monta.com/api/v2/teams/teamId/charge-points/bulk) |
 | get-team-country-change-preview | GET /api/v1/teams/{teamId}/country-change | Preview moving a team to another country | countryId | R | [docs](https://developer.monta.com/api/v2/teams/teamId/country-change/get) |

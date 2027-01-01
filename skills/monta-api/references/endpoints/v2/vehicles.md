@@ -6,6 +6,9 @@ HTTP only with the `Monta-Version: v2` header, none of these is an MCP tool, see
 
 | Operation ID | Method and path | Summary | Query filters | Safety | Docs |
 |---|---|---|---|---|---|
+| get-team-vehicle-integrations | GET /api/v1/teams/{teamId}/vehicle-integrations | List a team's vehicle integrations | page, perPage | R | [docs](https://developer.monta.com/api/v2/teams/teamId/vehicle-integrations/get) |
+| delete-team-vehicle-integrations | DELETE /api/v1/teams/{teamId}/vehicle-integrations | Delete all of a team's vehicle integrations |  | D | [docs](https://developer.monta.com/api/v2/teams/teamId/vehicle-integrations/delete) |
+| delete-team-vehicle-integration | DELETE /api/v1/teams/{teamId}/vehicle-integrations/{integrationId} | Delete one of a team's vehicle integrations |  | D | [docs](https://developer.monta.com/api/v2/teams/teamId/vehicle-integrations/integrationId) |
 | get-vehicles | GET /api/v1/vehicles | Retrieve a list of vehicles | page, perPage, ownerId, ownerType | R | [docs](https://developer.monta.com/api/v2/vehicles/get) |
 | create-vehicle | POST /api/v1/vehicles | Create a vehicle |  | M | [docs](https://developer.monta.com/api/v2/vehicles/post) |
 | get-vehicle-brands | GET /api/v1/vehicles/brands | Retrieve a list of vehicle brands | page, perPage, ownerId, ownerType | R | [docs](https://developer.monta.com/api/v2/vehicles/brands) |
